@@ -1,6 +1,6 @@
 # rust-tutor
 
-Visualizador passo a passo para Rust, na linha do Python Tutor: roda um programa pequeno linha por linha e mostra a stack, o heap e os bytes reais de cada variável.
+As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para Rust: playground com execução passo a passo, debugger, modo compilador, algoritmos, estruturas de dados e ferramentas. A diferença é que a memória mostrada é a real: stack, heap e os bytes de cada variável, lidos do programa rodando.
 
 **Status:** fase 0 (prova de conceito). Gera um `trace.json`; ainda não há visualizador. O plano completo está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
@@ -26,6 +26,6 @@ tracer/     traçador (Python, roda dentro do GDB)
 scripts/    run.sh: compila e gera o trace
 examples/   programas de teste
 docs/       planejamento e formato do trace
-viewer/     visualizador (fase 3)
-cli/        CLI em Rust (fase 3)
+server/     servidor local em Rust (fase 3)
+web/        o app no navegador (fase 4)
 ```

@@ -1,176 +1,255 @@
 # Planejamento do rust-tutor
 
-Um visualizador passo a passo para Rust, na linha do Python Tutor: você escreve um programa pequeno, avança linha por linha e vê a stack, o heap e os **bytes reais** de cada variável.
+**Objetivo:** reproduzir as funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/), ou ir além delas, executando código **Rust**. Onde o app desenha uma memória aproximada, aqui mostramos a memória real do programa.
 
 Última atualização: 7 de dezembro de 2026.
 
-## 1. Objetivo
+## 1. O que o codevisualizer.app oferece
 
-Entender o que um programa Rust faz na memória, com dados medidos e não desenhados à mão:
+Levantamento feito usando o app em 7/12/2026.
 
-- quais variáveis existem em cada linha e em qual frame;
-- o layout de cada valor: campos, offsets, padding, tag ou nicho do enum;
-- o que mora no heap e quem aponta para quê;
-- quando um valor é movido, emprestado e liberado.
+| Área | Funcionalidades |
+|---|---|
+| **Playground** | Seletor de linguagem e de exemplo; editor; Visualizar execução; Pausar, Passo (F10), Parar, Reiniciar; velocidade 0,5x a 4x; modo passo a passo; linha do tempo arrastável com contador ("Step 13/13"); cartões com frames, variáveis, blocos de stack e objetos de heap |
+| **Debugger** (aba) | Call stack, variáveis, breakpoints clicando na margem, console |
+| **Engine Internals** (aba) | Visão específica da linguagem: event loop no JS, frames no Python, JVM no Java, stack e heap com endereços no C/C++ |
+| **Compilador** | Executar sem visualizar; Ctrl+Enter; entrada padrão (stdin); exemplos; autocompletar liga/desliga; tamanho da fonte; terminal de saída; botão que leva o código para o visualizador |
+| **Algoritmos** | 10 categorias animadas (ordenação, busca, janela deslizante, dois ponteiros, caminhos, recursão, programação dinâmica, guloso, busca em strings, backtracking); tamanho e velocidade ajustáveis; contadores; tabela de complexidade |
+| **Estruturas de dados** | Array, lista ligada, pilha e fila, árvore de busca binária, grafo, hash map, heap binário; operações interativas com animação |
+| **Exemplos** | Galeria de programas prontos que abrem no playground |
+| **Ferramentas** | Gráfico Big-O, playground de regex, manipulação de bits, analisador de complexidade |
+| **Compartilhar** | Compartilhar visualização, copiar link, tweet |
+| **Geral** | Tema claro e escuro, sem instalação, open source (MIT) |
+| Fora do nosso foco | Playground de SQL, blog |
 
-O primeiro usuário é quem está estudando Rust pelo livro. Os exemplos de cada capítulo viram casos de teste.
+### Onde o app é fraco
 
-### Fora do escopo, por enquanto
+Ao rodar o exemplo de C++:
 
-- Servidor público que executa código de terceiros (exige sandbox; ver fase 5).
-- `async`, threads e `unsafe` avançado.
-- Programas que leem da entrada padrão.
-- macOS e Windows. O alvo é Linux x86-64.
-- Programas grandes: o foco são exemplos de até umas 100 linhas.
+- A chamada `/api/execute` (via Judge0) devolveu só a saída do programa, sem nenhum estado de memória.
+- Na aba Engine Internals, os smart pointers apareceram com endereços inventados (`0x1000`, `0x1004`, `0x1008`, 4 bytes cada) e o heap vazio, num exemplo que aloca dois objetos.
 
-## 2. Por que não copiar o codevisualizer.app
+Ou seja, a visualização é reconstruída a partir do código. É aí que o rust-tutor vai além: tudo vem do programa rodando de verdade.
 
-Ao rodar o exemplo de C++ do codevisualizer.app, a chamada `/api/execute` devolveu só a saída do programa, sem estado de memória. O painel de heap terminou com 0 objetos num exemplo cheio de smart pointers. Ou seja, lá a visualização é reconstruída a partir do código, não medida.
+## 2. Matriz de paridade
 
-Para o que interessa aqui (nicho, drop, move, layout), isso não serve. Por isso a base é um depurador de verdade.
+Legenda: **=** igual ao app; **+** além do app; **–** fora do escopo.
+
+| Funcionalidade do app | No rust-tutor | Fase |
+|---|---|---|
+| Editor com exemplos | = editor com destaque de Rust e exemplos | 4 |
+| Visualizar execução, Passo, Parar, Reiniciar | = | 4 |
+| Velocidade 0,5x a 4x e reprodução automática | = | 4 |
+| Linha do tempo arrastável | = | 4 |
+| Voltar um passo | + o trace é gravado inteiro, então voltar é de graça | 4 |
+| Step over e step into | = calculados pela profundidade da stack no trace | 4 |
+| Breakpoints na margem | = pular até o próximo passo naquela linha | 4 |
+| Call stack e variáveis | = com tipo e valor | 4 |
+| Console | = saída até o passo atual | 1, 4 |
+| Cartões de resumo | = frames, variáveis, bytes de stack, objetos no heap | 4 |
+| Engine Internals: stack e heap | + endereços e bytes reais, setas até o heap | 2, 4 |
+| — | + layout de cada valor: campos, offsets, padding | 1, 4 |
+| — | + enum: tag ou nicho, variante ativa | 1, 4 |
+| — | + ownership: move, empréstimo e drop | 6 |
+| Erros de compilação | + mensagens do `rustc` com a linha marcada no editor | 3, 4 |
+| Panic | + mostrar onde o programa entrou em pânico | 1, 4 |
+| Compilador com stdin e Ctrl+Enter | = | 5 |
+| Autocompletar | + via rust-analyzer (opcional) | 5 |
+| Levar código do compilador ao visualizador | = | 5 |
+| Galeria de exemplos | = + exemplos por capítulo do Rust Book | 7 |
+| Algoritmos animados | + animação dirigida pelo trace de um programa Rust real | 7 |
+| Estruturas de dados | + `Vec`, `VecDeque`, `Option<Box<Node>>`, `HashMap`, `BinaryHeap` com a memória real | 7 |
+| Bits | + tipos do Rust (`u8` a `i128`), overflow e operações `wrapping_*`/`checked_*` | 8 |
+| Big-O | = | 8 |
+| Regex | = com a sintaxe do crate `regex` | 8 |
+| Analisador de complexidade | = estimativa por heurística (opcional) | 8 |
+| Compartilhar e copiar link | = | 9 |
+| Tema claro e escuro | = | 4 |
+| Sem instalação, no navegador | Primeiro local; site público com sandbox na fase 9 | 3, 9 |
+| SQL, blog, outras linguagens, tweet | – | – |
 
 ## 3. Arquitetura
 
 ```
-programa.rs
-   │  rustc -g -C opt-level=0
-   ▼
-binário com DWARF
-   │  GDB + tracer/trace.py   (passo a passo, lê memória)
-   ▼
-trace.json                    ← o contrato entre as partes
-   │
-   ▼
-visualizador (viewer/)        HTML + JS + SVG, sem etapa de build
+navegador                                 servidor local (Rust, axum)
+┌──────────────────────────┐   POST     ┌──────────────────────────────┐
+│ editor + visualizador    │ ─────────► │ /api/trace  código + stdin   │
+│ algoritmos, estruturas,  │            │   rustc -g  →  GDB + trace.py│
+│ ferramentas, exemplos    │ ◄───────── │   → trace.json ou erros      │
+└──────────────────────────┘   JSON     │ /api/run    só executa       │
+                                        └──────────────────────────────┘
 ```
 
-Mais tarde, uma CLI em Rust (`rust-tutor run arquivo.rs`) junta tudo: compila, chama o GDB, sobe um servidor local e abre o navegador.
+- **Traçador** (`tracer/`): Python dentro do GDB. Produz o `trace.json`.
+- **Servidor** (`server/`): em Rust. Recebe o código, compila, roda o traçador com limites de tempo e memória e devolve o trace ou os erros.
+- **Frontend** (`web/`): o app no navegador. Tudo depois de receber o trace (passos, breakpoints, velocidade, voltar) roda no navegador, sem falar de novo com o servidor.
+- **`trace.json`**: o contrato entre as partes ([formato](formato-do-trace.md)).
+
+Algoritmos, estruturas de dados e ferramentas usam o mesmo motor: são programas Rust de exemplo cujo trace alimenta uma visão especializada (barras, árvore, grafo).
 
 ### Decisões
 
-| # | Decisão | Motivo | Alternativas descartadas |
-|---|---|---|---|
-| D1 | Executar de verdade com GDB | Bytes reais, layout real do compilador | Interpretar o código por conta própria: nunca vai bater com o compilador |
-| D2 | Traçador em Python dentro do GDB | A API de scripts do GDB é Python; iteração rápida | Rust falando com o GDB via MI: mais código antes do primeiro resultado. Pode vir depois |
-| D3 | `trace.json` como contrato | Visualizador e traçador evoluem separados; dá para testar cada um sozinho | Visualizador falando direto com o GDB |
-| D4 | Gravar o trace inteiro antes de mostrar | "Voltar um passo" fica de graça | Depuração ao vivo: voltar no tempo seria difícil |
-| D5 | Visualizador sem build (HTML/JS puro) | Abre direto no navegador, nada para instalar | React/Vite: complexidade que não paga no começo |
-| D6 | Ownership (fase 4) a partir da MIR do compilador | Move e drop não aparecem nos bytes; a MIR diz exatamente onde acontecem | Heurística lendo o código-fonte: erra em casos simples |
-| D7 | Rodar só localmente | Nada de executar código alheio num servidor | Site público: fica para a fase 5, se fizer sentido |
+| # | Decisão | Motivo |
+|---|---|---|
+| D1 | Executar de verdade com GDB | Bytes e layout reais do compilador. É o que diferencia do app original |
+| D2 | Traçador em Python no GDB | A API de scripts do GDB é Python |
+| D3 | `trace.json` como contrato | Traçador e frontend evoluem e são testados separadamente |
+| D4 | Gravar o trace inteiro antes de mostrar | Voltar, linha do tempo e breakpoints viram operações sobre uma lista |
+| D5 | Servidor em Rust (axum) | Prática de Rust; processos, limites e JSON são tarefas boas para o livro |
+| D6 | Ownership pela MIR do compilador | Move e drop não aparecem nos bytes (confirmado na fase 0) |
+| D7 | Local primeiro, público depois | Executar código de estranhos exige sandbox; fica para a fase 9 |
+| D8 | Versão do Rust fixa (`1.99.1`) | O layout de `String`, `Vec` e afins muda entre versões |
+
+### Decisão em aberto: tecnologia do frontend
+
+O app original usa Next.js com o editor Monaco. Com páginas de playground, compilador, algoritmos, estruturas e ferramentas, HTML e JS puros deixam de compensar.
+
+| Opção | A favor | Contra |
+|---|---|---|
+| **TypeScript + Vite + Svelte + CodeMirror 6** (recomendada) | Rápido de construir; CodeMirror é leve e tem modo Rust | Mais uma linguagem no projeto |
+| Leptos (Rust no navegador via WebAssembly) | Tudo em Rust; mais prática para o livro | Mais lento para construir; integrar o editor dá trabalho |
+| TypeScript + React + Monaco | Igual ao app original | Monaco é pesado |
+
+Decidir antes de começar a fase 4.
 
 ## 4. O que a fase 0 já mostrou
 
-A prova de conceito (`tracer/trace.py` + `scripts/run.sh`) roda os três exemplos. Observações que guiam as próximas fases:
-
-1. **Os bytes batem com o que medimos à mão.** `_home` aparece como `ff ff ff ff ff ff ff ff 7f 00 00 01 …`.
-2. **O GDB já sabe do nicho.** No valor de `_loopback`, o campo `cap` vem com o tipo `core::num::niche_types::UsizeNoHighBit`. Dá para usar isso para rotular o nicho na fase 1.
-3. **Move é invisível nos bytes.** No `03_heap.rs`, depois de `let t = s;` a variável `s` continua listada com os mesmos bytes. Confirma que a fase 4 precisa de outra fonte de informação.
-4. **Escopos do DWARF são imperfeitos.** Em `quadrado`, a variável `r` nunca aparece; em `03_heap`, `t` some uma linha antes de `s`. O DWARF descreve escopos léxicos de forma aproximada em modo debug.
-5. **O fim do escopo aparece em passos.** No `01_ipaddr.rs`, a linha do `}` aparece duas vezes: primeiro sem `_loopback`, depois sem nada. Isso coincide com a ordem dos drops, mas vem dos intervalos de escopo e não é garantido.
-6. **Sair da biblioteca padrão deixa o programa no meio da linha.** Já tratado: o traçador só registra passos no início de uma linha.
+1. Os bytes batem com o que medimos à mão, aqui e na sua máquina (`rustc 1.99.1`).
+2. O GDB identifica o nicho: o campo `cap` de `String` vem com o tipo `core::num::niche_types::UsizeNoHighBit`.
+3. Move é invisível nos bytes: depois de `let t = s;`, `s` continua listado e idêntico.
+4. Os escopos do DWARF são imprecisos: em `quadrado`, `r` nunca aparece.
+5. O fim de escopo aparece em passos que coincidem com a ordem dos drops, mas isso não é garantido.
+6. Resolvido: ao voltar da biblioteca padrão, o traçador só registra passos no início de uma linha.
 
 ## 5. Fases
 
-Estimativas em semanas de estudo em horas vagas (umas 6 a 8 horas por semana). São chutes; revise ao fim de cada fase.
+Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase. Total até a fase 8: uns 6 a 8 meses.
 
 ### Fase 0: prova de conceito (feita)
 
 - [x] Compilar com `-g` e parar em `<crate>::main`
 - [x] Avançar linha a linha, entrando em funções do usuário e saindo das da biblioteca padrão
 - [x] Ler variáveis de todos os frames do usuário, com endereço, tamanho e bytes
-- [x] Gravar `trace.json` e separar a saída do programa num arquivo
-- [x] Três exemplos rodando
+- [x] Gravar `trace.json` com a saída do programa num arquivo separado
 
-### Fase 1: trace confiável (2 semanas)
+### Fase 1: traçador completo (2 a 3 semanas)
 
-Objetivo: um trace em que dá para confiar, com layout por campo.
+- [ ] `rust-toolchain.toml` com `1.99.1`
+- [ ] **Layout por campo:** structs, tuplas e enums com offset e tamanho de cada campo, via `gdb.Type.fields()`; bytes de padding marcados
+- [ ] **Enums:** variante ativa e onde está a informação (tag separada ou nicho em qual campo)
+- [ ] **Console:** `stdout_len` por passo, para mostrar só o que já foi impresso
+- [ ] **stdin:** entrada vinda de arquivo (`run < entrada.txt`)
+- [ ] **Profundidade da stack** por passo, para step over e step into no frontend
+- [ ] **Panic:** detectar `rust_panic`, registrar a mensagem e a linha
+- [ ] Diferenças entre passos: variáveis novas e bytes que mudaram
+- [ ] Limites de passos e de tempo; laço infinito termina com `stop_reason`
+- [ ] Testes: trace de cada exemplo comparado com o esperado, com endereços normalizados
 
-- [ ] Fixar a versão do compilador com `rust-toolchain.toml` (o layout da biblioteca padrão muda entre versões)
-- [ ] **Layout por campo:** para structs, tuplas e enums, listar cada campo com offset e tamanho, usando `gdb.Type.fields()` (`bitpos`, `type.sizeof`). Marcar os bytes de padding
-- [ ] **Enums:** dizer qual variante está ativa e onde está a informação dela: tag separada (offset e tamanho) ou nicho (qual campo)
-- [ ] **Saída do programa por passo:** guardar o tamanho do arquivo de stdout em cada passo; o visualizador mostra só o que já foi impresso até ali
-- [ ] **Diferenças entre passos:** marcar variáveis novas e bytes que mudaram
-- [ ] Limites: número de passos, tempo total e laços longos (`RT_MAX_STEPS` já existe)
-- [ ] Investigar o sumiço de `r` em `quadrado` (escopo léxico do DWARF); decidir se compensa usar `info locals` como plano B
-- [ ] **Testes:** comparar o trace de cada exemplo com um arquivo esperado, trocando endereços por rótulos estáveis (`stack+0x10`, `heap#1`)
+Pronto quando: os testes passam e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`".
 
-Pronto quando: os três exemplos geram traces estáveis, os testes passam e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`".
+### Fase 2: heap e coleções (3 semanas)
 
-### Fase 2: heap e ponteiros (2 a 3 semanas)
+- [ ] Seguir `Box<T>`, `String`, `Vec<T>`, `&T`, `&mut T`, `&str`, `&[T]`
+- [ ] Objetos de heap com id; valores apontam por id
+- [ ] Validar endereços com `info proc mappings` antes de ler
+- [ ] Referências para a stack apontam para a variável
+- [ ] `Rc<T>` com contagem; `RefCell<T>` com estado do empréstimo
+- [ ] Coleções para a fase 7: `VecDeque`, `HashMap` (só os pares, sem a tabela interna no começo), `BinaryHeap`
+- [ ] Estruturas recursivas: `Option<Box<Node>>` (lista ligada e árvore)
 
-Objetivo: seguir ponteiros e desenhar o heap.
+Pronto quando: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, ligados às variáveis.
 
-- [ ] Reconhecer pelo tipo: `Box<T>`, `String`, `Vec<T>`, `&T`, `&mut T`, `&str`, `&[T]`
-- [ ] Ler o bloco apontado (para `String` e `Vec`, `len` elementos a partir de `ptr`) e criar objetos de heap com id
-- [ ] Validar endereços antes de ler, usando `info proc mappings` (o ponteiro de uma variável ainda não inicializada pode apontar para qualquer lugar)
-- [ ] Representar no trace: valores apontam para objetos por id, não por endereço cru
-- [ ] Referências para a stack (`&x`) apontam para a variável, não para o heap
-- [ ] Depois, se der tempo: `Rc<T>` (mostrar a contagem) e `RefCell<T>`
+### Fase 3: servidor local (2 semanas)
 
-Pronto quando: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, cada um ligado à sua variável.
+- [ ] Projeto Rust `server/` com axum
+- [ ] `POST /api/trace` com `{ code, stdin }` → trace ou `{ errors }` com os diagnósticos do `rustc` em JSON (`--error-format=json`)
+- [ ] `POST /api/run` → saída, código de saída, tempo
+- [ ] Cada execução numa pasta temporária própria, apagada no fim
+- [ ] Limites: tempo de compilação, tempo de execução, memória (`setrlimit`), tamanho da saída
+- [ ] Cache por hash do código e da entrada
+- [ ] `rust-tutor serve` abre o navegador na página do playground
 
-### Fase 3: visualizador e CLI (2 semanas)
+Pronto quando: `curl` com o exemplo do `IpAddr` devolve o trace; com um erro de sintaxe, devolve a mensagem e a linha.
 
-Objetivo: usar sem olhar JSON.
+### Fase 4: playground e debugger (4 a 5 semanas)
 
-Visualizador (`viewer/`, HTML/JS/SVG):
+Paridade com a página principal do app.
 
-- [ ] Abrir um `trace.json` (arquivo ou URL)
-- [ ] Código com a linha atual destacada
-- [ ] Botões anterior e próximo, barra de tempo e atalhos de teclado
-- [ ] Painel da stack: frames e variáveis, com o valor legível
-- [ ] **Grade de bytes** por variável, colorida por papel: dado, tag, nicho, padding, sem uso
-- [ ] Painel do heap com setas SVG da variável até o objeto
-- [ ] Destaque do que mudou desde o passo anterior
-- [ ] Saída do programa até o passo atual
+- [ ] Escolher a tecnologia do frontend (decisão em aberto, seção 3)
+- [ ] Editor com destaque de Rust, seletor de exemplos, erros marcados na linha
+- [ ] Visualizar, Pausar, Passo, Parar, Reiniciar; velocidade 0,5x, 1x, 2x, 4x
+- [ ] Linha do tempo arrastável com contador; voltar um passo
+- [ ] Step over, step into, step out; atalhos (F10, F11)
+- [ ] Breakpoints na margem
+- [ ] Cartões: frames, variáveis, bytes de stack, objetos de heap
+- [ ] Aba Debugger: call stack, variáveis, breakpoints, console
+- [ ] Aba **Memória** (equivalente ao Engine Internals): stack e heap com endereços e setas; ao clicar numa variável, a grade de bytes colorida por papel (dado, tag, nicho, padding, sem uso)
+- [ ] Destaque do que mudou no passo
+- [ ] Tema claro e escuro
 
-CLI em Rust (`cli/`, bom exercício para o livro):
+Pronto quando: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no navegador.
 
-- [ ] `rust-tutor run arquivo.rs`: compila, roda o traçador, salva o trace
-- [ ] `--open`: sobe um servidor local e abre o navegador
-- [ ] Mensagens claras quando faltar `gdb` ou o código não compilar (mostrar o erro do `rustc`)
+### Fase 5: modo compilador (1 a 2 semanas)
 
-Pronto quando: `rust-tutor run examples/01_ipaddr.rs --open` mostra o desenho que fizemos à mão no chat.
+- [ ] Página só de execução: editor, stdin, saída, Ctrl+Enter, exemplos, tamanho da fonte
+- [ ] Botão "Visualizar" que leva o código para o playground
+- [ ] Opcional: autocompletar com rust-analyzer via servidor de linguagem
 
-### Fase 4: ownership (3 semanas ou mais, começa com pesquisa)
+### Fase 6: ownership (3 a 4 semanas, começa com pesquisa)
 
-Objetivo: mostrar move, borrow e drop.
+- [ ] Pesquisa: `rustc +nightly -Zunpretty=mir` e como aparecem `move _1`, `drop(_1)`, `StorageDead` e `debug s => _1`
+- [ ] Ver como o Aquascope resolve o mesmo problema
+- [ ] Estado por variável: viva, movida, liberada; a movida aparece apagada
+- [ ] Drop: objeto do heap marcado como liberado no passo certo
+- [ ] Empréstimos `&` e `&mut` ativos (o mais difícil)
 
-- [ ] **Pesquisa (1 semana):** gerar a MIR com `rustc +nightly -Zunpretty=mir` e ver como aparecem `move _1`, `drop(_1)`, `StorageDead` e as linhas `debug s => _1` que ligam variáveis a locais da MIR
-- [ ] Ler como o Aquascope resolve o mesmo problema
-- [ ] Mapear cada move e drop para uma linha do código
-- [ ] No trace: estado por variável (`viva`, `movida`, `liberada`); a variável movida aparece apagada no visualizador
-- [ ] Drop: marcar o objeto de heap como liberado no passo certo
-- [ ] Borrows: mostrar `&` e `&mut` ativos (o mais difícil; pode ficar para depois)
+Fica atrás de uma opção, para o resto continuar no Rust estável.
 
-Risco: depender do nightly. Isolar essa parte para que o resto continue no compilador estável.
+### Fase 7: exemplos, algoritmos e estruturas de dados (4 a 6 semanas)
 
-### Fase 5: extras (quando e se quiser)
+A diferença para o app: cada animação é dirigida pelo trace de um programa Rust de verdade, que a pessoa pode editar.
 
-- [ ] Breakpoints clicando na margem
-- [ ] Biblioteca de exemplos organizada por capítulo do livro
-- [ ] Compartilhar um trace como arquivo ou link
-- [ ] Versão web: só com sandbox (contêiner sem rede, limite de CPU, memória e tempo)
+- [ ] Galeria de exemplos, com uma seção por capítulo do Rust Book
+- [ ] **Visão de array:** um `Vec` ou array vira barras; variáveis de índice (`i`, `j`, `mid`) viram ponteiros sobre as barras; contadores de comparações e trocas
+- [ ] Algoritmos, em ordem: ordenação (bolha, seleção, inserção, merge, quick), busca binária, dois ponteiros, janela deslizante, recursão (árvore de chamadas a partir da stack), programação dinâmica (tabela), guloso, busca em strings, caminhos em grade, backtracking
+- [ ] Tabela de complexidade por algoritmo
+- [ ] **Estruturas:** `Vec`, lista ligada com `Option<Box<Node>>`, pilha e fila com `Vec` e `VecDeque`, árvore de busca binária, grafo com lista de adjacência, `HashMap`, `BinaryHeap`
+- [ ] Botões de operação (inserir, remover, buscar) que editam o programa e rodam de novo
+
+### Fase 8: ferramentas (2 semanas)
+
+- [ ] Bits: escolher o tipo (`u8` a `i128`), ver a representação em binário, AND, OR, XOR, NOT, deslocamentos, overflow e as variantes `wrapping_*`, `checked_*`, `saturating_*`
+- [ ] Gráfico Big-O
+- [ ] Regex com a sintaxe do crate `regex` (compilado para WebAssembly ou via servidor)
+- [ ] Analisador de complexidade por heurística (laços aninhados, recursão); opcional
+
+### Fase 9: compartilhar e publicar (2 a 3 semanas)
+
+- [ ] Link de compartilhamento com o código (e opcionalmente o trace)
+- [ ] Exportar a visualização como imagem
+- [ ] Versão pública: cada execução num contêiner sem rede, com limite de CPU, memória, tempo e processos; fila de execuções
 
 ## 6. Riscos
 
 | Risco | Impacto | O que fazer |
 |---|---|---|
-| Layout da biblioteca padrão muda entre versões do Rust | Leitura de `String`/`Vec` quebra | Fixar a toolchain; ler campos pelo nome via GDB, não por offset fixo |
-| Variável lida antes do `let` terminar | Lixo na tela | Já filtramos por linha de declaração; na fase 2, validar ponteiros |
-| Escopos imprecisos no DWARF | Variáveis somem ou sobram | Documentar; tentar `info locals`; a fase 4 traz o estado real pela MIR |
-| Macros (`println!`, `vec!`) geram muitos passos | Trace confuso | Só registrar passos no arquivo do usuário (já feito) |
-| Laço infinito | GDB não termina | Limite de passos e de tempo |
-| Fase 4 depende do nightly | Instalação mais chata | Fase opcional, isolada atrás de uma opção |
+| Layout da biblioteca padrão muda entre versões | Leitura de `String`/`Vec` quebra | Versão fixa; ler campos pelo nome via GDB |
+| Variável lida antes do `let` terminar | Lixo na tela | Filtro por linha de declaração (feito); validar ponteiros |
+| Escopos imprecisos no DWARF | Variáveis somem ou sobram | Documentar; a fase 6 traz o estado real |
+| Programas com muitos passos | Trace enorme, navegador lento | Limite de passos; mandar só o que mudou entre passos |
+| GDB é lento por passo | Espera de vários segundos | Medir na fase 1; cache no servidor; se preciso, passos em lote |
+| `HashMap` interno é complexo | Visão confusa | Mostrar só os pares no começo |
+| Fase 6 depende do nightly | Instalação mais chata | Opção separada |
+| Executar código de terceiros | Segurança | Só local até a fase 9 |
 
 ## 7. Testes
 
-- **Traçador:** cada arquivo em `examples/` tem um trace esperado em `tests/expected/`, comparado depois de normalizar endereços.
-- **Visualizador:** abrir os traces de exemplo e conferir na mão; nada automatizado até a fase 3 estabilizar.
-- **CLI:** `cargo test` para a montagem dos comandos e o tratamento de erros.
+- **Traçador:** trace esperado por exemplo em `tests/expected/`, com endereços normalizados.
+- **Servidor:** `cargo test` para limites, erros de compilação e limpeza das pastas temporárias.
+- **Frontend:** testes das funções de navegação (step over, breakpoints) sobre traces de exemplo; o resto conferido na mão.
 
 ## 8. Próximos passos
 
-1. Criar `rust-toolchain.toml` com a versão que você usa (`rustc --version`).
-2. Rodar `scripts/run.sh examples/01_ipaddr.rs` aí e conferir se os bytes batem.
-3. Começar o layout por campo da fase 1, usando `IpAddr` como caso de teste.
+1. `rust-toolchain.toml` com `channel = "1.99.1"`.
+2. Fase 1, começando pelo layout por campo com o `IpAddr`.
+3. Decidir a tecnologia do frontend antes da fase 4.

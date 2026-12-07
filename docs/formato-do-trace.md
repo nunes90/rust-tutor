@@ -54,5 +54,9 @@ Campos novos, ainda sem forma definitiva:
 - Por passo, `heap`: objetos `{ "id": "h1", "addr": "...", "size": 3, "bytes": "...", "type": "str" }`.
 - Por variável que aponta para algo, `points_to`: id de um objeto do heap ou caminho de uma variável da stack.
 - Endereços normalizados para os testes: `stack+0x10`, `h1`.
+- Por passo, `depth`: profundidade da stack do usuário, para step over, step into e step out no frontend.
+- No topo, `stdin`: a entrada usada na execução.
+- No topo, `panic`: `{ "message": "...", "line": 12 }` quando o programa entra em pânico.
+- No topo, `compile_errors`: diagnósticos do `rustc` quando o código não compila (aí `steps` vem vazio).
 
 Fase 4 acrescenta `state` por variável: `live | moved | dropped`.
