@@ -120,6 +120,7 @@ Decidir antes de começar a fase 4.
 4. Os escopos do DWARF são imprecisos: em `quadrado`, `r` nunca aparece.
 5. O fim de escopo aparece em passos que coincidem com a ordem dos drops, mas isso não é garantido.
 6. Resolvido: ao voltar da biblioteca padrão, o traçador só registra passos no início de uma linha.
+7. O layout dá para obter de forma genérica (teste de 7/12): o mesmo código identificou nicho em `IpAddr` e `Comando` e tag em `Forma`, e mostrou que o compilador reordena os campos de `Ponto` (`b` no offset 0, `c` no 4, `a` no 6). `ptype /o` não funciona com enums de Rust; por isso o caminho é `lookup_type` por variante.
 
 ## 5. Fases
 
@@ -135,8 +136,14 @@ Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase
 ### Fase 1: traçador completo (2 a 3 semanas)
 
 - [ ] `rust-toolchain.toml` com `1.99.1`
-- [ ] **Layout por campo:** structs, tuplas e enums com offset e tamanho de cada campo, via `gdb.Type.fields()`; bytes de padding marcados
-- [ ] **Enums:** variante ativa e onde está a informação (tag separada ou nicho em qual campo)
+- [ ] **Layout genérico por campo:** para qualquer struct ou tupla, offset e tamanho de cada campo via `gdb.Type.fields()` (`bitpos`), descendo recursivamente; os bytes que nenhum campo cobre são padding. Nada específico de nenhum tipo
+- [ ] **Enums, também genérico:**
+  - o campo artificial do tipo é o discriminante (offset e tamanho);
+  - os nomes das variantes vêm de `ptype <Enum>`, e o layout de cada uma de `gdb.lookup_type("<Enum>::<Variante>")`;
+  - se o discriminante cai dentro de um campo de alguma variante, é **nicho** naquele campo; se não, é **tag separada**;
+  - a variante ativa vem do próprio valor (o GDB resolve sozinho)
+- [ ] Limitação a investigar: o DWARF declara o discriminante com o tamanho do espaço reservado (8 bytes em `Forma`), não necessariamente com o tamanho que o compilador usa de fato
+- [ ] Casos de teste do layout: `IpAddr` (nicho), `Comando` do capítulo 6 (nicho em outra variante), `Forma` com `f64` (tag), `Option<&i32>` (nicho no ponteiro), `Ponto { a: u8, b: u32, c: u16 }` (campos reordenados e padding), tupla `(u8, u64)` (7 bytes de padding)
 - [ ] **Console:** `stdout_len` por passo, para mostrar só o que já foi impresso
 - [ ] **stdin:** entrada vinda de arquivo (`run < entrada.txt`)
 - [ ] **Profundidade da stack** por passo, para step over e step into no frontend
