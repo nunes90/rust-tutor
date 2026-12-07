@@ -120,7 +120,8 @@ Decidir antes de começar a fase 4.
 4. Os escopos do DWARF são imprecisos: em `quadrado`, `r` nunca aparece.
 5. O fim de escopo aparece em passos que coincidem com a ordem dos drops, mas isso não é garantido.
 6. Resolvido: ao voltar da biblioteca padrão, o traçador só registra passos no início de uma linha.
-7. O layout dá para obter de forma genérica (teste de 7/12): o mesmo código identificou nicho em `IpAddr` e `Comando` e tag em `Forma`, e mostrou que o compilador reordena os campos de `Ponto` (`b` no offset 0, `c` no 4, `a` no 6). `ptype /o` não funciona com enums de Rust; por isso o caminho é `lookup_type` por variante.
+7. O layout dá para obter de forma genérica: o mesmo código identificou nicho em `IpAddr`, `Comando` e `Option<&i32>` e tag em `Forma`, e mostrou que o compilador reordena os campos de `Ponto` (`b` no offset 0, `c` no 4, `a` no 6). `ptype /o` não funciona com enums de Rust, e buscar o tipo da variante pelo nome falha com genéricos (`Option<&i32>`); o que funciona é o tipo declarado do símbolo, que traz todas as variantes.
+8. A marca no nicho codifica a variante. Em `Comando::Mover`, os 8 bytes da capacidade valem `0x8000000000000001`: um valor impossível para a capacidade (bit mais alto ligado) somado ao número da variante.
 
 ## 5. Fases
 
@@ -133,26 +134,30 @@ Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase
 - [x] Ler variáveis de todos os frames do usuário, com endereço, tamanho e bytes
 - [x] Gravar `trace.json` com a saída do programa num arquivo separado
 
-### Fase 1: traçador completo (2 a 3 semanas)
+### Fase 1: traçador completo (feita em 7/12, falta validar no 1.99.1)
 
-- [ ] `rust-toolchain.toml` com `1.99.1`
-- [ ] **Layout genérico por campo:** para qualquer struct ou tupla, offset e tamanho de cada campo via `gdb.Type.fields()` (`bitpos`), descendo recursivamente; os bytes que nenhum campo cobre são padding. Nada específico de nenhum tipo
-- [ ] **Enums, também genérico:**
-  - o campo artificial do tipo é o discriminante (offset e tamanho);
-  - os nomes das variantes vêm de `ptype <Enum>`, e o layout de cada uma de `gdb.lookup_type("<Enum>::<Variante>")`;
+- [x] `rust-toolchain.toml` com `1.99.1`
+- [x] **Layout genérico por campo** (`tracer/layout.py`): para qualquer struct, tupla ou array, offset e tamanho de cada campo via `gdb.Type.fields()` (`bitpos`), descendo recursivamente; os bytes que nenhum campo cobre são padding. Nada específico de nenhum tipo
+- [x] **Enums, também genérico:**
+  - o tipo **declarado** da variável (o do símbolo, antes de o GDB resolver) traz todas as variantes como campos, com offsets, e um campo artificial que é o discriminante;
+  - o valor lido já vem resolvido para a variante ativa;
   - se o discriminante cai dentro de um campo de alguma variante, é **nicho** naquele campo; se não, é **tag separada**;
-  - a variante ativa vem do próprio valor (o GDB resolve sozinho)
-- [ ] Limitação a investigar: o DWARF declara o discriminante com o tamanho do espaço reservado (8 bytes em `Forma`), não necessariamente com o tamanho que o compilador usa de fato
-- [ ] Casos de teste do layout: `IpAddr` (nicho), `Comando` do capítulo 6 (nicho em outra variante), `Forma` com `f64` (tag), `Option<&i32>` (nicho no ponteiro), `Ponto { a: u8, b: u32, c: u16 }` (campos reordenados e padding), tupla `(u8, u64)` (7 bytes de padding)
-- [ ] **Console:** `stdout_len` por passo, para mostrar só o que já foi impresso
-- [ ] **stdin:** entrada vinda de arquivo (`run < entrada.txt`)
-- [ ] **Profundidade da stack** por passo, para step over e step into no frontend
-- [ ] **Panic:** detectar `rust_panic`, registrar a mensagem e a linha
-- [ ] Diferenças entre passos: variáveis novas e bytes que mudaram
-- [ ] Limites de passos e de tempo; laço infinito termina com `stop_reason`
-- [ ] Testes: trace de cada exemplo comparado com o esperado, com endereços normalizados
+  - enums sem dados (`enum Direcao { Norte, Sul }`) são o caso `TYPE_CODE_ENUM`: o valor inteiro é a tag
+- [x] Casos de teste do layout (`examples/04_layout.rs`): `Ponto` (campos reordenados e padding), `(u8, u64)` (7 bytes de padding), `Forma` (tag), `Comando` (nicho na `String` de `Escrever`), `Option<&i32>` (nicho no ponteiro), `Direcao` (sem dados), `[u16; 3]`
+- [x] **Console:** `stdout_len` por passo
+- [x] **stdin:** `examples/<nome>.stdin` ou segundo argumento do `run.sh`
+- [x] **Profundidade da stack** (`depth`) por passo
+- [x] **Panic:** ponto de parada em `__rustc::rust_begin_unwind`; o último passo mostra a stack no momento do pânico; mensagem e linha em `panic`
+- [x] **Erros de compilação:** diagnósticos do `rustc` em JSON, com linha, coluna e código (`compile_errors`)
+- [x] Diferenças entre passos: `changed` em cada variável
+- [x] Limites de passos e de tempo; laço infinito termina com `max_steps`
+- [x] Cada linha aparece uma vez por execução (uma linha pode ter vários pontos de início no código gerado); voltas de laço continuam visíveis
+- [x] Testes: `python3 tests/run_tests.py`, com endereços, ponteiros e bytes sem uso normalizados
+- [ ] **Validar no 1.99.1:** os traces esperados foram gerados com o 1.97 (o ambiente onde foram escritos não consegue baixar o 1.99.1). Rodar `--update` aí e revisar o `git diff`
+- [ ] Investigar: o DWARF declara o discriminante com o tamanho do espaço reservado (8 bytes em `Forma`), não necessariamente com o que o compilador usa de fato
+- [ ] Investigar: escopos do DWARF (em `quadrado`, `r` não aparece; no fim de `main` várias variáveis somem antes do `}`)
 
-Pronto quando: os testes passam e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`".
+Pronto quando: os testes passam no 1.99.1 e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`" (o trace já traz `"kind": "niche"` e `"niche_in": "V6.__0.vec.buf.inner.cap.__0"`).
 
 ### Fase 2: heap e coleções (3 semanas)
 
@@ -257,6 +262,6 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. `rust-toolchain.toml` com `channel = "1.99.1"`.
-2. Fase 1, começando pelo layout por campo com o `IpAddr`.
+1. Rodar `python3 tests/run_tests.py --update` com o 1.99.1, revisar o `git diff` de `tests/expected/` e commitar.
+2. Fase 2: heap e coleções, começando por `03_heap.rs`.
 3. Decidir a tecnologia do frontend antes da fase 4.

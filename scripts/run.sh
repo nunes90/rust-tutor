@@ -1,33 +1,53 @@
 #!/usr/bin/env bash
 # Compila um arquivo .rs com símbolos de depuração e grava o trace JSON.
 #
-#   scripts/run.sh examples/01_ipaddr.rs
+#   scripts/run.sh examples/01_ipaddr.rs [entrada.txt]
 #
-# Saída: build/<nome>.trace.json e build/<nome>.stdout
+# Se existir examples/<nome>.stdin, ele é usado como entrada padrão.
+# Saída: build/<nome>.trace.json, build/<nome>.stdout e build/<nome>.stderr.
+# Código de saída: 0 com trace gravado (inclusive panic), 1 se não compilou.
 set -euo pipefail
 
-if [[ $# -ne 1 ]]; then
-    echo "uso: $0 caminho/do/arquivo.rs" >&2
+if [[ $# -lt 1 || $# -gt 2 ]]; then
+    echo "uso: $0 caminho/do/arquivo.rs [entrada.txt]" >&2
     exit 2
 fi
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 src="$(realpath "$1")"
 name="$(basename "$src" .rs)"
+stdin="${2:-}"
+if [[ -z "$stdin" && -f "${src%.rs}.stdin" ]]; then
+    stdin="${src%.rs}.stdin"
+fi
+[[ -n "$stdin" ]] && stdin="$(realpath "$stdin")"
+
 # O nome do crate não pode começar com dígito: 01_ipaddr vira ex_01_ipaddr.
 crate="$name"
 [[ "$crate" =~ ^[0-9] ]] && crate="ex_$crate"
 build="$root/build"
 mkdir -p "$build"
+out="$build/$name.trace.json"
+rustc_version="$(cd "$root" && rustc --version)"
 
-rustc -g -C opt-level=0 --crate-name "$crate" "$src" -o "$build/$crate"
+if ! (cd "$root" && rustc -g -C opt-level=0 --crate-name "$crate" --error-format=json \
+        "$src" -o "$build/$crate" 2> "$build/$name.diagnostics.json"); then
+    python3 "$root/tracer/compile_errors.py" "$build/$name.diagnostics.json" "$src" "$out" "$rustc_version"
+    echo "não compilou: erros em $out" >&2
+    exit 1
+fi
 
 RT_CRATE="$crate" \
 RT_SOURCE="$src" \
-RT_OUT="$build/$name.trace.json" \
+RT_OUT="$out" \
 RT_STDOUT="$build/$name.stdout" \
-RT_RUSTC="$(rustc --version)" \
-gdb -batch -nx -x "$root/tracer/trace.py" "$build/$crate"
+RT_STDERR="$build/$name.stderr" \
+RT_STDIN="$stdin" \
+RT_RUSTC="$rustc_version" \
+timeout "${RT_HARD_TIMEOUT:-60}" gdb -batch -nx -x "$root/tracer/trace.py" "$build/$crate" > "$build/$name.gdb.log" 2>&1
 
-steps=$(python3 -c "import json,sys; t=json.load(open(sys.argv[1])); print(len(t['steps']), t['stop_reason'])" "$build/$name.trace.json")
-echo "trace: build/$name.trace.json (passos, motivo da parada: $steps)"
+python3 - "$out" <<'EOF'
+import json, sys
+t = json.load(open(sys.argv[1]))
+print(f"trace: {sys.argv[1]} ({len(t['steps'])} passos, parada: {t['stop_reason']})")
+EOF

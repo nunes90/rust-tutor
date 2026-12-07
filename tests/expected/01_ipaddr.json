@@ -1,0 +1,483 @@
+{
+ "version": 1,
+ "source": "01_ipaddr.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "tamanho de IpAddr: 24\n",
+ "steps": [
+  {
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_01_ipaddr::main",
+     "line": 11,
+     "locals": []
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_01_ipaddr::main",
+     "line": 12,
+     "locals": [
+      {
+       "name": "_home",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "ex_01_ipaddr::IpAddr",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "ff ff ff ff ff ff ff ff 7f 00 00 01 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_01_ipaddr::IpAddr::V4(127, 0, 0, 1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<nicho>",
+          "offset": 0,
+          "size": 8,
+          "role": "niche",
+          "type": "u64"
+         },
+         {
+          "path": "V4.__0",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__1",
+          "offset": 9,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__2",
+          "offset": 10,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__3",
+          "offset": 11,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "",
+          "offset": 12,
+          "size": 12,
+          "role": "unused"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_01_ipaddr::IpAddr",
+          "active": "V4",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "V4": [
+            [
+             "__0",
+             8,
+             1
+            ],
+            [
+             "__1",
+             9,
+             1
+            ],
+            [
+             "__2",
+             10,
+             1
+            ],
+            [
+             "__3",
+             11,
+             1
+            ]
+           ],
+           "V6": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "V6.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "changed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_01_ipaddr::main",
+     "line": 13,
+     "locals": [
+      {
+       "name": "_loopback",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "ex_01_ipaddr::IpAddr",
+       "size": 24,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_01_ipaddr::IpAddr::V6(alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "V6.__0.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "V6.__0.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "V6.__0.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_01_ipaddr::IpAddr",
+          "active": "V6",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "V4": [
+            [
+             "__0",
+             8,
+             1
+            ],
+            [
+             "__1",
+             9,
+             1
+            ],
+            [
+             "__2",
+             10,
+             1
+            ],
+            [
+             "__3",
+             11,
+             1
+            ]
+           ],
+           "V6": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "V6.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "changed": true
+      },
+      {
+       "name": "_home",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "ex_01_ipaddr::IpAddr",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "ff ff ff ff ff ff ff ff 7f 00 00 01 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_01_ipaddr::IpAddr::V4(127, 0, 0, 1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<nicho>",
+          "offset": 0,
+          "size": 8,
+          "role": "niche",
+          "type": "u64"
+         },
+         {
+          "path": "V4.__0",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__1",
+          "offset": 9,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__2",
+          "offset": 10,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__3",
+          "offset": 11,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "",
+          "offset": 12,
+          "size": 12,
+          "role": "unused"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_01_ipaddr::IpAddr",
+          "active": "V4",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "V4": [
+            [
+             "__0",
+             8,
+             1
+            ],
+            [
+             "__1",
+             9,
+             1
+            ],
+            [
+             "__2",
+             10,
+             1
+            ],
+            [
+             "__3",
+             11,
+             1
+            ]
+           ],
+           "V6": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "V6.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 22,
+   "frames": [
+    {
+     "function": "ex_01_ipaddr::main",
+     "line": 14,
+     "locals": [
+      {
+       "name": "_home",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "ex_01_ipaddr::IpAddr",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "ff ff ff ff ff ff ff ff 7f 00 00 01 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_01_ipaddr::IpAddr::V4(127, 0, 0, 1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<nicho>",
+          "offset": 0,
+          "size": 8,
+          "role": "niche",
+          "type": "u64"
+         },
+         {
+          "path": "V4.__0",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__1",
+          "offset": 9,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__2",
+          "offset": 10,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "V4.__3",
+          "offset": 11,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         },
+         {
+          "path": "",
+          "offset": 12,
+          "size": 12,
+          "role": "unused"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_01_ipaddr::IpAddr",
+          "active": "V4",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "V4": [
+            [
+             "__0",
+             8,
+             1
+            ],
+            [
+             "__1",
+             9,
+             1
+            ],
+            [
+             "__2",
+             10,
+             1
+            ],
+            [
+             "__3",
+             11,
+             1
+            ]
+           ],
+           "V6": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "V6.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

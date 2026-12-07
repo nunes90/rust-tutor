@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "source": "07_erro_compilacao.rs",
+ "stop_reason": "compile_error",
+ "exit_code": null,
+ "stdin": null,
+ "compile_errors": [
+  {
+   "level": "error",
+   "code": "E0382",
+   "message": "borrow of moved value: `s`",
+   "line": 6,
+   "column": 16,
+   "label": "value borrowed here after move"
+  }
+ ],
+ "stdout": "",
+ "steps": []
+}

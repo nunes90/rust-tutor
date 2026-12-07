@@ -1,0 +1,1286 @@
+{
+ "version": 1,
+ "source": "06_entrada.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": "3\n",
+ "compile_errors": [],
+ "stdout": "i = 1, soma = 1\ni = 2, soma = 3\ni = 3, soma = 6\n",
+ "steps": [
+  {
+   "line": 5,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 5,
+     "locals": []
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 6,
+     "locals": [
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker:…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 7,
+     "locals": [
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 9,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 10,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "02 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 2, end: 3, exhausted: false}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "02 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 2, end: 3, exhausted: false}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "depth": 1,
+   "stdout_len": 16,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 10,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "03 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: false}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 16,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "03 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: false}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "depth": 1,
+   "stdout_len": 32,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 10,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "03 00 00 00 03 00 00 00 01 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: true}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 32,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "u32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "core::ops::range::RangeInclusive<u32>",
+       "size": 12,
+       "addr": "A5",
+       "bytes": "03 00 00 00 03 00 00 00 01 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: true}",
+       "layout": {
+        "segments": [
+         {
+          "path": "start",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "end",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "exhausted",
+          "offset": 8,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         },
+         {
+          "path": "",
+          "offset": 9,
+          "size": 3,
+          "role": "padding"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "06 00 00 00",
+       "value": "6",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "linha",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "depth": 1,
+   "stdout_len": 48,
+   "frames": [
+    {
+     "function": "ex_06_entrada::main",
+     "line": 13,
+     "locals": []
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para Rust: playground com execução passo a passo, debugger, modo compilador, algoritmos, estruturas de dados e ferramentas. A diferença é que a memória mostrada é a real: stack, heap e os bytes de cada variável, lidos do programa rodando.
 
-**Status:** fase 0 (prova de conceito). Gera um `trace.json`; ainda não há visualizador. O plano completo está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+**Status:** fase 1 (traçador completo). Gera um `trace.json` com stack, bytes e layout de cada variável; ainda não há interface. O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Requisitos
 
@@ -14,17 +14,21 @@ As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para
 ## Uso
 
 ```sh
-scripts/run.sh examples/01_ipaddr.rs
+scripts/run.sh examples/01_ipaddr.rs            # gera build/01_ipaddr.trace.json
+scripts/run.sh meu.rs entrada.txt               # com entrada padrão
+python3 tests/run_tests.py                      # testes
+python3 tests/run_tests.py --update             # regrava os traces esperados
 ```
 
-Gera `build/01_ipaddr.trace.json` e `build/01_ipaddr.stdout`. O formato está em [docs/formato-do-trace.md](docs/formato-do-trace.md).
+O formato do trace está em [docs/formato-do-trace.md](docs/formato-do-trace.md).
 
 ## Estrutura
 
 ```
-tracer/     traçador (Python, roda dentro do GDB)
+tracer/     traçador (Python, roda dentro do GDB) e layout genérico
 scripts/    run.sh: compila e gera o trace
-examples/   programas de teste
+examples/   programas de teste (.stdin = entrada padrão)
+tests/      testes e traces esperados
 docs/       planejamento e formato do trace
 server/     servidor local em Rust (fase 3)
 web/        o app no navegador (fase 4)

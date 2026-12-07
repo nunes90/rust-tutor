@@ -1,57 +1,93 @@
-"""Traçador da fase 0: roda dentro do GDB e grava um trace JSON.
+"""Traçador: roda dentro do GDB e grava um trace JSON (formato em docs/formato-do-trace.md).
 
 Uso (normalmente via scripts/run.sh):
     RT_CRATE=ipaddr RT_SOURCE=ipaddr.rs RT_OUT=build/ipaddr.trace.json \
-    RT_STDOUT=build/ipaddr.stdout gdb -batch -nx -x tracer/trace.py ./build/ipaddr
+    RT_STDOUT=build/ipaddr.stdout RT_STDERR=build/ipaddr.stderr \
+    gdb -batch -nx -x tracer/trace.py ./build/ipaddr
 
 Variáveis de ambiente:
-    RT_CRATE      nome do crate (o nome do binário); o ponto de partida é <crate>::main
-    RT_SOURCE     nome do arquivo .rs do usuário; só frames desse arquivo entram no trace
+    RT_CRATE      nome do crate; o ponto de partida é <crate>::main
+    RT_SOURCE     arquivo .rs do usuário; só frames desse arquivo entram no trace
     RT_OUT        caminho do JSON de saída
-    RT_STDOUT     para onde vai a saída do programa (separada do GDB)
+    RT_STDOUT     arquivo que recebe a saída padrão do programa
+    RT_STDERR     arquivo que recebe a saída de erro (mensagem de panic)
+    RT_STDIN      arquivo usado como entrada padrão (opcional)
     RT_MAX_STEPS  limite de passos (padrão 500)
+    RT_TIMEOUT    limite de tempo em segundos (padrão 20)
     RT_RUSTC      texto de `rustc --version`, gravado no trace
 
 Limitações conhecidas (ver docs/PLANEJAMENTO.md):
     - não segue ponteiros para o heap (fase 2)
-    - não sabe se um valor foi movido (fase 4)
-    - variável cujo `let` ainda não terminou pode aparecer com lixo
+    - não sabe se um valor foi movido (fase 6)
+    - escopos do DWARF são aproximados: variáveis podem sumir antes da hora
 """
 
 import json
 import os
-import os.path
+import re
+import sys
+import time
 
 import gdb
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from layout import describe_layout  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
 SOURCE = os.path.basename(os.environ["RT_SOURCE"])
 OUT = os.environ["RT_OUT"]
 STDOUT = os.environ.get("RT_STDOUT", "/dev/null")
+STDERR = os.environ.get("RT_STDERR", "/dev/null")
+STDIN = os.environ.get("RT_STDIN", "")
 MAX_STEPS = int(os.environ.get("RT_MAX_STEPS", "500"))
+TIMEOUT = float(os.environ.get("RT_TIMEOUT", "20"))
 RUSTC = os.environ.get("RT_RUSTC", "")
 
-TRACE_VERSION = 0
+TRACE_VERSION = 1
+MAX_VALUE_CHARS = 300
 
+state = {"panicked": False}
+panic_bp = None
+
+
+# ---------------------------------------------------------------- utilidades
 
 def is_user_frame(frame):
     sal = frame.find_sal()
     return sal.symtab is not None and os.path.basename(sal.symtab.filename) == SOURCE
 
 
+def process_alive():
+    inf = gdb.selected_inferior()
+    return inf is not None and inf.pid != 0
+
+
 def read_bytes(addr, size):
     if size == 0:
         return ""
-    raw = bytes(gdb.selected_inferior().read_memory(addr, size))
-    return raw.hex(" ")
+    return bytes(gdb.selected_inferior().read_memory(addr, size)).hex(" ")
 
+
+def file_size(path):
+    try:
+        return os.path.getsize(path)
+    except OSError:
+        return 0
+
+
+def on_stop(event):
+    if isinstance(event, gdb.BreakpointEvent) and panic_bp is not None and panic_bp in event.breakpoints:
+        state["panicked"] = True
+
+
+# ---------------------------------------------------------------- variáveis
 
 def collect_locals(frame, current_line):
     """Variáveis visíveis na linha atual, da mais interna para a mais externa.
 
     Sobe pelos blocos léxicos até o bloco da função. Uma variável só entra se
-    foi declarada antes da linha atual (evita mostrar lixo de `let` futuro).
-    Se dois blocos têm o mesmo nome (sombreamento), vale o mais interno.
+    foi declarada antes da linha atual (evita mostrar lixo de um `let` futuro).
+    Com sombreamento, vale a declaração do bloco mais interno.
     """
     seen = set()
     result = []
@@ -61,9 +97,7 @@ def collect_locals(frame, current_line):
         return result
     while block is not None:
         for sym in block:
-            if not (sym.is_variable or sym.is_argument):
-                continue
-            if sym.name in seen:
+            if not (sym.is_variable or sym.is_argument) or sym.name in seen:
                 continue
             if not sym.is_argument and sym.line >= current_line:
                 continue
@@ -85,69 +119,134 @@ def describe_var(frame, sym):
             addr = int(val.address)
             entry["addr"] = hex(addr)
             entry["bytes"] = read_bytes(addr, val.type.sizeof)
-        entry["value"] = str(val)
+        text = str(val)
+        entry["value"] = text if len(text) <= MAX_VALUE_CHARS else text[:MAX_VALUE_CHARS] + "…"
     except (gdb.error, gdb.MemoryError, RuntimeError) as exc:
         entry["error"] = str(exc)
+        return entry
+    try:
+        entry["layout"] = describe_layout(val, sym.type)
+    except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
+        entry["layout_error"] = str(exc)
     return entry
 
 
 def snapshot():
+    """Estado atual: frames do usuário, do mais recente ao mais antigo."""
     frames = []
     frame = gdb.newest_frame()
     while frame is not None:
         if is_user_frame(frame):
             sal = frame.find_sal()
-            frames.append(
-                {
-                    "function": frame.name(),
-                    "line": sal.line,
-                    "locals": collect_locals(frame, sal.line),
-                }
-            )
+            frames.append({"function": frame.name(), "line": sal.line,
+                           "locals": collect_locals(frame, sal.line)})
         frame = frame.older()
-    top = gdb.newest_frame().find_sal()
-    return {"line": top.line, "frames": frames}
+    line = frames[0]["line"] if frames else None
+    return {"line": line, "depth": len(frames), "stdout_len": file_size(STDOUT), "frames": frames}
 
 
-def process_alive():
-    inf = gdb.selected_inferior()
-    return inf is not None and inf.pid != 0
+def mark_changes(steps):
+    """Marca em cada variável se ela é nova ou se seus bytes mudaram desde o passo anterior.
 
+    A chave junta a posição do frame contada de baixo (main = 0), o nome e o
+    endereço: assim duas chamadas da mesma função não se confundem.
+    """
+    previous = {}
+    for step in steps:
+        current = {}
+        total = len(step["frames"])
+        for i, frame in enumerate(step["frames"]):
+            for var in frame["locals"]:
+                key = (total - 1 - i, frame["function"], var["name"], var.get("addr"))
+                current[key] = var.get("bytes")
+                var["changed"] = key not in previous or previous[key] != var.get("bytes")
+        previous = current
+
+
+# ---------------------------------------------------------------- execução
 
 def step_into_user_code():
     """Avança até o início da próxima linha do código do usuário.
 
-    `step` pode entrar em código da biblioteca padrão (String::from, println!);
-    nesse caso sai com `finish`. Depois de um `finish` o programa fica no meio
-    de uma linha, então continua dando `step` até parar no começo de uma linha:
-    assim cada passo do trace é uma linha nova, sem repetições.
+    - `step` pode entrar em código da biblioteca padrão (String::from,
+      println!); nesse caso sai com `finish`.
+    - Depois de um `finish` o programa fica no meio de uma linha, então
+      continua dando `step` até o começo de uma linha.
+    - Uma linha pode ter vários pontos de início no código gerado. Se voltou à
+      mesma linha, no mesmo frame, num endereço mais adiante, ainda é a mesma
+      execução da linha: continua. Um laço volta para um endereço anterior,
+      então cada volta do laço continua aparecendo.
+    Para se o programa terminar ou entrar em pânico.
     """
+    start = gdb.newest_frame()
+    start_line, start_pc = start.find_sal().line, start.pc()
     gdb.execute("step", to_string=True)
-    for _ in range(200):
-        if not process_alive():
+    for _ in range(500):
+        if not process_alive() or state["panicked"]:
             return
         frame = gdb.newest_frame()
         if not is_user_frame(frame):
             gdb.execute("finish", to_string=True)
             continue
-        if frame.pc() == frame.find_sal().pc:
+        sal = frame.find_sal()
+        at_line_start = frame.pc() == sal.pc
+        same_execution = frame == start and sal.line == start_line and frame.pc() > start_pc
+        if at_line_start and not same_execution:
             return
         gdb.execute("step", to_string=True)
     raise RuntimeError("não consegui voltar ao início de uma linha do usuário")
 
 
+def parse_panic(stderr_text, fallback_line):
+    m = re.search(r"panicked at (.+?):(\d+):(\d+):\n(.*?)(?:\nnote:|\nstack backtrace:|\Z)", stderr_text, re.S)
+    if not m:
+        return {"message": stderr_text.strip()[:500], "line": fallback_line}
+    return {"message": m.group(4).strip(), "line": int(m.group(2)), "column": int(m.group(3)),
+            "file": os.path.basename(m.group(1))}
+
+
+def exit_code():
+    try:
+        return int(gdb.parse_and_eval("$_exitcode"))
+    except (gdb.error, RuntimeError):
+        return None
+
+
 def main():
+    global panic_bp
     gdb.execute("set pagination off")
     gdb.execute("set confirm off")
     gdb.execute("set print pretty off")
+    gdb.execute("set environment RUST_BACKTRACE 0")
+    gdb.events.stop.connect(on_stop)
     gdb.execute(f"break {CRATE}::main", to_string=True)
-    gdb.execute(f"run > {STDOUT}", to_string=True)
+    panic_bp = gdb.Breakpoint("__rustc::rust_begin_unwind", internal=True)
 
+    redirect = f"> {STDOUT} 2> {STDERR}"
+    if STDIN:
+        redirect = f"< {STDIN} " + redirect
+    gdb.execute(f"run {redirect}", to_string=True)
+
+    started = time.monotonic()
     steps = []
     stop_reason = "max_steps"
+    panic = None
     for _ in range(MAX_STEPS):
+        if time.monotonic() - started > TIMEOUT:
+            stop_reason = "timeout"
+            break
         if not process_alive():
             stop_reason = "exited"
+            break
+        if state["panicked"]:
+            snap = snapshot()
+            snap["panic"] = True
+            steps.append(snap)
+            panic_line = snap["line"]
+            gdb.execute("continue", to_string=True)  # deixa a mensagem ser escrita
+            with open(STDERR, encoding="utf-8", errors="replace") as fh:
+                panic = parse_panic(fh.read(), panic_line)
+            stop_reason = "panic"
             break
         if not is_user_frame(gdb.newest_frame()):
             stop_reason = "left_user_code"
@@ -159,12 +258,17 @@ def main():
             stop_reason = "exited" if not process_alive() else f"gdb_error: {exc}"
             break
 
+    mark_changes(steps)
     trace = {
         "version": TRACE_VERSION,
         "source": SOURCE,
         "crate": CRATE,
         "rustc": RUSTC,
+        "stdin": open(STDIN, encoding="utf-8", errors="replace").read() if STDIN else None,
         "stop_reason": stop_reason,
+        "exit_code": exit_code() if not process_alive() else None,
+        "panic": panic,
+        "compile_errors": [],
         "steps": steps,
     }
     with open(OUT, "w", encoding="utf-8") as fh:

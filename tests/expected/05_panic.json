@@ -1,0 +1,352 @@
+{
+ "version": 1,
+ "source": "05_panic.rs",
+ "stop_reason": "panic",
+ "exit_code": 101,
+ "stdin": null,
+ "panic": {
+  "message": "index out of bounds: the len is 3 but the index is 10",
+  "line": 5
+ },
+ "compile_errors": [],
+ "stdout": "antes\n",
+ "steps": [
+  {
+   "line": 9,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_05_panic::main",
+     "line": 9,
+     "locals": []
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_05_panic::main",
+     "line": 10,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 6,
+   "frames": [
+    {
+     "function": "ex_05_panic::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 6,
+   "frames": [
+    {
+     "function": "ex_05_panic::pegar",
+     "line": 5,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "&[i32]",
+       "size": 16,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "&[i32] [1, 2, 3]",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      },
+      {
+       "name": "i",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "usize",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 00 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_05_panic::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 6,
+   "panic": true,
+   "frames": [
+    {
+     "function": "ex_05_panic::pegar",
+     "line": 5,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "&[i32]",
+       "size": 16,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "&[i32] [1, 2, 3]",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      },
+      {
+       "name": "i",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "usize",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 00 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_05_panic::main",
+     "line": 11,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "changed": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

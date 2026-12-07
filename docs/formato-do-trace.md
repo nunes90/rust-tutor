@@ -1,62 +1,126 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o visualizador. Qualquer mudança incompatível sobe o campo `version`.
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`.
 
-## Versão 0 (atual, fase 0)
+## Versão 1 (fase 1)
 
 ```jsonc
 {
-  "version": 0,
-  "source": "01_ipaddr.rs",          // arquivo do usuário
+  "version": 1,
+  "source": "01_ipaddr.rs",
   "crate": "ex_01_ipaddr",
-  "rustc": "rustc 1.97.0 (...)",
-  "stop_reason": "exited",            // exited | max_steps | left_user_code | gdb_error: ...
-  "steps": [
+  "rustc": "rustc 1.99.1 (...)",
+  "stdin": null,                       // texto usado como entrada padrão, ou null
+  "stop_reason": "exited",             // ver tabela abaixo
+  "exit_code": 0,                      // null se o processo não terminou
+  "panic": null,                       // ou { "message", "line", "column", "file" }
+  "compile_errors": [],                // ver abaixo; se houver erro, steps vem vazio
+  "steps": [ /* passos */ ]
+}
+```
+
+| `stop_reason` | Significado |
+|---|---|
+| `exited` | o programa terminou normalmente |
+| `panic` | o programa entrou em pânico; o último passo tem `"panic": true` |
+| `compile_error` | não compilou; veja `compile_errors` |
+| `max_steps` | atingiu `RT_MAX_STEPS` (laço longo ou infinito) |
+| `timeout` | atingiu `RT_TIMEOUT` segundos |
+| `left_user_code` | a execução saiu do arquivo do usuário sem terminar |
+| `gdb_error: ...` | erro do GDB |
+
+### Passo
+
+```jsonc
+{
+  "line": 12,            // próxima linha a executar, como no Python Tutor
+  "depth": 1,            // quantos frames do usuário existem (para step over/into/out)
+  "stdout_len": 0,       // bytes que o programa já tinha escrito na saída padrão
+  "panic": true,         // só no último passo, quando houve pânico
+  "frames": [            // do mais recente para o mais antigo; só frames do usuário
     {
-      "line": 12,                     // próxima linha a executar
-      "frames": [                     // do mais recente para o mais antigo; só frames do usuário
-        {
-          "function": "ex_01_ipaddr::main",
-          "line": 12,
-          "locals": [
-            {
-              "name": "_home",
-              "is_arg": false,
-              "decl_line": 11,
-              "type": "ex_01_ipaddr::IpAddr",
-              "size": 24,
-              "addr": "0x7fffffff9e38",
-              "bytes": "ff ff ff ff ff ff ff ff 7f 00 00 01 ...",
-              "value": "ex_01_ipaddr::IpAddr::V4(127, 0, 0, 1)"
-            }
-          ]
-        }
-      ]
+      "function": "ex_01_ipaddr::main",
+      "line": 12,
+      "locals": [ /* variáveis */ ]
     }
   ]
 }
 ```
 
-Observações:
+Para mostrar o console até o passo atual, o frontend pega os primeiros `stdout_len` bytes da saída do programa (o servidor manda os dois juntos a partir da fase 3).
 
-- `line` é a linha que **ainda vai** executar, como no Python Tutor.
-- `bytes` está na ordem da memória (little-endian em x86-64).
-- `value` é o texto do GDB, útil para depurar, mas o visualizador não deve depender do formato dele.
-- Se a leitura falhar, a variável vem com `error` em vez de `type`/`bytes`/`value`.
+### Variável
 
-## Planejado para a versão 1 (fases 1 e 2)
+```jsonc
+{
+  "name": "_home",
+  "is_arg": false,
+  "decl_line": 11,
+  "type": "ex_01_ipaddr::IpAddr",
+  "size": 24,
+  "addr": "0x7fffffff9e38",
+  "bytes": "ff ff ff ff ff ff ff ff 7f 00 00 01 ...",   // ordem da memória (little-endian)
+  "value": "ex_01_ipaddr::IpAddr::V4(127, 0, 0, 1)",    // texto do GDB; não depender do formato
+  "changed": true,        // nova neste passo ou com bytes diferentes do passo anterior
+  "layout": { "segments": [...], "enums": [...] }
+}
+```
 
-Campos novos, ainda sem forma definitiva:
+Se a leitura falhar, vem `error` no lugar de `type`/`bytes`/`value`. Se só o layout falhar, vem `layout_error`.
 
-- Por variável, `layout`: lista de `{ "path": "V4.0", "offset": 8, "size": 1, "role": "data" }`, com `role` em `data | tag | niche | padding | unused`.
-- Por enum, `variant` e `discriminant`: `{ "kind": "niche", "field": "cap" }` ou `{ "kind": "tag", "offset": 0, "size": 1 }`.
-- Por passo, `stdout_len`: quantos bytes de saída o programa já tinha escrito.
+### Layout
+
+`segments` cobre todos os bytes do valor, em ordem de offset:
+
+```jsonc
+{ "path": "V4.__0", "offset": 8, "size": 1, "role": "data", "type": "u8" }
+{ "path": "V6.__0.vec.buf.inner.ptr.pointer.pointer", "offset": 8, "size": 8,
+  "role": "data", "type": "*const u8", "pointer": true }
+```
+
+| `role` | Significado |
+|---|---|
+| `data` | dado de um campo (da variante ativa, num enum) |
+| `tag` | tag separada de um enum, ou o valor inteiro de um enum sem dados |
+| `niche` | bytes onde mora a marca do enum, vistos de uma variante que não os usa |
+| `padding` | bytes de alinhamento entre campos de uma struct ou tupla |
+| `unused` | bytes de um enum que a variante ativa não usa |
+
+`path` segue os nomes do DWARF: campos de tupla e variantes tuple-like se chamam `__0`, `__1`…; elementos de array, `[0]`, `[1]`…. Os caminhos dentro da biblioteca padrão são longos (`vec.buf.inner.cap.__0`); encurtar é papel do frontend.
+
+`enums` tem um item para cada enum encontrado no valor, inclusive dentro de campos:
+
+```jsonc
+{
+  "path": "",                          // "" = o próprio valor
+  "type": "ex_01_ipaddr::IpAddr",
+  "active": "V4",
+  "variants": { "V4": [["__0", 8, 1], ...], "V6": [["__0.vec.buf.inner.cap.__0", 0, 8], ...] },
+  "kind": "niche",                     // niche | tag | unknown
+  "discriminant": { "offset": 0, "size": 8 },
+  "niche_in": "V6.__0.vec.buf.inner.cap.__0"   // só quando kind == "niche"
+}
+```
+
+Em `variants`, cada variante lista seus campos achatados como `[caminho, offset, tamanho]`, relativos ao início do enum.
+
+### Erro de compilação
+
+```jsonc
+{
+  "level": "error",                    // error | warning
+  "code": "E0382",
+  "message": "borrow of moved value: `s`",
+  "line": 6, "column": 16, "end_line": 6, "end_column": 19,
+  "label": "value borrowed here after move",
+  "rendered": "error[E0382]: ..."      // texto completo, como no terminal
+}
+```
+
+## Planejado para a versão 2 (fase 2)
+
 - Por passo, `heap`: objetos `{ "id": "h1", "addr": "...", "size": 3, "bytes": "...", "type": "str" }`.
-- Por variável que aponta para algo, `points_to`: id de um objeto do heap ou caminho de uma variável da stack.
-- Endereços normalizados para os testes: `stack+0x10`, `h1`.
-- Por passo, `depth`: profundidade da stack do usuário, para step over, step into e step out no frontend.
-- No topo, `stdin`: a entrada usada na execução.
-- No topo, `panic`: `{ "message": "...", "line": 12 }` quando o programa entra em pânico.
-- No topo, `compile_errors`: diagnósticos do `rustc` quando o código não compila (aí `steps` vem vazio).
+- Por segmento que é ponteiro, `points_to`: id de um objeto do heap ou caminho de uma variável da stack.
+- Rótulos estáveis de endereço já são usados nos testes (`A1`, `A2`); avaliar se valem no trace.
 
-Fase 4 acrescenta `state` por variável: `live | moved | dropped`.
+A fase 6 acrescenta `state` por variável: `live | moved | dropped`.
