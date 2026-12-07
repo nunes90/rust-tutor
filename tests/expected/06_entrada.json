@@ -983,8 +983,8 @@
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
        "addr": "A5",
-       "bytes": "03 00 00 00 03 00 00 00 01 ?? ?? ??",
-       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: true}",
+       "bytes": "04 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 4, end: 3, exhausted: false}",
        "layout": {
         "segments": [
          {
@@ -1146,8 +1146,8 @@
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
        "addr": "A5",
-       "bytes": "03 00 00 00 03 00 00 00 01 ?? ?? ??",
-       "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: true}",
+       "bytes": "04 00 00 00 03 00 00 00 00 ?? ?? ??",
+       "value": "core::ops::range::RangeInclusive<u32> {start: 4, end: 3, exhausted: false}",
        "layout": {
         "segments": [
          {

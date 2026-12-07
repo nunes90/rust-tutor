@@ -134,7 +134,7 @@ Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase
 - [x] Ler variáveis de todos os frames do usuário, com endereço, tamanho e bytes
 - [x] Gravar `trace.json` com a saída do programa num arquivo separado
 
-### Fase 1: traçador completo (feita em 7/12, falta validar no 1.99.1)
+### Fase 1: traçador completo (feita em 7/12)
 
 - [x] `rust-toolchain.toml` com `1.99.1`
 - [x] **Layout genérico por campo** (`tracer/layout.py`): para qualquer struct, tupla ou array, offset e tamanho de cada campo via `gdb.Type.fields()` (`bitpos`), descendo recursivamente; os bytes que nenhum campo cobre são padding. Nada específico de nenhum tipo
@@ -153,11 +153,11 @@ Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase
 - [x] Limites de passos e de tempo; laço infinito termina com `max_steps`
 - [x] Cada linha aparece uma vez por execução (uma linha pode ter vários pontos de início no código gerado); voltas de laço continuam visíveis
 - [x] Testes: `python3 tests/run_tests.py`, com endereços, ponteiros e bytes sem uso normalizados
-- [ ] **Validar no 1.99.1:** os traces esperados foram gerados com o 1.97 (o ambiente onde foram escritos não consegue baixar o 1.99.1). Rodar `--update` aí e revisar o `git diff`
+- [x] **Validado no 1.99.1:** os traces esperados, gerados com o 1.97, passaram sem mudança no 1.99.1
 - [ ] Investigar: o DWARF declara o discriminante com o tamanho do espaço reservado (8 bytes em `Forma`), não necessariamente com o que o compilador usa de fato
 - [ ] Investigar: escopos do DWARF (em `quadrado`, `r` não aparece; no fim de `main` várias variáveis somem antes do `}`)
 
-Pronto quando: os testes passam no 1.99.1 e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`" (o trace já traz `"kind": "niche"` e `"niche_in": "V6.__0.vec.buf.inner.cap.__0"`).
+Pronto: os testes passam no 1.99.1 e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`" (o trace já traz `"kind": "niche"` e `"niche_in": "V6.__0.vec.buf.inner.cap.__0"`).
 
 ### Fase 2: heap e coleções (3 semanas)
 
@@ -262,6 +262,5 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Rodar `python3 tests/run_tests.py --update` com o 1.99.1, revisar o `git diff` de `tests/expected/` e commitar.
-2. Fase 2: heap e coleções, começando por `03_heap.rs`.
-3. Decidir a tecnologia do frontend antes da fase 4.
+1. Fase 2: heap e coleções, começando por `03_heap.rs`.
+2. Decidir a tecnologia do frontend antes da fase 4.

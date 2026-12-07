@@ -73,7 +73,8 @@ def mask_bytes(text, layout):
 
 def run_example(src):
     name = src.stem
-    subprocess.run([str(ROOT / "scripts" / "run.sh"), str(src)], cwd=ROOT,
+    # Via bash, para não depender do bit de execução do run.sh.
+    subprocess.run(["bash", str(ROOT / "scripts" / "run.sh"), str(src)], cwd=ROOT,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     trace_path = ROOT / "build" / f"{name}.trace.json"
     if not trace_path.exists():
