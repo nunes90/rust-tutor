@@ -6,6 +6,8 @@
   import DebuggerView from './lib/DebuggerView.svelte';
   import RegisterMap from './lib/RegisterMap.svelte';
   import RunView from './lib/RunView.svelte';
+  import ArrayView from './lib/ArrayView.svelte';
+  import { findArrays } from './lib/arrays';
   import {
     fetchExamples, fetchHealth, fetchProjectRun, fetchProjectTrace, fetchRun, fetchTrace, openProject,
   } from './lib/api';
@@ -28,7 +30,7 @@
   let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
-  let tab = $state<'memoria' | 'debugger'>('memoria');
+  let tab = $state<'memoria' | 'debugger' | 'array'>('memoria');
   let selectedFrame = $state(0);
   let selected = $state<string | null>(null);
   let loading = $state(false);
@@ -100,6 +102,19 @@
       return acc;
     }, {}),
   );
+  /** Algum passo tem um array: só então a aba Array aparece. */
+  const hasArrays = $derived(steps.some((s) => findArrays(s).length > 0));
+  // Um trace novo sem arrays: a aba Array some, então volta para Memória.
+  $effect(() => {
+    if (tab === 'array' && !hasArrays) tab = 'memoria';
+  });
+
+  /** Código de uma linha (a visão de array procura comparações entre elementos). */
+  function lineText(file: string | null | undefined, line: number): string {
+    const text = inProject ? project?.files.find((f) => f.path === file)?.content ?? '' : code;
+    return text.split('\n')[line - 1] ?? '';
+  }
+
   const isBreak = (i: number) => {
     const key = stepKey(steps[i], inProject);
     return key !== null && breakpoints.has(key);
@@ -663,11 +678,16 @@
         <div class="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'memoria'} class:active={tab === 'memoria'} onclick={() => (tab = 'memoria')}>Memória</button>
           <button role="tab" aria-selected={tab === 'debugger'} class:active={tab === 'debugger'} onclick={() => (tab = 'debugger')}>Debugger</button>
+          {#if hasArrays}
+            <button role="tab" aria-selected={tab === 'array'} class:active={tab === 'array'} onclick={() => (tab = 'array')}>Array</button>
+          {/if}
         </div>
 
         <div class="panel">
           {#if tab === 'memoria'}
             <MemoryView {step} {selected} showFiles={inProject} onselect={(k) => (selected = selected === k ? null : k)} />
+          {:else if tab === 'array' && hasArrays}
+            <ArrayView {steps} {index} {lineText} />
           {:else}
             <DebuggerView
               {step}

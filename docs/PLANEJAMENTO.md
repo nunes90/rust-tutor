@@ -276,7 +276,11 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 A diferença para o app: cada animação é dirigida pelo trace de um programa Rust de verdade, que a pessoa pode editar.
 
 - [ ] Galeria de exemplos, com uma seção por capítulo do Rust Book
-- [ ] **Visão de array:** um `Vec` ou array vira barras; variáveis de índice (`i`, `j`, `mid`) viram ponteiros sobre as barras; contadores de comparações e trocas
+- [x] **Visão de array** (8/12), aba "Array", só no frontend (`web/src/lib/arrays.ts`), a partir do trace que já existe:
+  - arrays: buffers de `Vec`, fatias, `VecDeque` e arrays `[T; N]` na stack, até 64 elementos; números viram barras (com valores negativos abaixo do eixo), o resto vira caixas. Uma fatia `&mut [T]` e o `Vec` dono são o mesmo objeto, então aparecem juntos ("v / numeros")
+  - índices: o Rust obriga índices a serem `usize`, então toda variável `usize` do frame que enxerga o array, com valor entre 0 e len, vira um marcador ("fim" para len); inteiros de outros tipos só com nomes de índice (lo, hi, esq, dir...)
+  - contadores até o passo: trocas (duas posições que trocaram de valor), escritas (posições que mudaram) e comparações (passos numa linha que compara um elemento indexado). Na bolha de `[5, 2, 8, 1, 9, 3]`: 7 trocas, 14 escritas, 15 comparações
+  - posições que mudaram no passo em destaque. Exemplo `15_ordenacao.rs` (bolha e busca binária)
 - [ ] Algoritmos, em ordem: ordenação (bolha, seleção, inserção, merge, quick), busca binária, dois ponteiros, janela deslizante, recursão (árvore de chamadas a partir da stack), programação dinâmica (tabela), guloso, busca em strings, caminhos em grade, backtracking
 - [ ] Tabela de complexidade por algoritmo
 - [ ] **Estruturas:** `Vec`, lista ligada com `Option<Box<Node>>`, pilha e fila com `Vec` e `VecDeque`, árvore de busca binária, grafo com lista de adjacência, `HashMap`, `BinaryHeap`

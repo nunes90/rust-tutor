@@ -7,6 +7,8 @@ import {
 } from './navigation';
 import { borrowKind, borrowNote, captureNote, decodePrimitive, describe, frameName, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
+import { arrayStats, changedPositions, findArrays, findPointers } from './arrays';
+import { readFileSync as readSource } from 'node:fs';
 
 function load(name: string): Trace {
   return JSON.parse(readFileSync(new URL(`../../../tests/expected/${name}.json`, import.meta.url), 'utf8'));
@@ -280,5 +282,43 @@ group('closures e traits', () => {
     expect(names).toContain('Nome::fmt');
     expect(names).toContain('Nome::drop');
     expect(names.some((n) => /clone|eq/.test(n))).toBe(false);
+  });
+});
+
+group('visão de array', () => {
+  const t = load('15_ordenacao');
+  const source = readSource(new URL('../../../examples/15_ordenacao.rs', import.meta.url), 'utf8').split('\n');
+  const lineText = (_file: string | null | undefined, line: number) => source[line - 1] ?? '';
+  const inBolha = t.steps.map((s, i) => [s, i] as const).filter(([s]) => s.frames[0].function.endsWith('bolha'));
+
+  it('acha o buffer do Vec pela fatia, com os dois nomes', () => {
+    const [step] = inBolha[3];
+    const arrays = findArrays(step);
+    expect(arrays).toHaveLength(1);
+    expect(arrays[0].names).toEqual(['v', 'numeros']);
+    expect(arrays[0].numeric).toBe(true);
+    expect(arrays[0].values).toHaveLength(6);
+  });
+
+  it('os índices usize do frame viram marcadores; n aponta para o fim', () => {
+    const [step] = inBolha.find(([s]) => s.frames[0].locals.some((v) => v.name === 'j'))!;
+    const names = findPointers(step, findArrays(step)[0]).map((p) => p.name);
+    expect(names).toContain('j');
+    expect(names).toContain('n');
+    expect(findPointers(step, findArrays(step)[0]).find((p) => p.name === 'n')!.value).toBe(6);
+  });
+
+  it('conta trocas, escritas e comparações da bolha', () => {
+    const [, last] = inBolha[inBolha.length - 1];
+    const key = findArrays(t.steps[last])[0].key;
+    const stats = arrayStats(t.steps, last + 1, key, lineText);
+    expect(stats.swaps).toBe(7);
+    expect(stats.writes).toBe(14);
+    expect(stats.comparisons).toBe(15);
+  });
+
+  it('posições que mudaram', () => {
+    expect(changedPositions(['5', '2', '8'], ['2', '5', '8'])).toEqual([0, 1]);
+    expect(changedPositions(undefined, ['1'])).toEqual([]);
   });
 });
