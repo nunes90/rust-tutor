@@ -14,6 +14,7 @@ Variáveis de ambiente:
     RT_STDIN      arquivo usado como entrada padrão (opcional)
     RT_MAX_STEPS  limite de passos (padrão 500)
     RT_TIMEOUT    limite de tempo em segundos (padrão 20)
+    RT_MEMORY_BYTES  limite de memória virtual só do programa (o GDB fica livre)
     RT_RUSTC      texto de `rustc --version`, gravado no trace
 
 Limitações conhecidas (ver docs/PLANEJAMENTO.md):
@@ -43,12 +44,13 @@ STDERR = os.environ.get("RT_STDERR", "/dev/null")
 STDIN = os.environ.get("RT_STDIN", "")
 MAX_STEPS = int(os.environ.get("RT_MAX_STEPS", "500"))
 TIMEOUT = float(os.environ.get("RT_TIMEOUT", "20"))
+MEMORY_BYTES = int(os.environ.get("RT_MEMORY_BYTES", "0") or 0)
 RUSTC = os.environ.get("RT_RUSTC", "")
 
 TRACE_VERSION = 2
 MAX_VALUE_CHARS = 300
 
-state = {"panicked": False}
+state = {"panicked": False, "signal": None}
 registry = Registry()
 # Frames do usuário vivos e as linhas que cada um já executou: [(gdb.Frame, set())].
 # gdb.Frame compara pela identidade do frame, então o mesmo frame é reconhecido
@@ -94,6 +96,13 @@ def file_size(path):
 def on_stop(event):
     if isinstance(event, gdb.BreakpointEvent) and panic_bp is not None and panic_bp in event.breakpoints:
         state["panicked"] = True
+    elif isinstance(event, gdb.SignalEvent):
+        state["signal"] = event.stop_signal
+
+
+def stopped():
+    """O programa terminou, entrou em pânico ou recebeu um sinal (SIGABRT, SIGSEGV...)."""
+    return not process_alive() or state["panicked"] or state["signal"] is not None
 
 
 # ---------------------------------------------------------------- variáveis
@@ -140,13 +149,13 @@ def skip_to_body():
     if target is None:
         return
     for _ in range(50):
-        if not process_alive() or state["panicked"]:
+        if stopped():
             return
         current = gdb.newest_frame()
         if current != frame or current.find_sal().line == target:
             return
         gdb.execute("step", to_string=True)
-        while process_alive() and not state["panicked"] and not is_user_frame(gdb.newest_frame()):
+        while not stopped() and not is_user_frame(gdb.newest_frame()):
             gdb.execute("finish", to_string=True)
 
 
@@ -291,7 +300,7 @@ def step_into_user_code():
     start_line, start_pc = start.find_sal().line, start.pc()
     gdb.execute("step", to_string=True)
     for _ in range(500):
-        if not process_alive() or state["panicked"]:
+        if stopped():
             return
         frame = gdb.newest_frame()
         if not is_user_frame(frame):
@@ -331,6 +340,11 @@ def main():
     gdb.execute(f"break {CRATE}::main", to_string=True)
     panic_bp = gdb.Breakpoint("__rustc::rust_begin_unwind", internal=True)
 
+    if MEMORY_BYTES:
+        # O limite vale só para o programa: o GDB precisa de bem mais memória
+        # virtual que ele, e um limite no GDB o impede de iniciar (GDB 18).
+        kb = MEMORY_BYTES // 1024
+        gdb.execute(f"""set exec-wrapper sh -c 'ulimit -v {kb}; exec "$0" "$@"'""")
     redirect = f"> {STDOUT} 2> {STDERR}"
     if STDIN:
         redirect = f"< {STDIN} " + redirect
@@ -341,6 +355,7 @@ def main():
     steps = []
     stop_reason = "max_steps"
     panic = None
+    signal = None
     for _ in range(MAX_STEPS):
         if time.monotonic() - started > TIMEOUT:
             stop_reason = "timeout"
@@ -358,6 +373,14 @@ def main():
                 panic = parse_panic(fh.read(), panic_line)
             stop_reason = "panic"
             break
+        if state["signal"] is not None:
+            # Ex.: SIGABRT de memória esgotada. O passo mostra a stack naquele momento.
+            snap = snapshot()
+            snap["signal"] = state["signal"]
+            steps.append(snap)
+            signal = state["signal"]
+            stop_reason = "signal"
+            break
         if not is_user_frame(gdb.newest_frame()):
             stop_reason = "left_user_code"
             break
@@ -367,7 +390,7 @@ def main():
         depth_before = steps[-1]["depth"]
         try:
             step_into_user_code()
-            if process_alive() and not state["panicked"] and count_user_frames() > depth_before:
+            if not stopped() and count_user_frames() > depth_before:
                 skip_to_body()
         except gdb.error as exc:
             stop_reason = "exited" if not process_alive() else f"gdb_error: {exc}"
@@ -383,6 +406,7 @@ def main():
         "stop_reason": stop_reason,
         "exit_code": exit_code() if not process_alive() else None,
         "panic": panic,
+        "signal": signal,
         "compile_errors": [],
         "steps": steps,
     }

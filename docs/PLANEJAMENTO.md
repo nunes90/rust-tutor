@@ -98,19 +98,21 @@ Algoritmos, estruturas de dados e ferramentas usam o mesmo motor: são programas
 | D5 | Servidor em Rust (axum) | Prática de Rust; processos, limites e JSON são tarefas boas para o livro |
 | D6 | Ownership pela MIR do compilador | Move e drop não aparecem nos bytes (confirmado na fase 0) |
 | D7 | Local primeiro, público depois | Executar código de estranhos exige sandbox; fica para a fase 9 |
-| D8 | Versão do Rust fixa (`1.99.1`) | O layout de `String`, `Vec` e afins muda entre versões |
+| D8 | Versão do Rust fixa (`1.99.1`) | O layout de `String`, `Vec` e afins muda entre versões; o 1.99.1 já se mostrou diferente do 1.97 no `RangeInclusive` |
+| D9 | Frontend em TypeScript + Vite + Svelte + CodeMirror 6 | Mais rápido de construir; ver a comparação abaixo |
+| D10 | Edição 2024 do Rust | A do livro; o `rustc` sozinho usaria a 2015 |
 
-### Decisão em aberto: tecnologia do frontend
+### Tecnologia do frontend (decidida em 7/12)
 
 O app original usa Next.js com o editor Monaco. Com páginas de playground, compilador, algoritmos, estruturas e ferramentas, HTML e JS puros deixam de compensar.
 
 | Opção | A favor | Contra |
 |---|---|---|
-| **TypeScript + Vite + Svelte + CodeMirror 6** (recomendada) | Rápido de construir; CodeMirror é leve e tem modo Rust | Mais uma linguagem no projeto |
+| **TypeScript + Vite + Svelte + CodeMirror 6** (escolhida) | Rápido de construir; CodeMirror é leve e tem modo Rust | Mais uma linguagem no projeto |
 | Leptos (Rust no navegador via WebAssembly) | Tudo em Rust; mais prática para o livro | Mais lento para construir; integrar o editor dá trabalho |
 | TypeScript + React + Monaco | Igual ao app original | Monaco é pesado |
 
-Decidir antes de começar a fase 4.
+Escolhida a primeira opção (D9).
 
 ## 4. O que a fase 0 já mostrou
 
@@ -175,23 +177,28 @@ Pronto: os testes passam no 1.99.1 e `IpAddr` mostra "variante V4, marcada pelo 
 
 Pronto: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, ligados às variáveis.
 
-### Fase 3: servidor local (2 semanas)
+### Fase 3: servidor local (feita em 7/12)
 
-- [ ] Projeto Rust `server/` com axum
-- [ ] `POST /api/trace` com `{ code, stdin }` → trace ou `{ errors }` com os diagnósticos do `rustc` em JSON (`--error-format=json`)
-- [ ] `POST /api/run` → saída, código de saída, tempo
-- [ ] Cada execução numa pasta temporária própria, apagada no fim
-- [ ] Limites: tempo de compilação, tempo de execução, memória (`setrlimit`), tamanho da saída
-- [ ] Cache por hash do código e da entrada
-- [ ] `rust-tutor serve` abre o navegador na página do playground
+- [x] Projeto Rust `server/` com axum: módulos `config`, `diagnostics`, `pipeline`, `cache` e `app`
+- [x] `POST /api/trace` com `{ code, stdin }` → trace com a saída do programa; se não compilar, um trace sem passos com `compile_errors` (linha, coluna, código do erro)
+- [x] `POST /api/run` → saída, código de saída, sinal, tempo, `timed_out` e `truncated`
+- [x] `GET /api/examples` (código, título e entrada de cada exemplo) e `GET /api/health` (versões)
+- [x] Cada execução numa pasta temporária própria, apagada no fim
+- [x] Limites: tempo de compilação, de execução e do traçador; memória, CPU e tamanho de arquivo (`setrlimit`); tamanho do código, da entrada e da saída; até 2 execuções ao mesmo tempo
+- [x] Cache dos últimos 64 resultados (cabeçalho `x-cache: hit|miss`); execuções que estouraram o tempo não entram
+- [x] `rust-tutor serve [--port 4000] [--open]`, e também `rust-tutor trace` e `rust-tutor run` na linha de comando
+- [x] Edição 2024 (D10), também no `scripts/run.sh`
+- [x] 17 testes (`cargo test`): rotas, erro de compilação, panic, laço infinito, saída grande, limite de memória, cache
+- [x] Correção encontrada no GDB 18: com limite de memória virtual, o GDB nem inicia. No trace, o limite agora vale só para o programa (`set exec-wrapper` com `ulimit -v`), e um programa morto por sinal (`SIGABRT` de memória esgotada) vira `stop_reason: "signal"`, com a stack do momento
+- [ ] Servir o frontend de `web/dist/` (a rota já existe; falta o frontend)
 
-Pronto quando: `curl` com o exemplo do `IpAddr` devolve o trace; com um erro de sintaxe, devolve a mensagem e a linha.
+Pronto: `curl` com o exemplo do `IpAddr` devolve o trace; com um erro de compilação, devolve a mensagem e a linha.
 
 ### Fase 4: playground e debugger (4 a 5 semanas)
 
 Paridade com a página principal do app.
 
-- [ ] Escolher a tecnologia do frontend (decisão em aberto, seção 3)
+- [ ] Projeto `web/` com Vite, Svelte e TypeScript; `npm run dev` com proxy de `/api` para o servidor local
 - [ ] Editor com destaque de Rust, seletor de exemplos, erros marcados na linha
 - [ ] Visualizar, Pausar, Passo, Parar, Reiniciar; velocidade 0,5x, 1x, 2x, 4x
 - [ ] Linha do tempo arrastável com contador; voltar um passo
@@ -256,6 +263,7 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 | GDB é lento por passo | Espera de vários segundos | Medir na fase 1; cache no servidor; se preciso, passos em lote |
 | `HashMap` sorteia a semente do hash | Posições mudam a cada execução | Normal; nos testes, hasher com semente fixa |
 | Fase 6 depende do nightly | Instalação mais chata | Opção separada |
+| Versões diferentes do GDB | O que funciona na 15 pode falhar na 18 | Testar nas duas; não limitar a memória do próprio GDB |
 | Executar código de terceiros | Segurança | Só local até a fase 9 |
 
 ## 7. Testes
@@ -266,5 +274,4 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Decidir a tecnologia do frontend (seção 3), porque a fase 3 já define o que o servidor devolve.
-2. Fase 3: servidor local.
+1. Fase 4: playground e debugger no navegador, começando pelo editor, os botões de passo e a stack.

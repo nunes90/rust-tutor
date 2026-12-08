@@ -1,4 +1,4 @@
 /build/
-/cli/target/
+/server/target/
 __pycache__/
 *.pyc

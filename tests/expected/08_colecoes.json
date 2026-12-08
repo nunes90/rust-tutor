@@ -3537,7 +3537,7 @@
      "addr": "A18",
      "type": "[u8; 8]",
      "size": 8,
-     "bytes": "01 00 00 00 00 00 00 00",
+     "bytes": "01 ?? ?? ?? ?? ?? ?? 00",
      "collection": "VecDeque",
      "head": 7,
      "len": 2,
@@ -3555,42 +3555,42 @@
         "path": "[1]",
         "offset": 1,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {
         "path": "[2]",
         "offset": 2,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {
         "path": "[3]",
         "offset": 3,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {
         "path": "[4]",
         "offset": 4,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {
         "path": "[5]",
         "offset": 5,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {
         "path": "[6]",
         "offset": 6,
         "size": 1,
-        "role": "data",
+        "role": "unused",
         "type": "u8"
        },
        {

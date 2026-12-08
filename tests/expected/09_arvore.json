@@ -10782,7 +10782,7 @@
      "addr": "A16",
      "type": "[(&str, i32); 4]",
      "size": 96,
-     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 66 66 37 66 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00 09 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 20 20 20 20 20 20 20 20 20 20 20 20 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 00 6c 6f 63 6b 5d 0a 00 2d 6c 69 6e ?? ?? ?? ??",
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00 09 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
      "collection": "HashMap",
      "len": 1,
      "buckets": 4,
@@ -10795,29 +10795,28 @@
         "path": "[0].__0.data_ptr",
         "offset": 0,
         "size": 8,
-        "role": "data",
-        "type": "*mut u8",
-        "pointer": true
+        "role": "unused",
+        "type": "*mut u8"
        },
        {
         "path": "[0].__0.length",
         "offset": 8,
         "size": 8,
-        "role": "data",
+        "role": "unused",
         "type": "usize"
        },
        {
         "path": "[0].__1",
         "offset": 16,
         "size": 4,
-        "role": "data",
+        "role": "unused",
         "type": "i32"
        },
        {
         "path": "",
         "offset": 20,
         "size": 4,
-        "role": "padding"
+        "role": "unused"
        },
        {
         "path": "[1].__0.data_ptr",
@@ -10855,57 +10854,55 @@
         "path": "[2].__0.data_ptr",
         "offset": 48,
         "size": 8,
-        "role": "data",
-        "type": "*mut u8",
-        "pointer": true
+        "role": "unused",
+        "type": "*mut u8"
        },
        {
         "path": "[2].__0.length",
         "offset": 56,
         "size": 8,
-        "role": "data",
+        "role": "unused",
         "type": "usize"
        },
        {
         "path": "[2].__1",
         "offset": 64,
         "size": 4,
-        "role": "data",
+        "role": "unused",
         "type": "i32"
        },
        {
         "path": "",
         "offset": 68,
         "size": 4,
-        "role": "padding"
+        "role": "unused"
        },
        {
         "path": "[3].__0.data_ptr",
         "offset": 72,
         "size": 8,
-        "role": "data",
-        "type": "*mut u8",
-        "pointer": true
+        "role": "unused",
+        "type": "*mut u8"
        },
        {
         "path": "[3].__0.length",
         "offset": 80,
         "size": 8,
-        "role": "data",
+        "role": "unused",
         "type": "usize"
        },
        {
         "path": "[3].__1",
         "offset": 88,
         "size": 4,
-        "role": "data",
+        "role": "unused",
         "type": "i32"
        },
        {
         "path": "",
         "offset": 92,
         "size": 4,
-        "role": "padding"
+        "role": "unused"
        }
       ],
       "enums": []

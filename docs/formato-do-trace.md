@@ -14,6 +14,7 @@ O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança i
   "stop_reason": "exited",             // ver tabela abaixo
   "exit_code": 0,                      // null se o processo não terminou
   "panic": null,                       // ou { "message", "line", "column", "file" }
+  "signal": null,                      // ou o nome do sinal que matou o programa ("SIGABRT")
   "compile_errors": [],                // ver abaixo; se houver erro, steps vem vazio
   "steps": [ /* passos */ ]
 }
@@ -23,6 +24,7 @@ O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança i
 |---|---|
 | `exited` | o programa terminou normalmente |
 | `panic` | o programa entrou em pânico; o último passo tem `"panic": true` |
+| `signal` | o programa recebeu um sinal (ex.: `SIGABRT` ao passar do limite de memória); o último passo tem `"signal": "SIGABRT"` |
 | `compile_error` | não compilou; veja `compile_errors` |
 | `max_steps` | atingiu `RT_MAX_STEPS` (laço longo ou infinito) |
 | `timeout` | atingiu `RT_TIMEOUT` segundos |
@@ -37,6 +39,7 @@ O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança i
   "depth": 1,            // quantos frames do usuário existem (para step over/into/out)
   "stdout_len": 0,       // bytes que o programa já tinha escrito na saída padrão
   "panic": true,         // só no último passo, quando houve pânico
+  "signal": "SIGABRT",   // só no último passo, quando o programa recebeu um sinal
   "frames": [            // do mais recente para o mais antigo; só frames do usuário
     {
       "function": "ex_01_ipaddr::main",

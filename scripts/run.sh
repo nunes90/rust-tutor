@@ -30,7 +30,7 @@ mkdir -p "$build"
 out="$build/$name.trace.json"
 rustc_version="$(cd "$root" && rustc --version)"
 
-if ! (cd "$root" && rustc -g -C opt-level=0 --crate-name "$crate" --error-format=json \
+if ! (cd "$root" && rustc -g -C opt-level=0 --edition 2024 --crate-name "$crate" --error-format=json \
         "$src" -o "$build/$crate" 2> "$build/$name.diagnostics.json"); then
     python3 "$root/tracer/compile_errors.py" "$build/$name.diagnostics.json" "$src" "$out" "$rustc_version"
     echo "não compilou: erros em $out" >&2

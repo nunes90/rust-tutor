@@ -1,0 +1,291 @@
+//! Testes das rotas, chamando o router direto (sem abrir porta).
+
+use std::time::Duration;
+
+use axum::Router;
+use axum::body::Body;
+use axum::http::{Request, StatusCode};
+use http_body_util::BodyExt;
+use rust_tutor::app::{AppState, router};
+use rust_tutor::config::Config;
+use rust_tutor::pipeline::Pipeline;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+async fn app() -> Router {
+    let mut config = Config::for_root(Config::default_root());
+    config.limits.run_timeout = Duration::from_secs(2);
+    config.limits.trace_timeout = Duration::from_secs(10);
+    config.limits.max_steps = 40;
+    config.limits.max_output_bytes = 4096;
+    config.limits.memory_bytes = 512 * 1024 * 1024;
+    router(AppState::new(
+        Pipeline::new(config).await.expect("rustc e gdb instalados"),
+    ))
+}
+
+async fn send(
+    app: &Router,
+    method: &str,
+    path: &str,
+    body: Option<Value>,
+) -> (StatusCode, Option<String>, Value) {
+    let request = Request::builder()
+        .method(method)
+        .uri(path)
+        .header("content-type", "application/json")
+        .body(
+            body.map(|b| Body::from(b.to_string()))
+                .unwrap_or_else(Body::empty),
+        )
+        .unwrap();
+    let response = app.clone().oneshot(request).await.unwrap();
+    let status = response.status();
+    let cache = response
+        .headers()
+        .get("x-cache")
+        .map(|v| v.to_str().unwrap().to_string());
+    let bytes = response.into_body().collect().await.unwrap().to_bytes();
+    let value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+    (status, cache, value)
+}
+
+fn example(name: &str) -> String {
+    std::fs::read_to_string(
+        Config::default_root()
+            .join("examples")
+            .join(format!("{name}.rs")),
+    )
+    .unwrap()
+}
+
+#[tokio::test]
+async fn health_mostra_as_versoes() {
+    let (status, _, v) = send(&app().await, "GET", "/api/health", None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(v["rustc"].as_str().unwrap().starts_with("rustc "));
+    assert!(v["gdb"].as_str().unwrap().contains("gdb"));
+    assert_eq!(v["edition"], "2024");
+}
+
+#[tokio::test]
+async fn lista_os_exemplos_com_titulo_e_entrada() {
+    let (status, _, v) = send(&app().await, "GET", "/api/examples", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let list = v.as_array().unwrap();
+    assert!(list.len() >= 9);
+    let ip = list.iter().find(|e| e["name"] == "01_ipaddr").unwrap();
+    assert!(ip["title"].as_str().unwrap().contains("nicho"));
+    let entrada = list.iter().find(|e| e["name"] == "06_entrada").unwrap();
+    assert_eq!(entrada["stdin"], "3\n");
+}
+
+#[tokio::test]
+async fn traca_o_ipaddr_com_nicho_e_heap() {
+    let (status, cache, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": example("01_ipaddr") })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(cache.as_deref(), Some("miss"));
+    assert_eq!(t["stop_reason"], "exited");
+    assert_eq!(t["stdout"], "tamanho de IpAddr: 24\n");
+    let steps = t["steps"].as_array().unwrap();
+    let all_locals: Vec<&Value> = steps
+        .iter()
+        .flat_map(|s| s["frames"][0]["locals"].as_array().unwrap())
+        .collect();
+    let home = all_locals.iter().find(|v| v["name"] == "_home").unwrap();
+    assert_eq!(home["layout"]["enums"][0]["kind"], "niche");
+    let texts: Vec<&str> = steps
+        .iter()
+        .flat_map(|s| s["heap"].as_array().unwrap())
+        .filter_map(|o| o["text"].as_str())
+        .collect();
+    assert!(texts.contains(&"::1"));
+}
+
+#[tokio::test]
+async fn erro_de_compilacao_vira_trace_sem_passos() {
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": example("07_erro_compilacao") })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(t["stop_reason"], "compile_error");
+    assert_eq!(t["compile_errors"][0]["code"], "E0382");
+    assert_eq!(t["compile_errors"][0]["line"], 6);
+    assert_eq!(t["steps"].as_array().unwrap().len(), 0);
+}
+
+#[tokio::test]
+async fn panic_para_no_passo_do_panico() {
+    let (_, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": example("05_panic") })),
+    )
+    .await;
+    assert_eq!(t["stop_reason"], "panic");
+    assert!(
+        t["panic"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("index out of bounds")
+    );
+    assert_eq!(
+        t["steps"].as_array().unwrap().last().unwrap()["panic"],
+        true
+    );
+}
+
+#[tokio::test]
+async fn laco_infinito_para_no_limite_de_passos() {
+    let code = "fn main() {\n    let mut x = 0u64;\n    loop {\n        x = x.wrapping_add(1);\n    }\n}\n";
+    let (_, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(t["stop_reason"], "max_steps");
+    assert_eq!(t["steps"].as_array().unwrap().len(), 40);
+}
+
+#[tokio::test]
+async fn run_usa_a_entrada_e_responde_do_cache_na_segunda_vez() {
+    let app = app().await;
+    let body = json!({ "code": example("06_entrada"), "stdin": "3\n" });
+    let (status, cache, v) = send(&app, "POST", "/api/run", Some(body.clone())).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(cache.as_deref(), Some("miss"));
+    assert_eq!(v["compiled"], true);
+    assert_eq!(v["run"]["exit_code"], 0);
+    assert!(
+        v["run"]["stdout"]
+            .as_str()
+            .unwrap()
+            .ends_with("i = 3, soma = 6\n")
+    );
+    let (_, cache, v2) = send(&app, "POST", "/api/run", Some(body)).await;
+    assert_eq!(cache.as_deref(), Some("hit"));
+    assert_eq!(v, v2);
+}
+
+#[tokio::test]
+async fn run_com_erro_de_compilacao() {
+    let (_, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": "fn main() { let x: i32 = \"a\"; }" })),
+    )
+    .await;
+    assert_eq!(v["compiled"], false);
+    assert_eq!(v["compile_errors"][0]["code"], "E0308");
+    assert!(v["run"].is_null());
+}
+
+#[tokio::test]
+async fn run_para_um_laco_infinito_pelo_tempo() {
+    let (_, cache, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": "fn main() { loop {} }" })),
+    )
+    .await;
+    assert_eq!(v["run"]["timed_out"], true);
+    assert_eq!(cache.as_deref(), Some("miss"));
+}
+
+#[tokio::test]
+async fn run_corta_saida_grande() {
+    let code = "fn main() { for i in 0..100000 { println!(\"linha {i}\"); } }";
+    let (_, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(v["run"]["truncated"], true);
+    assert_eq!(v["run"]["stdout"].as_str().unwrap().len(), 4096);
+    assert_eq!(v["run"]["exit_code"], 0);
+}
+
+#[tokio::test]
+async fn run_com_panic_sai_com_101() {
+    let (_, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": example("05_panic") })),
+    )
+    .await;
+    assert_eq!(v["run"]["exit_code"], 101);
+    assert!(v["run"]["stderr"].as_str().unwrap().contains("panicked"));
+}
+
+#[tokio::test]
+async fn limite_de_memoria_derruba_o_programa() {
+    let code = "fn main() { let v = vec![1u8; 2 << 30]; println!(\"{}\", v[0]); }";
+    let (_, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_ne!(v["run"]["exit_code"], 0, "{v}");
+    assert!(
+        v["run"]["stderr"]
+            .as_str()
+            .unwrap()
+            .contains("memory allocation"),
+        "{v}"
+    );
+}
+
+#[tokio::test]
+async fn codigo_grande_demais_e_recusado() {
+    let code = "a".repeat(65 * 1024);
+    let (status, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/run",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
+    assert!(v["error"].as_str().unwrap().contains("64 KB"));
+}
+
+#[tokio::test]
+async fn limite_de_memoria_vale_so_para_o_programa_no_trace() {
+    // O GDB não recebe limite de memória (o GDB 18 não inicia com 1 GB);
+    // o programa recebe, e morre com SIGABRT ao passar dele.
+    let code = "fn main() {\n    let n = 2usize << 30;\n    let v = vec![1u8; n];\n    println!(\"{}\", v[0]);\n}\n";
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    assert_eq!(t["stop_reason"], "signal", "{t}");
+    assert_eq!(t["signal"], "SIGABRT");
+    assert!(t["stderr"].as_str().unwrap().contains("memory allocation"));
+    let last = t["steps"].as_array().unwrap().last().unwrap();
+    assert_eq!(last["signal"], "SIGABRT");
+    assert_eq!(last["line"], 3);
+}

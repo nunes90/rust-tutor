@@ -290,6 +290,8 @@ class HeapStep:
         except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
             obj["layout_error"] = str(exc)
             return oid
+        if live is not None:
+            mark_free_slots(obj["layout"], elem.sizeof, set(live))
         inner = {}
         if live is None:
             self._walk(value, 0, inner, depth + 1)
@@ -299,6 +301,20 @@ class HeapStep:
                     self._walk(value[i], i * elem.sizeof, inner, depth + 1)
         attach_pointers(obj["layout"], inner)
         return oid
+
+
+def mark_free_slots(layout, elem_size, live):
+    """Em buffers com posições vazias, os bytes das posições livres viram `unused`.
+
+    Essas posições nunca foram escritas (ou foram liberadas) e têm lixo, que muda
+    de uma máquina para outra. O caminho do segmento é mantido.
+    """
+    if not elem_size:
+        return
+    for seg in layout.get("segments", []):
+        if seg["offset"] // elem_size not in live:
+            seg["role"] = "unused"
+            seg.pop("pointer", None)
 
 
 def attach_pointers(layout, pointers):
