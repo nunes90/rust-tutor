@@ -194,23 +194,30 @@ Pronto: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, ligados às v
 
 Pronto: `curl` com o exemplo do `IpAddr` devolve o trace; com um erro de compilação, devolve a mensagem e a linha.
 
-### Fase 4: playground e debugger (4 a 5 semanas)
+### Fase 4: playground e debugger (feita em 7/12)
 
-Paridade com a página principal do app.
+Paridade com a página principal do app. Código em `web/` (Svelte 5 + TypeScript + CodeMirror 6).
 
-- [ ] Projeto `web/` com Vite, Svelte e TypeScript; `npm run dev` com proxy de `/api` para o servidor local
-- [ ] Editor com destaque de Rust, seletor de exemplos, erros marcados na linha
-- [ ] Visualizar, Pausar, Passo, Parar, Reiniciar; velocidade 0,5x, 1x, 2x, 4x
-- [ ] Linha do tempo arrastável com contador; voltar um passo
-- [ ] Step over, step into, step out; atalhos (F10, F11)
-- [ ] Breakpoints na margem
-- [ ] Cartões: frames, variáveis, bytes de stack, objetos de heap
-- [ ] Aba Debugger: call stack, variáveis, breakpoints, console
-- [ ] Aba **Memória** (equivalente ao Engine Internals): stack e heap com endereços e setas; ao clicar numa variável, a grade de bytes colorida por papel (dado, tag, nicho, padding, sem uso)
-- [ ] Destaque do que mudou no passo
-- [ ] Tema claro e escuro
+- [x] Projeto `web/` com Vite, Svelte e TypeScript; `npm run dev` com proxy de `/api` para o servidor local; `npm run build` gera `web/dist/`, que o servidor serve
+- [x] Editor com destaque de Rust (cores próprias, que funcionam nos dois temas), seletor de exemplos, erros e avisos do `rustc` marcados na linha
+- [x] Reproduzir e pausar, primeiro passo, voltar, próximo; velocidade 0,5x, 1x, 2x, 4x; a reprodução para num breakpoint
+- [x] Linha do tempo arrastável com contador, marcas dos breakpoints e do panic
+- [x] Step over ("Pular chamada"), step into ("Próximo"), step out ("Sair da função"), até o breakpoint; atalhos ← → F8 F10 F11 Shift+F11 Home End e espaço
+- [x] Breakpoints clicando na margem
+- [x] Resumo do passo em linha: frames, variáveis, bytes de stack, objetos e bytes no heap
+- [x] Aba Debugger: call stack (clicável), variáveis do frame com tipo e tamanho, breakpoints
+- [x] Aba Memória: frames de `main` para baixo, objetos do heap e estáticos, setas SVG de cada ponteiro até o destino (inclusive entre objetos do heap e para outras variáveis da stack)
+- [x] Mapa de bytes do valor clicado, no estilo dos mapas de registradores: faixas com o nome e o valor de cada campo, cores por papel (dado, ponteiro, tag, nicho; padding hachurado, sem uso pontilhado) e a explicação do enum
+- [x] Leitura dos valores a partir do layout, para qualquer tipo: `V4(127, 0, 0, 1)`, `["a", "bc"]`, `Some({ esq: None, ... })`; na aba Memória, objetos com estrutura própria aparecem como referência (`→ h3`) e a seta faz o resto
+- [x] Variáveis que mudaram no passo marcadas; linha atual e anterior destacadas no editor
+- [x] Console até o passo atual; entrada padrão editável
+- [x] Avisos para panic, sinal, limite de passos e código alterado depois do trace
+- [x] Tema claro e escuro (segue o sistema na primeira vez); layout empilhado em telas estreitas
+- [x] 13 testes da lógica (`npm test`), com os traces de `tests/expected/` como dados
+- [ ] Animar a transição entre passos (hoje a troca é instantânea)
+- [ ] Fatia que começa no meio de um `Vec` aparece como objeto separado (herdado da fase 2)
 
-Pronto quando: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no navegador.
+Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no navegador, com os 8 bytes do nicho em destaque.
 
 ### Fase 5: modo compilador (1 a 2 semanas)
 
@@ -274,4 +281,5 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Fase 4: playground e debugger no navegador, começando pelo editor, os botões de passo e a stack.
+1. Fase 5: modo compilador (executar sem visualizar, com stdin e Ctrl+Enter).
+2. Fase 6: ownership pela MIR (move e drop), que é a maior diferença em relação ao app original.

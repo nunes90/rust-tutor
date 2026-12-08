@@ -1,0 +1,311 @@
+// Transformar bytes e caminhos do trace em texto legível.
+
+import type { Block, EnumInfo, HeapObject, Segment, Variable } from './types';
+
+/** "ff 00 ?? 7f" → [255, 0, null, 127] */
+export function parseBytes(text: string | undefined): (number | null)[] {
+  if (!text) return [];
+  return text.split(' ').filter(Boolean).map((b) => (b === '??' ? null : parseInt(b, 16)));
+}
+
+const INT = /^(i|u)(8|16|32|64|128|size)$/;
+
+/** Lê um valor primitivo a partir dos bytes (little-endian). `null` se o tipo não é primitivo. */
+export function decodePrimitive(type: string | undefined, bytes: (number | null)[]): string | null {
+  if (!type || bytes.length === 0 || bytes.some((b) => b === null)) return null;
+  const raw = bytes as number[];
+  const m = INT.exec(type);
+  if (m) {
+    let value = 0n;
+    for (let k = raw.length - 1; k >= 0; k--) value = (value << 8n) | BigInt(raw[k]);
+    if (m[1] === 'i') {
+      const bits = BigInt(raw.length * 8);
+      if (value >> (bits - 1n)) value -= 1n << bits;
+    }
+    return value.toString();
+  }
+  const view = new DataView(new Uint8Array(raw).buffer);
+  if (type === 'f64' && raw.length === 8) return formatFloat(view.getFloat64(0, true));
+  if (type === 'f32' && raw.length === 4) return formatFloat(view.getFloat32(0, true));
+  if (type === 'bool' && raw.length === 1) return raw[0] === 0 ? 'false' : raw[0] === 1 ? 'true' : null;
+  if (type === 'char' && raw.length === 4) {
+    const code = view.getUint32(0, true);
+    return code <= 0x10ffff ? `'${String.fromCodePoint(code)}'` : null;
+  }
+  if (isPointerType(type)) {
+    let value = 0n;
+    for (let k = raw.length - 1; k >= 0; k--) value = (value << 8n) | BigInt(raw[k]);
+    return '0x' + value.toString(16);
+  }
+  return null;
+}
+
+function formatFloat(x: number): string {
+  return Number.isInteger(x) ? x.toFixed(1) : String(x);
+}
+
+export function isPointerType(type: string | undefined): boolean {
+  return !!type && (type.startsWith('*') || type.startsWith('&'));
+}
+
+// Campos internos da biblioteca padrão que só alongam o caminho.
+const STD_INTERNALS = new Set(['vec', 'buf', 'inner', 'pointer', 'base', 'table', 'value', 'data']);
+
+/**
+ * Encurta caminhos do DWARF para leitura:
+ *   "V6.__0.vec.buf.inner.cap.__0" → "V6.0.cap"
+ *   "V6.__0.vec.buf.inner.ptr.pointer.pointer" → "V6.0.ptr"
+ *   "prox.Some.__0" → "prox.Some.0"
+ * `__N` vira `N` depois de uma variante (nome com maiúscula) ou no começo; depois de um
+ * campo comum (`cap.__0`), é só um invólucro e some.
+ */
+export function shortenPath(path: string): string {
+  if (!path) return '';
+  const out: string[] = [];
+  for (const token of path.split('.')) {
+    if (STD_INTERNALS.has(token)) continue;
+    const tuple = /^__(\d+)$/.exec(token);
+    if (tuple) {
+      const prev = out[out.length - 1];
+      if (prev === undefined || /^[A-Z]/.test(prev) || /^\d+$/.test(prev) || prev.startsWith('[')) {
+        out.push(tuple[1]);
+      }
+      continue;
+    }
+    out.push(token);
+  }
+  return out.join('.') || path.split('.').pop()!;
+}
+
+/** Nome curto de um tipo: "alloc::vec::Vec<alloc::string::String, alloc::alloc::Global>" → "Vec<String>" */
+export function shortType(type: string | undefined): string {
+  if (!type) return '';
+  return type
+    .replace(/, alloc::alloc::Global/g, '')
+    .replace(/, std::hash::random::RandomState/g, '')
+    .replace(/\b[a-z_][a-z0-9_]*::/g, '')
+    .replace(/\*mut /g, '&');
+}
+
+export function heapById(heap: HeapObject[]): Map<string, HeapObject> {
+  return new Map(heap.map((o) => [o.id, o]));
+}
+
+/** Até quantos ponteiros a leitura curta segue (evita textos enormes e laços de Rc). */
+const MAX_DEPTH = 2;
+
+/** Leitura curta do conteúdo de um objeto do heap. */
+export function describeObject(obj: HeapObject, heap: Map<string, HeapObject> = new Map(), depth = 0): string {
+  if (obj.text !== undefined) return JSON.stringify(obj.text);
+  if (obj.collection === 'Vec' || obj.collection === 'slice' || obj.collection === 'VecDeque') {
+    const items = elementValues(obj, heap, depth);
+    return items ? `[${items.join(', ')}]` : `${obj.len} itens`;
+  }
+  if (obj.collection === 'HashMap') return `${obj.len} ${obj.len === 1 ? 'par' : 'pares'}`;
+  return readValue(obj, heap, depth) ?? shortType(obj.type);
+}
+
+/** Valores dos elementos de um buffer, na ordem lógica; `null` se algum não tiver leitura. */
+export function elementValues(obj: HeapObject, heap: Map<string, HeapObject> = new Map(), depth = 0): string[] | null {
+  const bytes = parseBytes(obj.bytes);
+  const segs = obj.layout?.segments ?? [];
+  const n = obj.len ?? 0;
+  const order =
+    obj.collection === 'VecDeque' && obj.head !== undefined && obj.capacity
+      ? Array.from({ length: n }, (_, k) => ((obj.head ?? 0) + k) % (obj.capacity ?? 1))
+      : Array.from({ length: n }, (_, k) => k);
+  const values: string[] = [];
+  for (const index of order) {
+    const v = readGroup(segs, bytes, heap, obj.layout?.enums ?? [], `[${index}]`, depth);
+    if (v === null) return null;
+    values.push(v);
+  }
+  return values;
+}
+
+/**
+ * Leitura curta de uma variável, a partir do layout:
+ *   inteiro → "7"; String → "\"oi\""; Vec<i32> → "[10, 20, 30]";
+ *   enum → "V4(127, 0, 0, 1)"; struct → "{ a: 1, b: 2, c: 3 }"; &n → "→ n".
+ * Cai no texto do GDB quando não sabe ler.
+ */
+export function describe(block: Block & { value?: string }, heap: Map<string, HeapObject>, refs = false): string {
+  const t = block.type ?? '';
+  const segs = block.layout?.segments ?? [];
+  const isHandle = /^(&|\*)/.test(t) || /\b(String|Vec|VecDeque|Box|HashMap|HashSet|BinaryHeap)\b/.test(t);
+  if (isHandle && !block.layout?.enums.some((e) => e.path === '')) {
+    const pointed = pointerSummary(segs, heap, 0, refs);
+    if (pointed !== null) return pointed;
+  }
+  return readValue(block, heap, 0, refs) ?? fallback(block);
+}
+
+function fallback(block: { value?: string; type?: string }): string {
+  if (block.value && block.value.length < 60) return block.value.replace(/\b[a-z_][a-z0-9_]*::/g, '');
+  return shortType(block.type);
+}
+
+/** Leitura de um bloco inteiro (variável ou objeto): valor simples, enum ou campos. */
+function readValue(block: Block, heap: Map<string, HeapObject>, depth: number, refs = false): string | null {
+  const segs = block.layout?.segments ?? [];
+  const bytes = parseBytes(block.bytes);
+  const enums = block.layout?.enums ?? [];
+  const data = segs.filter((s) => s.role === 'data');
+  if (data.length === 1 && data[0].path === '' && !data[0].pointer && !enums.length) {
+    return decodePrimitive(block.type, bytes.slice(data[0].offset, data[0].offset + data[0].size));
+  }
+  return readGroup(segs, bytes, heap, enums, '', depth, refs);
+}
+
+/**
+ * Lê o campo em `path` (ou o valor inteiro, com path ""):
+ *   - enum nesse caminho → nome da variante + os dados dela;
+ *   - um único dado primitivo → o valor;
+ *   - um ponteiro que representa o campo todo (Box, &T, String, Vec) → o destino;
+ *   - senão, os subcampos.
+ */
+function readGroup(segs: Segment[], bytes: (number | null)[], heap: Map<string, HeapObject>,
+                   enums: EnumInfo[], path: string, depth: number, refs = false): string | null {
+  const start = path ? path + '.' : '';
+  const own = segs.filter((s) => s.path !== '' && (s.path === path || s.path.startsWith(start)));
+  const en = enums.find((e) => e.path === path);
+  if (en) {
+    const variant = en.active ?? '?';
+    const inner = summarizeChildren(segs, bytes, heap, enums, start + variant, depth, refs);
+    return variant + inner;
+  }
+  const data = own.filter((s) => s.role === 'data');
+  if (data.length === 0) return null;
+  if (data.length === 1 && data[0].path === path && !data[0].pointer) {
+    return decodePrimitive(data[0].type, bytes.slice(data[0].offset, data[0].offset + data[0].size));
+  }
+  const heads = new Set(data.map((s) => s.path.slice(start.length).split('.')[0]));
+  const handle = heads.size === 1 || data.some((s) => s.path === path);
+  if (handle || [...heads].every((h) => STD_INTERNALS.has(h) || h === 'len' || h === 'length')) {
+    const pointed = pointerSummary(data, heap, depth, refs);
+    if (pointed !== null) return pointed;
+  }
+  return summarizeChildren(segs, bytes, heap, enums, path, depth, refs) || null;
+}
+
+/**
+ * Agrupa pelo próximo nível do caminho e lê cada grupo:
+ * "(a, b)" para tuplas e variantes tuple-like, "[a, b]" para arrays,
+ * "{ x: 1 }" para campos com nome. Campos internos da biblioteca padrão
+ * (base, table...) são atravessados quando são o único campo.
+ */
+function summarizeChildren(segs: Segment[], bytes: (number | null)[], heap: Map<string, HeapObject>,
+                           enums: EnumInfo[], path: string, depth: number, refs = false): string {
+  const start = path ? path + '.' : '';
+  const heads: string[] = [];
+  for (const s of segs) {
+    if (!s.path || !s.path.startsWith(start) || s.path === path) continue;
+    const head = s.path.slice(start.length).split('.')[0];
+    if (!head || head.startsWith('<') || heads.includes(head)) continue;
+    heads.push(head);
+  }
+  // campos que são enums sem dados ativos (ex.: prox: None) só aparecem pelo enum
+  for (const e of enums) {
+    if (!e.path.startsWith(start) || e.path === path) continue;
+    const head = e.path.slice(start.length);
+    if (head && !head.includes('.') && !heads.includes(head)) heads.push(head);
+  }
+  if (heads.length === 0) return '';
+  if (heads.length === 1 && STD_INTERNALS.has(heads[0])) {
+    return readGroup(segs, bytes, heap, enums, start + heads[0], depth, refs) ?? '';
+  }
+  const parts: string[] = [];
+  let tuple = true;
+  let array = true;
+  for (const head of heads) {
+    const value = readGroup(segs, bytes, heap, enums, start + head, depth, refs);
+    if (value === null) continue;
+    tuple &&= /^__\d+$/.test(head);
+    array &&= /^\[\d+\]$/.test(head);
+    parts.push(/^(__\d+|\[\d+\])$/.test(head) ? value : `${head}: ${value}`);
+  }
+  if (parts.length === 0) return '';
+  if (array) return `[${parts.join(', ')}]`;
+  return tuple ? `(${parts.join(', ')})` : `{ ${parts.join(', ')} }`;
+}
+
+/**
+ * Leitura do destino de um ponteiro. Com `refs`, objetos com estrutura própria
+ * viram só a referência ("→ h3"), porque a tela de memória já os desenha com seta;
+ * textos, números e listas de números continuam aparecendo inteiros.
+ */
+function pointerSummary(segs: Segment[], heap: Map<string, HeapObject>, depth: number, refs = false): string | null {
+  const ptr = segs.find((s) => s.points_to);
+  if (!ptr?.points_to) return null;
+  const t = ptr.points_to;
+  if (t.kind === 'heap' || t.kind === 'static') {
+    const obj = heap.get(t.id);
+    if (!obj) return '→ ?';
+    if (refs && !isInlineable(obj)) return `→ ${obj.id}`;
+    return depth >= MAX_DEPTH ? '…' : describeObject(obj, heap, depth + 1);
+  }
+  if (t.kind === 'stack') return t.var ? `→ ${t.var}` : '→ stack';
+  if (t.kind === 'empty') return '(vazio)';
+  if (t.kind === 'null') return 'nulo';
+  return '?';
+}
+
+/** Lê o campo em `path` de um bloco (ex.: "[2]", "valor", "Some.__0"). */
+export function readPath(block: Block, heap: Map<string, HeapObject>, path: string, refs = false): string | null {
+  return readGroup(block.layout?.segments ?? [], parseBytes(block.bytes), heap, block.layout?.enums ?? [], path, 1, refs);
+}
+
+/** Objetos curtos o bastante para aparecer inteiros no lugar de uma referência. */
+function isInlineable(obj: HeapObject): boolean {
+  if (obj.text !== undefined) return true;
+  const segs = obj.layout?.segments ?? [];
+  if (segs.length === 1 && segs[0].path === '' && !segs[0].pointer) return true;
+  if (obj.collection === 'Vec' || obj.collection === 'slice' || obj.collection === 'VecDeque') {
+    return !segs.some((s) => s.pointer) && (obj.len ?? 0) <= 12;
+  }
+  return false;
+}
+
+/** Linhas de um objeto do heap para desenhar: elementos de buffers ou campos de structs. */
+export interface Row {
+  label: string;
+  value: string;
+  /** Ponteiros dentro da linha, com destino. */
+  pointers: Segment[];
+}
+
+export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[] {
+  const segs = obj.layout?.segments ?? [];
+  const withTarget = (prefix: string) =>
+    segs.filter((s) => s.points_to && (s.path === prefix || s.path.startsWith(prefix + '.')));
+  if (obj.text !== undefined) return [{ label: '', value: JSON.stringify(obj.text), pointers: [] }];
+  const isBuffer = obj.collection === 'Vec' || obj.collection === 'slice' || obj.collection === 'VecDeque' || obj.collection === 'HashMap';
+  if (isBuffer) {
+    let indices: number[];
+    if (obj.collection === 'HashMap') indices = obj.occupied ?? [];
+    else if (obj.collection === 'VecDeque' && obj.capacity)
+      indices = Array.from({ length: obj.len ?? 0 }, (_, k) => ((obj.head ?? 0) + k) % obj.capacity!);
+    else indices = Array.from({ length: obj.len ?? 0 }, (_, k) => k);
+    return indices.slice(0, 64).map((i) => ({
+      label: `[${i}]`,
+      value: readPath(obj, heap, `[${i}]`, true) ?? '?',
+      pointers: withTarget(`[${i}]`),
+    }));
+  }
+  const heads: string[] = [];
+  for (const s of segs) {
+    if (!s.path) continue;
+    const head = s.path.split('.')[0];
+    if (!head.startsWith('<') && !heads.includes(head)) heads.push(head);
+  }
+  for (const e of obj.layout?.enums ?? []) {
+    if (e.path && !e.path.includes('.') && !heads.includes(e.path)) heads.push(e.path);
+  }
+  if (heads.length === 0) return [{ label: '', value: describeObject(obj, heap), pointers: withTarget('') }];
+  return heads.map((h) => ({ label: shortenPath(h), value: readPath(obj, heap, h, true) ?? '…', pointers: withTarget(h) }));
+}
+
+/** Chave estável de uma variável na tela: frame contado de baixo (main = 0) + nome. */
+export function varKey(frameFromBottom: number, v: Variable): string {
+  return `${frameFromBottom}:${v.name}`;
+}

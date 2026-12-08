@@ -1,0 +1,132 @@
+// Testes da lógica pura, usando os traces esperados do traçador (tests/expected/) como dados reais.
+
+import { readFileSync } from 'node:fs';
+import { describe as group, expect, it } from 'vitest';
+import {
+  continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
+} from './navigation';
+import { decodePrimitive, describe, describeObject, heapById, parseBytes, shortenPath, shortType } from './format';
+import type { Step, Trace } from './types';
+
+function load(name: string): Trace {
+  return JSON.parse(readFileSync(new URL(`../../../tests/expected/${name}.json`, import.meta.url), 'utf8'));
+}
+
+function findVar(step: Step, name: string) {
+  return step.frames.flatMap((f) => f.locals).find((v) => v.name === name)!;
+}
+
+group('navegação', () => {
+  const t = load('02_funcoes'); // linhas: 9, 10, 4, 6, 12, 13, 15, 16, 17 (4 e 6 dentro de quadrado)
+  const s = t.steps;
+
+  it('step into entra na função; step over pula o corpo', () => {
+    expect(s[stepInto(1, s)].line).toBe(4);
+    expect(s[stepOver(1, s)].line).toBe(12);
+  });
+
+  it('step out sai da função', () => {
+    expect(s[stepOut(2, s)].line).toBe(12);
+  });
+
+  it('não passa das pontas', () => {
+    expect(stepBack(0, s)).toBe(0);
+    expect(stepInto(s.length - 1, s)).toBe(s.length - 1);
+  });
+
+  it('continua até o breakpoint, para frente e para trás', () => {
+    const bp = new Set([13]);
+    expect(s[continueTo(0, s, bp)].line).toBe(13);
+    expect(continueTo(5, s, bp)).toBe(s.length - 1);
+    expect(s[reverseContinueTo(8, s, bp)].line).toBe(13);
+    expect(reverseContinueTo(3, s, bp)).toBe(0);
+  });
+
+  it('linha anterior', () => {
+    expect(previousLine(0, s)).toBeNull();
+    expect(previousLine(2, s)).toBe(10);
+  });
+});
+
+group('resumo e console', () => {
+  it('conta frames, variáveis e heap', () => {
+    const t = load('08_colecoes');
+    const last = t.steps[t.steps.length - 2];
+    const st = stats(last);
+    expect(st.frames).toBe(1);
+    expect(st.variables).toBe(10);
+    expect(st.heapObjects).toBe(7); // o literal "oi" é estático, não conta
+  });
+
+  it('corta a saída em bytes, não em caracteres', () => {
+    expect(stdoutUntil('ação\nfim', 6)).toBe('ação');
+  });
+});
+
+group('valores', () => {
+  it('lê inteiros com e sem sinal, floats, bool e char', () => {
+    expect(decodePrimitive('i32', parseBytes('ff ff ff ff'))).toBe('-1');
+    expect(decodePrimitive('u32', parseBytes('ff ff ff ff'))).toBe('4294967295');
+    expect(decodePrimitive('f64', parseBytes('00 00 00 00 00 00 f8 3f'))).toBe('1.5');
+    expect(decodePrimitive('bool', parseBytes('01'))).toBe('true');
+    expect(decodePrimitive('char', parseBytes('e3 00 00 00'))).toBe("'ã'");
+    expect(decodePrimitive('u8', parseBytes('??'))).toBeNull();
+  });
+
+  it('encurta caminhos da biblioteca padrão', () => {
+    expect(shortenPath('V6.__0.vec.buf.inner.cap.__0')).toBe('V6.0.cap');
+    expect(shortenPath('V6.__0.vec.buf.inner.ptr.pointer.pointer')).toBe('V6.0.ptr');
+    expect(shortenPath('prox.Some.__0')).toBe('prox.Some.0');
+    expect(shortenPath('[3].__0.data_ptr')).toBe('[3].0.data_ptr');
+    expect(shortenPath('__1')).toBe('1');
+  });
+
+  it('encurta tipos', () => {
+    expect(shortType('alloc::vec::Vec<alloc::string::String, alloc::alloc::Global>')).toBe('Vec<String>');
+    expect(shortType('core::option::Option<&i32>')).toBe('Option<&i32>');
+  });
+
+  it('descreve variáveis de qualquer tipo a partir do layout', () => {
+    const ip = load('01_ipaddr');
+    const s2 = ip.steps[2];
+    const heap = heapById(s2.heap);
+    expect(describe(findVar(s2, '_home'), heap)).toBe('V4(127, 0, 0, 1)');
+    expect(describe(findVar(s2, '_loopback'), heap)).toBe('V6("::1")');
+
+    const lay = load('04_layout');
+    const s = lay.steps[8];
+    const h = heapById(s.heap);
+    expect(describe(findVar(s, 'p'), h)).toBe('{ b: 2, c: 3, a: 1 }');
+    expect(describe(findVar(s, 't'), h)).toBe('(1, 2)');
+    expect(describe(findVar(s, 'f'), h)).toBe('Circulo(1.5)');
+    expect(describe(findVar(s, 'm'), h)).toBe('Mover{ x: 3, y: -1 }');
+    expect(describe(findVar(s, 'd'), h)).toBe('Sul');
+    expect(describe(findVar(s, 'a'), h)).toBe('[10, 20, 30]');
+    expect(describe(findVar(s, 'r'), h)).toBe('Some(→ n)');
+  });
+
+  it('descreve coleções pelo objeto do heap', () => {
+    const t = load('08_colecoes');
+    const s = t.steps[t.steps.length - 2];
+    const h = heapById(s.heap);
+    expect(describe(findVar(s, 'v'), h)).toBe('["a", "bc"]');
+    expect(describe(findVar(s, 'fatia'), h)).toBe('["a", "bc"]');
+    expect(describe(findVar(s, 'lista'), h)).toBe('{ prox: Some({ prox: None, valor: 2 }), valor: 1 }');
+    expect(describe(findVar(s, 'r'), h)).toBe('{ strong: 2, weak: 1, value: 7 }');
+    expect(describe(findVar(s, 'lit'), h)).toBe('"oi"');
+    expect(describe(findVar(s, 'b'), h)).toBe('42');
+    expect(describe(findVar(s, 'rn'), h)).toBe('→ n');
+    const dq = s.heap.find((o) => o.collection === 'VecDeque')!;
+    expect(describeObject(dq)).toBe('[0, 1]');
+  });
+
+  it('descreve estruturas recursivas e coleções aninhadas', () => {
+    const t = load('09_arvore');
+    const s = t.steps[t.steps.length - 2];
+    const h = heapById(s.heap);
+    expect(describe(findVar(s, 'raiz'), h)).toBe(
+      'Some({ esq: Some({ esq: None, dir: None, valor: 3 }), dir: Some({ esq: None, dir: None, valor: 8 }), valor: 5 })');
+    expect(describe(findVar(s, 'contador'), h)).toBe('[1, 2, 3]');
+    expect(describe(findVar(s, 'notas'), h)).toBe('1 par');
+  });
+});

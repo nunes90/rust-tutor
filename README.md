@@ -2,7 +2,7 @@
 
 As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para Rust: playground com execução passo a passo, debugger, modo compilador, algoritmos, estruturas de dados e ferramentas. A diferença é que a memória mostrada é a real: stack, heap e os bytes de cada variável, lidos do programa rodando.
 
-**Status:** fase 3 (servidor local). O servidor compila, executa e traça programas e devolve stack, heap, bytes e layout de cada valor; a interface no navegador é a fase 4. O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+**Status:** fase 4. O playground no navegador funciona: editor, execução passo a passo, debugger e a memória com stack, heap, setas e os bytes de cada valor. O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Requisitos
 
@@ -10,17 +10,37 @@ As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para
 - Rust (`rustc` e `cargo`; a versão fica em `rust-toolchain.toml`)
 - GDB com suporte a Python (`gdb -batch -ex 'python print(1)'` deve imprimir `1`)
 - Python 3
+- Node.js 20 ou mais novo (só para construir o frontend)
 
 ## Uso
 
-Servidor local ([API](docs/api.md)):
+Primeira vez (constrói o frontend em `web/dist/`):
+
+```sh
+cd web && npm install && npm run build && cd ..
+```
+
+Depois:
 
 ```sh
 cd server
-cargo run -- serve --open                       # http://127.0.0.1:4000
+cargo run -- serve --open                       # abre http://127.0.0.1:4000
+```
+
+Desenvolvendo o frontend, com recarga automática (o servidor precisa estar rodando):
+
+```sh
+cd web && npm run dev                           # http://localhost:5173
+npm test                                        # testes da lógica do frontend
+```
+
+Linha de comando e testes do servidor ([API](docs/api.md)):
+
+```sh
+cd server
 cargo run -- trace ../examples/01_ipaddr.rs     # imprime o trace JSON
 cargo run -- run ../examples/06_entrada.rs --stdin ../examples/06_entrada.stdin
-cargo test                                      # testes do servidor
+cargo test
 ```
 
 Traçador direto, sem o servidor:
@@ -42,7 +62,7 @@ examples/   programas de teste (.stdin = entrada padrão)
 tests/      testes e traces esperados
 docs/       planejamento e formato do trace
 server/     servidor local em Rust (axum)
-web/        o app no navegador (fase 4)
+web/        o app no navegador (Svelte + TypeScript)
 ```
 
 ## Licença
