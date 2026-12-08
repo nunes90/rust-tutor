@@ -169,7 +169,6 @@
 <style>
   .regmap {
     padding: 0.9rem 1rem 1rem;
-    border-top: 1px solid var(--rule);
     background: var(--surface);
   }
   header {

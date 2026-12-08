@@ -372,7 +372,9 @@
 
         {#if tab === 'memoria'}
           {#if selectedBlock}
-            <RegisterMap title={selectedBlock.title} block={selectedBlock.block} />
+            <div class="regmap-wrap">
+              <RegisterMap title={selectedBlock.title} block={selectedBlock.block} />
+            </div>
           {:else}
             <p class="pick">Clique numa variável ou num objeto para ver os bytes dele.</p>
           {/if}
@@ -531,12 +533,28 @@
     font-size: 0.85rem;
     white-space: pre-wrap;
   }
+  /* Coluna em flex: mensagens, resumo e abas têm a altura do conteúdo; o painel fica
+     com o resto e rola por dentro. (Uma grade com linhas fixas quebrava quando o
+     número de mensagens mudava.) */
   .right {
     min-height: 0;
     min-width: 0;
-    display: grid;
-    grid-template-rows: auto auto auto auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+  }
+  .right > :global(*) {
+    flex: none;
+  }
+  .right > .panel {
+    flex: 1 1 auto;
+    min-height: 10rem;
+  }
+  /* O mapa de bytes de um valor grande não pode empurrar a memória para fora da tela. */
+  .regmap-wrap {
+    max-height: 45%;
+    overflow: auto;
+    border-top: 1px solid var(--rule);
   }
   .intro {
     padding: 2.5rem 2rem;
@@ -640,11 +658,13 @@
     /* empilhado, a coluna da direita cresce com o conteúdo em vez de rolar por dentro */
     .right {
       overflow: visible;
-      grid-template-rows: none;
     }
-    .panel {
+    .right > .panel {
       overflow: visible;
       min-height: 22rem;
+    }
+    .regmap-wrap {
+      max-height: none;
     }
   }
 </style>

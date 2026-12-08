@@ -178,3 +178,10 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Barras de rolagem sempre visíveis: no Linux elas podem ficar escondidas até o mouse
+   passar por cima, e uma área que rola parece não rolar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
