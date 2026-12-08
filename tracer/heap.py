@@ -197,6 +197,8 @@ class HeapStep:
                 self._raw_table(val, base, pointers, depth)
             elif {"data_ptr", "length"} <= names:
                 self._slice(val, t, base, pointers, depth)
+            elif {"pointer", "vtable"} <= names and "dyn " in str(_field(val, "pointer").type):
+                self._dyn(val, base, pointers, depth)
             else:
                 for f in fields:
                     if f.type.sizeof > 0:
@@ -223,6 +225,57 @@ class HeapStep:
             # `size`: quanto do objeto o ponteiro enxerga. Se o objeto for um buffer
             # maior (o mesmo endereço também é o início de um Vec), é só um elemento.
             pointers[offset] = {"kind": region, "id": oid, "offset": 0, "size": size}
+
+    def _dyn(self, val, base, pointers, depth):
+        """Ponteiro largo de um trait object (`Box<dyn T>`, `&dyn T`): dados + vtable.
+
+        `dyn T` não tem tamanho conhecido, mas o tipo concreto está na vtable:
+        [drop_in_place, tamanho, alinhamento, métodos...]. O primeiro parâmetro de um
+        método é o `self` com o tipo concreto (`*mut Quadrado`). Com ele, o ponteiro
+        de dados é seguido como um ponteiro comum.
+        """
+        data = _field(val, "pointer")
+        vtable = _field(val, "vtable")
+        data_off = base + _offset_of(val, "pointer")
+        vt_off = base + _offset_of(val, "vtable")
+        concrete = self._dyn_concrete(int(vtable))
+        if concrete is None:
+            pointers[data_off] = {"kind": "unsized", "addr": hex(int(data))}
+            return
+        pointers[vt_off] = {"kind": "vtable", "addr": hex(int(vtable)), "type": str(concrete)}
+        if int(data) == 0:
+            pointers[data_off] = {"kind": "null", "addr": "0x0"}
+            return
+        self._pointer(data.cast(concrete.pointer()), data_off, pointers, depth)
+
+    def _dyn_concrete(self, vtable_addr):
+        """Tipo concreto de um trait object, pelos métodos da vtable; None se não achar."""
+        if vtable_addr == 0:
+            return None
+        inferior = gdb.selected_inferior()
+        try:
+            size = int.from_bytes(bytes(inferior.read_memory(vtable_addr + 8, 8)), "little")
+            words = [int.from_bytes(bytes(inferior.read_memory(vtable_addr + 8 * k, 8)), "little")
+                     for k in range(3, 8)]
+        except gdb.MemoryError:
+            return None
+        for addr in words:
+            if not addr:
+                continue
+            block = gdb.block_for_pc(addr)
+            while block is not None and block.function is None:
+                block = block.superblock
+            if block is None:
+                continue
+            fn_type = block.function.type
+            if fn_type.code != gdb.TYPE_CODE_FUNC or not fn_type.fields():
+                continue
+            self_type = fn_type.fields()[0].type.strip_typedefs()
+            if self_type.code in (gdb.TYPE_CODE_PTR, gdb.TYPE_CODE_REF):
+                target = self_type.target()
+                if target.strip_typedefs().sizeof == size:  # confere com o tamanho da vtable
+                    return target
+        return None
 
     def _vec(self, vec, base, pointers, depth, text=False):
         """Vec<T> (e String, que é um Vec<u8>): ponteiro + len + capacidade."""

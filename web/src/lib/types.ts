@@ -11,7 +11,9 @@ export type PointsTo =
   | { kind: 'heap' | 'static'; id: string; offset?: number; size?: number }
   | { kind: 'stack'; addr: string; frame?: number; var?: string; offset?: number }
   | { kind: 'empty'; capacity: number | null }
-  | { kind: 'null' | 'invalid' | 'unsized' | 'other'; addr: string };
+  | { kind: 'null' | 'invalid' | 'unsized' | 'other'; addr: string }
+  /** Ponteiro para a vtable de um trait object, com o tipo concreto ("programa::Quadrado"). */
+  | { kind: 'vtable'; addr: string; type: string };
 
 export interface Segment {
   path: string;
@@ -194,6 +196,12 @@ export interface Example {
   title: string;
   code: string;
   stdin: string;
+  /** Nome curto para o seletor ("Move e drop"). */
+  label: string;
+  /** Capítulo do livro (The Rust Programming Language), se for de um. */
+  chapter: number | null;
+  /** Seção da galeria ("Ownership", "Algoritmos", "Outros"). */
+  section: string;
 }
 
 /** Um arquivo de um projeto Cargo (POST /api/project/open). */

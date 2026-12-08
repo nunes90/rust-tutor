@@ -1,0 +1,18 @@
+{
+  "_sobre": "Ordem do seletor de exemplos: capítulos do livro The Rust Programming Language (edição Rust 2024). Cada exemplo: [arquivo sem .rs, nome curto]. Arquivos fora daqui aparecem em \"Outros\".",
+  "secoes": [
+    { "capitulo": 2, "titulo": "Um jogo de adivinhação", "exemplos": [["06_entrada", "Ler a entrada padrão"]] },
+    { "capitulo": 3, "titulo": "Conceitos comuns de programação", "exemplos": [["17_variaveis", "Variáveis, tipos e sombreamento"], ["02_funcoes", "Funções e a stack"]] },
+    { "capitulo": 4, "titulo": "Ownership", "exemplos": [["03_heap", "Stack e heap"], ["10_ownership", "Move e drop"], ["12_emprestimos", "Empréstimos com & e &mut"], ["18_fatias", "Fatias"], ["11_referencias", "Referências para dentro de um Vec"], ["07_erro_compilacao", "Erro: valor usado depois do move"]] },
+    { "capitulo": 5, "titulo": "Structs", "exemplos": [["19_structs", "Structs e métodos"], ["04_layout", "Layout na memória"]] },
+    { "capitulo": 6, "titulo": "Enums e pattern matching", "exemplos": [["20_enums", "Enums, match e Option"], ["01_ipaddr", "Otimização de nicho"]] },
+    { "capitulo": 8, "titulo": "Coleções comuns", "exemplos": [["08_colecoes", "Vec, String e HashMap"]] },
+    { "capitulo": 9, "titulo": "Tratamento de erros", "exemplos": [["21_erros", "Result e o operador ?"], ["05_panic", "panic!"]] },
+    { "capitulo": 10, "titulo": "Genéricos, traits e lifetimes", "exemplos": [["22_lifetimes", "Lifetimes"], ["14_traits", "Traits: derive, Display e Drop"]] },
+    { "capitulo": 13, "titulo": "Closures e iteradores", "exemplos": [["13_closures", "Closures e captura"]] },
+    { "capitulo": 15, "titulo": "Smart pointers", "exemplos": [["16_estruturas", "Box: lista e árvore"], ["23_rc_refcell", "Rc e RefCell"], ["09_arvore", "Árvore, RefCell e HashMap"]] },
+    { "capitulo": 18, "titulo": "Orientação a objetos", "exemplos": [["24_trait_objects", "Trait objects (dyn)"]] },
+    { "capitulo": 19, "titulo": "Padrões", "exemplos": [["25_padroes", "Padrões e desestruturação"]] },
+    { "capitulo": null, "titulo": "Algoritmos", "exemplos": [["15_ordenacao", "Ordenação e busca binária"]] }
+  ]
+}

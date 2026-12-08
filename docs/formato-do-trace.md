@@ -159,7 +159,8 @@ Um objeto aparece num passo só se for alcançável a partir das variáveis daqu
 { "kind": "empty", "capacity": 0 }                     // Vec, String ou HashMap vazio
 { "kind": "null", "addr": "0x0" }
 { "kind": "invalid", "addr": "0x..." }                 // fora de memória legível (lixo)
-{ "kind": "unsized", "addr": "0x..." }                 // dyn Trait: tamanho desconhecido
+{ "kind": "unsized", "addr": "0x..." }                 // dyn Trait sem tipo concreto achado
+{ "kind": "vtable", "addr": "0x...", "type": "programa::Quadrado" }  // vtable de um trait object
 ```
 
 Em `stack`, `frame` conta a partir do frame mais recente (0), como em `frames`.

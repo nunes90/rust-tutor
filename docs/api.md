@@ -23,10 +23,11 @@ Por padrão o servidor só aceita conexões da própria máquina. Com `--host 0.
 
 ## `GET /api/examples`
 
-Os arquivos de `examples/`, em ordem de nome. `title` é a primeira linha de comentário; `stdin` vem do `.stdin` de mesmo nome, se existir.
+Os arquivos de `examples/`, na ordem de `examples/galeria.json` (capítulos do livro); os que não estão lá vêm no fim, em "Outros". `title` é a primeira linha de comentário; `stdin` vem do `.stdin` de mesmo nome, se existir; `label` é o nome curto da galeria.
 
 ```json
-[ { "name": "01_ipaddr", "title": "Caso de teste da fase 0: ...", "code": "...", "stdin": "" } ]
+[ { "name": "10_ownership", "title": "...", "code": "...", "stdin": "",
+    "label": "Move e drop", "chapter": 4, "section": "Ownership" } ]
 ```
 
 ## `POST /api/trace`

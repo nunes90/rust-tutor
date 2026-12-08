@@ -1,0 +1,1427 @@
+{
+ "version": 4,
+ "source": "23_rc_refcell.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "75 2\n",
+ "steps": [
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 6,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 6,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 7,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 7,
+     "locals": [
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "01 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 8,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 8,
+     "locals": [
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "02 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 9,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 9,
+     "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "03 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 11,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 11,
+     "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "03 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 46 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 12,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "valor",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "core::cell::RefMut<i32>",
+       "size": 16,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::cell::RefMut<i32> {value: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, borrow: core::cell::BorrowRefMut {borrow: 0x?}, marker: core::marker::PhantomData<&mut i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "value.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 4
+          }
+         },
+         {
+          "path": "borrow.borrow",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut core::cell::Cell<isize>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 16,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "conta_b",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 13,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "valor",
+         "mut": false,
+         "line": 11,
+         "field": null,
+         "until": 13
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "03 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff 46 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 13,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "valor",
+         "mut": false,
+         "line": 11,
+         "field": null,
+         "until": 13
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "03 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff 4b 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "03 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 4b 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 15,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 14,
+        "to": "<Rc>()"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "02 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 4b 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "23_rc_refcell.rs",
+   "line": 16,
+   "depth": 1,
+   "stdout_len": 5,
+   "frames": [
+    {
+     "function": "ex_23_rc_refcell::main",
+     "file": "23_rc_refcell.rs",
+     "line": 16,
+     "locals": [
+      {
+       "name": "conta_a",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 14,
+        "to": "<Rc>()"
+       },
+       "changed": false
+      },
+      {
+       "name": "saldo",
+       "is_arg": false,
+       "decl_line": 6,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "alloc::rc::RcInner<core::cell::RefCell<i32>>",
+     "size": 32,
+     "bytes": "02 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 4b 00 00 00 ?? ?? ?? ??",
+     "layout": {
+      "segments": [
+       {
+        "path": "strong.value.value",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "weak.value.value",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "value.borrow.value.value",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "isize"
+       },
+       {
+        "path": "value.value.value",
+        "offset": 24,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 28,
+        "size": 4,
+        "role": "padding"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  }
+ ]
+}

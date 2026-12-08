@@ -3,7 +3,7 @@
 //! | Rota | O que faz |
 //! |---|---|
 //! | `GET /api/health` | versões do rustc e do gdb |
-//! | `GET /api/examples` | exemplos de `examples/`, com código e entrada |
+//! | `GET /api/examples` | exemplos de `examples/`, com código, entrada e capítulo do livro |
 //! | `POST /api/trace` | `{ code, stdin }` → trace (ver docs/formato-do-trace.md) |
 //! | `POST /api/run` | `{ code, stdin }` → saída da execução, sem trace |
 //! | `POST /api/project/open` | `{ path }` → binários e arquivos de um projeto Cargo |
@@ -174,6 +174,25 @@ struct Example {
     title: String,
     code: String,
     stdin: String,
+    /// Nome curto para o seletor (de `examples/galeria.json`; senão, o do arquivo).
+    label: String,
+    /// Capítulo do livro, se o exemplo é de um capítulo.
+    chapter: Option<u32>,
+    /// Seção da galeria ("Ownership", "Algoritmos", "Outros").
+    section: String,
+}
+
+/// `examples/galeria.json`: seções em ordem, cada uma com [arquivo, nome curto].
+#[derive(Deserialize)]
+struct Gallery {
+    secoes: Vec<GallerySection>,
+}
+
+#[derive(Deserialize)]
+struct GallerySection {
+    capitulo: Option<u32>,
+    titulo: String,
+    exemplos: Vec<(String, String)>,
 }
 
 async fn examples(State(state): State<AppState>) -> Result<Json<Vec<Example>>, ApiError> {
@@ -203,14 +222,45 @@ async fn examples(State(state): State<AppState>) -> Result<Json<Vec<Example>>, A
             .and_then(|s| s.to_str())
             .unwrap_or_default()
             .to_string();
+        let label = name
+            .trim_start_matches(|c: char| c.is_ascii_digit())
+            .trim_start_matches('_')
+            .replace('_', " ");
         list.push(Example {
             name,
             title,
             code,
             stdin,
+            label,
+            chapter: None,
+            section: "Outros".into(),
         });
     }
-    list.sort_by(|a, b| a.name.cmp(&b.name));
+    // Ordem da galeria; o que não está nela vai para "Outros", no fim, por nome.
+    let gallery: Option<Gallery> = tokio::fs::read_to_string(dir.join("galeria.json"))
+        .await
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok());
+    let mut rank = std::collections::HashMap::new();
+    for (si, section) in gallery.iter().flat_map(|g| g.secoes.iter()).enumerate() {
+        for (ei, (file, label)) in section.exemplos.iter().enumerate() {
+            rank.insert(file.clone(), (si, ei, section, label.clone()));
+        }
+    }
+    for example in &mut list {
+        if let Some((_, _, section, label)) = rank.get(&example.name) {
+            example.chapter = section.capitulo;
+            example.section = section.titulo.clone();
+            example.label = label.clone();
+        }
+    }
+    list.sort_by_key(|e| {
+        let (si, ei) = rank
+            .get(&e.name)
+            .map(|(si, ei, _, _)| (*si, *ei))
+            .unwrap_or((usize::MAX, 0));
+        (si, ei, e.name.clone())
+    });
     Ok(Json(list))
 }
 

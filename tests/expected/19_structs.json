@@ -1,0 +1,1945 @@
+{
+ "version": 4,
+ "source": "19_structs.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "1500 true 3000\n",
+ "steps": [
+  {
+   "file": "19_structs.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 22,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 23,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 10,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::quadrado",
+     "file": "19_structs.rs",
+     "line": 10,
+     "locals": [
+      {
+       "name": "lado",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "u32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 24,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::area",
+     "file": "19_structs.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "grande",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "area()",
+         "mut": false,
+         "line": 25,
+         "field": null,
+         "until": 25
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::area",
+     "file": "19_structs.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "grande",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "area()",
+         "mut": false,
+         "line": 25,
+         "field": null,
+         "until": 25
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 17,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::cabe",
+     "file": "19_structs.rs",
+     "line": 17,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 16,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "grande",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "outro",
+       "is_arg": true,
+       "decl_line": 16,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "pequeno",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "cabe()",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 26
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "cabe()",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 26
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 18,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::cabe",
+     "file": "19_structs.rs",
+     "line": 18,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 16,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "grande",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "outro",
+       "is_arg": true,
+       "decl_line": 16,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "pequeno",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "cabe()",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 26
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "cabe()",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 26
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "cabe",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "bool",
+       "size": 1,
+       "addr": "A8",
+       "bytes": "01",
+       "value": "true",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::area",
+     "file": "19_structs.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "largo",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "cabe",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "bool",
+       "size": 1,
+       "addr": "A8",
+       "bytes": "01",
+       "value": "true",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "area()",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_19_structs::Retangulo::area",
+     "file": "19_structs.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_19_structs::Retangulo",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "largo",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "cabe",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "bool",
+       "size": 1,
+       "addr": "A8",
+       "bytes": "01",
+       "value": "true",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 1,
+          "role": "data",
+          "type": "bool"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "area",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "u32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "dc 05 00 00",
+       "value": "1500",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "largo",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "3c 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 60, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "area()",
+         "mut": false,
+         "line": 27,
+         "field": null,
+         "until": 27
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "pequeno",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "0a 00 00 00 0a 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 10, altura: 10}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "grande",
+       "is_arg": false,
+       "decl_line": 22,
+       "type": "ex_19_structs::Retangulo",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "1e 00 00 00 32 00 00 00",
+       "value": "ex_19_structs::Retangulo {largura: 30, altura: 50}",
+       "layout": {
+        "segments": [
+         {
+          "path": "largura",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         },
+         {
+          "path": "altura",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "19_structs.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 15,
+   "frames": [
+    {
+     "function": "ex_19_structs::main",
+     "file": "19_structs.rs",
+     "line": 28,
+     "locals": []
+    }
+   ],
+   "heap": []
+  }
+ ]
+}

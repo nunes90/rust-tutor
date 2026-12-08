@@ -1,0 +1,5520 @@
+{
+ "version": 4,
+ "source": "25_padroes.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "origem\neixo x negativo\nperto do eixo\n1 2.5 três 2 vários dígitos: 42\n",
+ "steps": [
+  {
+   "file": "25_padroes.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 25,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 8,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 8,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 9,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 9,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 27,
+       "type": "&str",
+       "size": 16,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
+       "value": "\"origem\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "static",
+     "addr": "A7",
+     "type": "[u8; 6]",
+     "size": 6,
+     "bytes": "6f 72 69 67 65 6d",
+     "collection": "str",
+     "len": 6,
+     "text": "origem",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 8,
+   "depth": 2,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 8,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 10,
+   "depth": 2,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 10,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 11,
+   "depth": 2,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 11,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 27,
+       "type": "&str",
+       "size": 16,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 0f 00 00 00 00 00 00 00",
+       "value": "\"eixo x negativo\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A4",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 16
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h2",
+     "kind": "static",
+     "addr": "A9",
+     "type": "[u8; 15]",
+     "size": 15,
+     "bytes": "65 69 78 6f 20 78 20 6e 65 67 61 74 69 76 6f",
+     "collection": "str",
+     "len": 15,
+     "text": "eixo x negativo",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[7]",
+        "offset": 7,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[8]",
+        "offset": 8,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[9]",
+        "offset": 9,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[10]",
+        "offset": 10,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[11]",
+        "offset": 11,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[12]",
+        "offset": 12,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[13]",
+        "offset": 13,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[14]",
+        "offset": 14,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 8,
+   "depth": 2,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 8,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 12,
+   "depth": 2,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::classificar",
+     "file": "25_padroes.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": true,
+       "decl_line": 7,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 1,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 27,
+       "type": "&str",
+       "size": 16,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 0d 00 00 00 00 00 00 00",
+       "value": "\"perto do eixo\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h3"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "*mut ex_25_padroes::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A8",
+           "frame": 0,
+           "var": "pontos",
+           "offset": 16
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "core::slice::iter::Iter<ex_25_padroes::Ponto>",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_25_padroes::Ponto> {ptr: core::ptr::non_null::NonNull<ex_25_padroes::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_25_padroes::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_25_padroes::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 0,
+           "var": "iter",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 26,
+        "until": 29,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h3",
+     "kind": "static",
+     "addr": "A10",
+     "type": "[u8; 13]",
+     "size": 13,
+     "bytes": "70 65 72 74 6f 20 64 6f 20 65 69 78 6f",
+     "collection": "str",
+     "len": 13,
+     "text": "perto do eixo",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[7]",
+        "offset": 7,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[8]",
+        "offset": 8,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[9]",
+        "offset": 9,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[10]",
+        "offset": 10,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[11]",
+        "offset": 11,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[12]",
+        "offset": 12,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 26,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 30,
+   "depth": 1,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 30,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 31,
+   "depth": 1,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 31,
+     "locals": [
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "i32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "f64",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "&str",
+       "size": 16,
+       "addr": "A13",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "\"três\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h4"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h4",
+     "kind": "static",
+     "addr": "A14",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "74 72 c3 aa 73",
+     "collection": "str",
+     "len": 5,
+     "text": "três",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 34,
+   "depth": 1,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 34,
+     "locals": [
+      {
+       "name": "dobro",
+       "is_arg": false,
+       "decl_line": 31,
+       "type": "i32",
+       "size": 4,
+       "addr": "A15",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "i32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "f64",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "&str",
+       "size": 16,
+       "addr": "A13",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "\"três\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h4"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h4",
+     "kind": "static",
+     "addr": "A14",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "74 72 c3 aa 73",
+     "collection": "str",
+     "len": 5,
+     "text": "três",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 19,
+   "depth": 2,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::faixa",
+     "file": "25_padroes.rs",
+     "line": 19,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 17,
+       "type": "u32",
+       "size": 4,
+       "addr": "A16",
+       "bytes": "2a 00 00 00",
+       "value": "42",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 34,
+     "locals": [
+      {
+       "name": "dobro",
+       "is_arg": false,
+       "decl_line": 31,
+       "type": "i32",
+       "size": 4,
+       "addr": "A15",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "i32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "f64",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "&str",
+       "size": 16,
+       "addr": "A13",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "\"três\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h4"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h4",
+     "kind": "static",
+     "addr": "A14",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "74 72 c3 aa 73",
+     "collection": "str",
+     "len": 5,
+     "text": "três",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 20,
+   "depth": 2,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::faixa",
+     "file": "25_padroes.rs",
+     "line": 20,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 17,
+       "type": "u32",
+       "size": 4,
+       "addr": "A16",
+       "bytes": "2a 00 00 00",
+       "value": "42",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 34,
+     "locals": [
+      {
+       "name": "dobro",
+       "is_arg": false,
+       "decl_line": 31,
+       "type": "i32",
+       "size": 4,
+       "addr": "A15",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "i32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "f64",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "&str",
+       "size": 16,
+       "addr": "A13",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "\"três\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h4"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h4",
+     "kind": "static",
+     "addr": "A14",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "74 72 c3 aa 73",
+     "collection": "str",
+     "len": 5,
+     "text": "três",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 22,
+   "depth": 2,
+   "stdout_len": 37,
+   "frames": [
+    {
+     "function": "ex_25_padroes::faixa",
+     "file": "25_padroes.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 17,
+       "type": "u32",
+       "size": 4,
+       "addr": "A16",
+       "bytes": "2a 00 00 00",
+       "value": "42",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 34,
+     "locals": [
+      {
+       "name": "dobro",
+       "is_arg": false,
+       "decl_line": 31,
+       "type": "i32",
+       "size": 4,
+       "addr": "A15",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "i32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "f64",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "&str",
+       "size": 16,
+       "addr": "A13",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "\"três\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "static",
+           "id": "h4"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 34,
+         "field": null,
+         "until": 34
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "[ex_25_padroes::Ponto; 3]",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 fe ff ff ff 00 00 00 00 05 00 00 00 03 00 00 00",
+       "value": "[ex_25_padroes::Ponto {x: 0, y: 0}, ex_25_padroes::Ponto {x: -2, y: 0}, ex_25_padroes::Ponto {x: 5, y: 3}]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0].x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[0].y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1].y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].x",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2].y",
+          "offset": 20,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h4",
+     "kind": "static",
+     "addr": "A14",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "74 72 c3 aa 73",
+     "collection": "str",
+     "len": 5,
+     "text": "três",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "25_padroes.rs",
+   "line": 35,
+   "depth": 1,
+   "stdout_len": 72,
+   "frames": [
+    {
+     "function": "ex_25_padroes::main",
+     "file": "25_padroes.rs",
+     "line": 35,
+     "locals": []
+    }
+   ],
+   "heap": []
+  }
+ ]
+}

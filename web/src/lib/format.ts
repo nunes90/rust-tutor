@@ -254,6 +254,7 @@ function pointerSummary(segs: Segment[], heap: Map<string, HeapObject>, depth: n
   }
   if (t.kind === 'stack') return t.var ? `→ ${t.var}` : '→ stack';
   if (t.kind === 'empty') return '(vazio)';
+  if (t.kind === 'vtable') return `vtable de ${shortType(t.type)}`;
   if (t.kind === 'null') return 'nulo';
   return '?';
 }

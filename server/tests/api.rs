@@ -80,6 +80,12 @@ async fn lista_os_exemplos_com_titulo_e_entrada() {
     assert!(ip["title"].as_str().unwrap().contains("nicho"));
     let entrada = list.iter().find(|e| e["name"] == "06_entrada").unwrap();
     assert_eq!(entrada["stdin"], "3\n");
+    // galeria: na ordem dos capítulos, com nome curto e seção
+    assert_eq!(entrada["chapter"], 2);
+    assert_eq!(list[0]["name"], "06_entrada");
+    let ownership = list.iter().find(|e| e["name"] == "10_ownership").unwrap();
+    assert_eq!(ownership["section"], "Ownership");
+    assert_eq!(ownership["label"], "Move e drop");
 }
 
 #[tokio::test]

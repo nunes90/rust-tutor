@@ -106,6 +106,18 @@
   );
   /** Algum passo tem um array: só então a aba Array aparece. */
   const hasArrays = $derived(steps.some((s) => findArrays(s).length > 0));
+  /** Exemplos agrupados por seção da galeria, na ordem do servidor (capítulos do livro). */
+  const gallery = $derived.by(() => {
+    const groups: { title: string; examples: Example[] }[] = [];
+    for (const ex of examples) {
+      const title = ex.chapter ? `Capítulo ${ex.chapter}: ${ex.section}` : ex.section;
+      const last = groups[groups.length - 1];
+      if (last?.title === title) last.examples.push(ex);
+      else groups.push({ title, examples: [ex] });
+    }
+    return groups;
+  });
+
   /** Tipos de nó e campos de aresta, aprendidos no trace inteiro (aba Estruturas). */
   const schema = $derived(learnSchema(steps));
   const hasStructures = $derived(
@@ -154,7 +166,9 @@
     fetchExamples()
       .then((list) => {
         examples = list;
-        if (list.length) pickExample(list[0].name);
+        // Começa pelo primeiro exemplo que não pede entrada (o do cap. 2 lê do teclado).
+        const first = list.find((e) => !e.stdin) ?? list[0];
+        if (first) pickExample(first.name);
       })
       .catch((e: Error) => (error = e.message));
     // Projeto de `serve --project`, ou o último aberto, se a origem era projeto.
@@ -472,8 +486,12 @@
         <span class="visually-hidden">Exemplo</span>
         <select value={exampleName} onchange={(e) => pickExample((e.currentTarget as HTMLSelectElement).value)} disabled={!examples.length}>
           {#if !exampleName}<option value="">{fileName}</option>{/if}
-          {#each examples as ex (ex.name)}
-            <option value={ex.name}>{ex.name.replace(/^\d+_/, '').replace(/_/g, ' ')}</option>
+          {#each gallery as group (group.title)}
+            <optgroup label={group.title}>
+              {#each group.examples as ex (ex.name)}
+                <option value={ex.name} title={ex.title}>{ex.label}</option>
+              {/each}
+            </optgroup>
           {/each}
         </select>
       </label>

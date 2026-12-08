@@ -275,7 +275,9 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 
 A diferença para o app: cada animação é dirigida pelo trace de um programa Rust de verdade, que a pessoa pode editar.
 
-- [ ] Galeria de exemplos, com uma seção por capítulo do Rust Book
+- [x] Galeria de exemplos por capítulo do livro (8/12): `examples/galeria.json` liga cada capítulo (edição Rust 2024: 2, 3, 4, 5, 6, 8, 9, 10, 13, 15, 18, 19, mais "Algoritmos") aos exemplos, com nome curto; o seletor agrupa por capítulo. Exemplos novos: variáveis (3), fatias (4), structs (5), enums (6), Result e `?` (9), lifetimes (10), Rc e RefCell (15), trait objects (18), padrões (19)
+- [x] Trait objects (`Box<dyn T>`, `&dyn T`): o tipo concreto sai da vtable ([drop, tamanho, alinhamento, métodos...]; o primeiro parâmetro de um método é o `self` com o tipo concreto, conferido pelo tamanho). O ponteiro de dados é seguido como um ponteiro comum, e o da vtable aparece como "vtable de Quadrado"
+- [ ] Capítulos 16 (threads) e 17 (async): o traçador segue uma thread só
 - [x] **Visão de array** (8/12), aba "Array", só no frontend (`web/src/lib/arrays.ts`), a partir do trace que já existe:
   - arrays: buffers de `Vec`, fatias, `VecDeque` e arrays `[T; N]` na stack, até 64 elementos; números viram barras (com valores negativos abaixo do eixo), o resto vira caixas. Uma fatia `&mut [T]` e o `Vec` dono são o mesmo objeto, então aparecem juntos ("v / numeros")
   - índices: o Rust obriga índices a serem `usize`, então toda variável `usize` do frame que enxerga o array, com valor entre 0 e len, vira um marcador ("fim" para len); inteiros de outros tipos só com nomes de índice (lo, hi, esq, dir...)
