@@ -1,0 +1,4368 @@
+{
+ "version": 4,
+ "source": "11_referencias.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "4 8 19\n",
+ "steps": [
+  {
+   "file": "11_referencias.rs",
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 14,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 15,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 9,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::Ponto::mover",
+     "file": "11_referencias.rs",
+     "line": 9,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "dx",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 10,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::Ponto::mover",
+     "file": "11_referencias.rs",
+     "line": 10,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "dx",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 16,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 16,
+     "locals": [
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 17,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 17,
+     "locals": [
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 18,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 18,
+     "locals": [
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 19,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 19,
+     "locals": [
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 20,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 20,
+     "locals": [
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "core::slice::iter::Iter<ex_11_referencias::Ponto>",
+       "size": 16,
+       "addr": "A12",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_11_referencias::Ponto> {ptr: core::ptr::non_null::NonNull<ex_11_referencias::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_11_referencias::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "0b 00 00 00",
+       "value": "11",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "core::slice::iter::Iter<ex_11_referencias::Ponto>",
+       "size": 16,
+       "addr": "A12",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_11_referencias::Ponto> {ptr: core::ptr::non_null::NonNull<ex_11_referencias::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_11_referencias::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 16,
+           "size": 8
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "0b 00 00 00",
+       "value": "11",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "0e 00 00 00",
+       "value": "14",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 16,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "core::slice::iter::Iter<ex_11_referencias::Ponto>",
+       "size": 16,
+       "addr": "A12",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<ex_11_referencias::Ponto> {ptr: core::ptr::non_null::NonNull<ex_11_referencias::Ponto> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&ex_11_referencias::Ponto>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "0e 00 00 00",
+       "value": "14",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "13 00 00 00",
+       "value": "19",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 24,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "i32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "13 00 00 00",
+       "value": "19",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "campo",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "caixa",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A8",
+     "type": "ex_11_referencias::Ponto",
+     "size": 8,
+     "bytes": "07 00 00 00 08 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "11_referencias.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 7,
+   "frames": [
+    {
+     "function": "ex_11_referencias::main",
+     "file": "11_referencias.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "y",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "segundo",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "*mut ex_11_referencias::Ponto",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_11_referencias::Ponto",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pontos",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<ex_11_referencias::Ponto, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<ex_11_referencias::Ponto, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[ex_11_referencias::Ponto; 3]",
+     "size": 24,
+     "bytes": "0b 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00 05 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].x",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[0].y",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].x",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1].y",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].x",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2].y",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  }
+ ]
+}

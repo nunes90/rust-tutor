@@ -153,6 +153,8 @@ Um objeto aparece num passo só se for alcançável a partir das variáveis daqu
 ```jsonc
 { "kind": "heap", "id": "h1" }                         // ou "static"
 { "kind": "heap", "id": "h7", "offset": 96 }           // aponta para dentro do objeto (HashMap)
+{ "kind": "heap", "id": "h3", "offset": 32, "size": 32 }  // &v[1]: um trecho do objeto
+{ "kind": "heap", "id": "h3", "offset": 64, "size": 0 }   // fim do buffer (o `end` de um iterador)
 { "kind": "stack", "addr": "0x7fff...", "frame": 0, "var": "n", "offset": 0 }
 { "kind": "empty", "capacity": 0 }                     // Vec, String ou HashMap vazio
 { "kind": "null", "addr": "0x0" }
@@ -161,6 +163,8 @@ Um objeto aparece num passo só se for alcançável a partir das variáveis daqu
 ```
 
 Em `stack`, `frame` conta a partir do frame mais recente (0), como em `frames`.
+
+Ponteiros comuns (`&T`, `&mut T`, `Box<T>`) trazem `size`, o tamanho do tipo apontado. Se o ponteiro aponta para dentro de um objeto maior (um elemento de um `Vec`, um campo de um `Box`, o `self` de um método chamado em `v[0]`), o destino é esse objeto, com `offset` e `size` do trecho, e não um objeto à parte. O frontend acha o caminho do trecho pelos segmentos do layout (`[1]`, `[1].y`) e leva a seta até a linha dele. `size` 0 é um ponteiro para logo depois do fim do bloco: um limite, sem valor para ler.
 
 ## Versão 4 (fase 6b): vários arquivos
 

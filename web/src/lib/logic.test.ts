@@ -5,7 +5,7 @@ import { describe as group, expect, it } from 'vitest';
 import {
   breakpointKey, continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
 } from './navigation';
-import { decodePrimitive, describe, describeObject, heapById, isGone, ownershipNote, parseBytes, shortenPath, shortType } from './format';
+import { decodePrimitive, describe, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
 
 function load(name: string): Trace {
@@ -151,5 +151,51 @@ group('ownership', () => {
     expect(ownershipNote(par)).toBe('campo 0 movido na linha 22');
     expect(isGone(par)).toBe(false);
     expect(all.filter((v) => v.name === 'x').every((v) => ownershipNote(v) === null)).toBe(true);
+  });
+});
+
+group('referências para dentro de um objeto', () => {
+  const t = load('11_referencias');
+  const at = (line: number) => t.steps.find((s) => s.line === line)!;
+
+  it('self de um método chamado em v[0] mostra só o elemento 0', () => {
+    const step = t.steps.find((s) => s.frames[0].function.endsWith('mover'))!;
+    const heap = heapById(step.heap);
+    const self = findVar(step, 'self');
+    expect(describe(self, heap)).toBe('{ x: 1, y: 2 }');
+    expect(describe(self, heap, true)).toBe('→ h1[0]');
+  });
+
+  it('&v[1] e &v[1].y apontam para o elemento e para o campo', () => {
+    const step = at(18); // antes do Box
+    const heap = heapById(step.heap);
+    expect(describe(findVar(step, 'segundo'), heap)).toBe('{ x: 3, y: 4 }');
+    expect(describe(findVar(step, 'y'), heap)).toBe('4');
+    expect(describe(findVar(step, 'y'), heap, true)).toBe('→ h1[1].y');
+    // não há cópia solta do elemento: só o buffer do Vec
+    expect(step.heap.map((o) => o.id)).toEqual(['h1']);
+  });
+
+  it('campo de um Box: o Box vê o objeto inteiro, a referência só o campo', () => {
+    const step = at(21);
+    const heap = heapById(step.heap);
+    expect(describe(findVar(step, 'caixa'), heap)).toBe('{ x: 7, y: 8 }');
+    expect(describe(findVar(step, 'campo'), heap)).toBe('8');
+  });
+
+  it('o fim do iterador aponta para o fim do buffer', () => {
+    const step = t.steps.filter((s) => s.line === 22).at(-1)!;
+    const iter = findVar(step, 'iter');
+    const ends = (iter.layout?.segments ?? []).filter((s) => s.points_to && 'size' in s.points_to && s.points_to.size === 0);
+    expect(ends.length).toBeGreaterThan(0);
+    expect(describe({ ...iter, layout: { segments: ends, enums: [] }, type: '&x' }, heapById(step.heap))).toBe('fim de h1');
+  });
+
+  it('caminho de um trecho e linhas com caminho', () => {
+    const step = at(19);
+    const buffer = step.heap[0];
+    expect(pathForRange(buffer.layout!.segments, 8, 8)).toBe('[1]');
+    expect(pathForRange(buffer.layout!.segments, 12, 4)).toBe('[1].y');
+    expect(objectRows(buffer, heapById(step.heap)).map((r) => r.path)).toEqual(['[0]', '[1]', '[2]']);
   });
 });

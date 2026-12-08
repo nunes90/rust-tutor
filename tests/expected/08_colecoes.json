@@ -238,7 +238,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -474,7 +476,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -505,7 +509,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -781,7 +787,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -812,7 +820,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -843,7 +853,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -1145,7 +1157,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -1176,7 +1190,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -1207,7 +1223,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -1581,7 +1599,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -1612,7 +1632,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -1643,7 +1665,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -2085,7 +2109,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -2116,7 +2142,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -2147,7 +2175,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -2453,7 +2483,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h7"
+           "id": "h7",
+           "offset": 0,
+           "size": 16
           }
          },
          {
@@ -2649,7 +2681,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -2680,7 +2714,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -2711,7 +2747,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -3118,7 +3156,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h7"
+           "id": "h7",
+           "offset": 0,
+           "size": 16
           }
          },
          {
@@ -3314,7 +3354,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -3345,7 +3387,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -3376,7 +3420,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -3804,7 +3850,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h7"
+           "id": "h7",
+           "offset": 0,
+           "size": 16
           }
          },
          {
@@ -4000,7 +4048,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -4031,7 +4081,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h5"
+           "id": "h5",
+           "offset": 0,
+           "size": 24
           }
          }
         ],
@@ -4062,7 +4114,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h4"
+           "id": "h4",
+           "offset": 0,
+           "size": 8
           }
          }
         ],

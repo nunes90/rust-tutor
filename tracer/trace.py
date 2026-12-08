@@ -324,6 +324,7 @@ def snapshot():
         sal = frame.find_sal()
         frames.append({"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
                        "locals": collect_locals(frame, sal.line, heap)})
+    heap.finish([v.get("layout") for f in frames for v in f["locals"]])
     objects = heap.object_list()
     resolve_stack_pointers(frames, objects)
     line = frames[0]["line"] if frames else None

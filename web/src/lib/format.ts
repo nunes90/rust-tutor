@@ -241,6 +241,14 @@ function pointerSummary(segs: Segment[], heap: Map<string, HeapObject>, depth: n
   if (t.kind === 'heap' || t.kind === 'static') {
     const obj = heap.get(t.id);
     if (!obj) return '→ ?';
+    const part = pointedPart(t, obj);
+    if (part === 'end') return `fim de ${obj.id}`;
+    if (part !== null) {
+      // Um pedaço do objeto (um elemento, um campo): só ele, não o objeto inteiro.
+      const value = depth >= MAX_DEPTH ? '…' : readPath(obj, heap, part, refs);
+      if (refs || value === null) return `→ ${obj.id}${partLabel(part)}`;
+      return value;
+    }
     if (refs && !isInlineable(obj)) return `→ ${obj.id}`;
     return depth >= MAX_DEPTH ? '…' : describeObject(obj, heap, depth + 1);
   }
@@ -248,6 +256,40 @@ function pointerSummary(segs: Segment[], heap: Map<string, HeapObject>, depth: n
   if (t.kind === 'empty') return '(vazio)';
   if (t.kind === 'null') return 'nulo';
   return '?';
+}
+
+/**
+ * Que parte de `obj` o ponteiro enxerga: `null` se é o objeto inteiro, `'end'` se
+ * aponta para logo depois do fim, ou o caminho do trecho ("[1]", "saldo").
+ */
+export function pointedPart(t: { offset?: number; size?: number }, obj: Block): string | null | 'end' {
+  if (t.size === undefined) return null;
+  const offset = t.offset ?? 0;
+  if (t.size === 0) return 'end';
+  if (offset === 0 && t.size >= (obj.size ?? 0)) return null;
+  return pathForRange(obj.layout?.segments ?? [], offset, t.size);
+}
+
+/**
+ * Caminho comum aos segmentos que ficam dentro de [offset, offset + size):
+ * o elemento "[1]" de um buffer, o campo "saldo" de uma struct.
+ */
+export function pathForRange(segs: Segment[], offset: number, size: number): string | null {
+  const inside = segs.filter((s) => s.path && s.offset >= offset && s.offset + s.size <= offset + size);
+  if (inside.length === 0) return null;
+  let parts = inside[0].path.split('.');
+  for (const s of inside.slice(1)) {
+    const other = s.path.split('.');
+    let n = 0;
+    while (n < parts.length && n < other.length && parts[n] === other[n]) n++;
+    parts = parts.slice(0, n);
+  }
+  return parts.length ? parts.join('.') : null;
+}
+
+/** "[1]" fica colado ao id ("h3[1]"); um campo ganha ponto ("h3.saldo"). */
+export function partLabel(path: string): string {
+  return path.startsWith('[') ? path : `.${shortenPath(path)}`;
 }
 
 /** Lê o campo em `path` de um bloco (ex.: "[2]", "valor", "Some.__0"). */
@@ -268,6 +310,8 @@ function isInlineable(obj: HeapObject): boolean {
 
 /** Linhas de um objeto do heap para desenhar: elementos de buffers ou campos de structs. */
 export interface Row {
+  /** Caminho no layout do objeto ("[1]", "saldo"); vazio para o objeto todo. */
+  path: string;
   label: string;
   value: string;
   /** Ponteiros dentro da linha, com destino. */
@@ -278,7 +322,7 @@ export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[
   const segs = obj.layout?.segments ?? [];
   const withTarget = (prefix: string) =>
     segs.filter((s) => s.points_to && (s.path === prefix || s.path.startsWith(prefix + '.')));
-  if (obj.text !== undefined) return [{ label: '', value: JSON.stringify(obj.text), pointers: [] }];
+  if (obj.text !== undefined) return [{ path: '', label: '', value: JSON.stringify(obj.text), pointers: [] }];
   const isBuffer = obj.collection === 'Vec' || obj.collection === 'slice' || obj.collection === 'VecDeque' || obj.collection === 'HashMap';
   if (isBuffer) {
     let indices: number[];
@@ -287,6 +331,7 @@ export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[
       indices = Array.from({ length: obj.len ?? 0 }, (_, k) => ((obj.head ?? 0) + k) % obj.capacity!);
     else indices = Array.from({ length: obj.len ?? 0 }, (_, k) => k);
     return indices.slice(0, 64).map((i) => ({
+      path: `[${i}]`,
       label: `[${i}]`,
       value: readPath(obj, heap, `[${i}]`, true) ?? '?',
       pointers: withTarget(`[${i}]`),
@@ -301,8 +346,8 @@ export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[
   for (const e of obj.layout?.enums ?? []) {
     if (e.path && !e.path.includes('.') && !heads.includes(e.path)) heads.push(e.path);
   }
-  if (heads.length === 0) return [{ label: '', value: describeObject(obj, heap), pointers: withTarget('') }];
-  return heads.map((h) => ({ label: shortenPath(h), value: readPath(obj, heap, h, true) ?? '…', pointers: withTarget(h) }));
+  if (heads.length === 0) return [{ path: '', label: '', value: describeObject(obj, heap), pointers: withTarget('') }];
+  return heads.map((h) => ({ path: h, label: shortenPath(h), value: readPath(obj, heap, h, true) ?? '…', pointers: withTarget(h) }));
 }
 
 /** Frase curta sobre o ownership de uma variável; `null` se ela está viva (o normal). */

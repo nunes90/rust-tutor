@@ -18,6 +18,10 @@ representa como `data_ptr` + `length`, e a tabela do HashMap/HashSet
 Em buffers com posições vazias (VecDeque, HashMap), só as posições ocupadas
 são seguidas: as vazias têm lixo, que poderia parecer um ponteiro válido.
 
+Um ponteiro comum (&T, Box<T>) para dentro de outro objeto, como `&v[1]` ou o
+`self` de um método chamado em `v[0]`, não vira um objeto à parte: aponta para o
+objeto que o contém, com `offset` e `size` do trecho (ver `HeapStep.finish`).
+
 Cada objeto recebe um id estável ao longo do trace, pela chave
 (endereço, tipo do elemento). Assim o frontend consegue acompanhar o mesmo
 objeto de um passo para o outro, mesmo que ele cresça.
@@ -88,6 +92,8 @@ class HeapStep:
         self.registry = registry
         self.mappings = mappings
         self.objects = {}
+        # Objetos criados só por um ponteiro comum (um único T, sem coleção).
+        self.plain = set()
 
     def follow(self, value, base=0):
         """Segue os ponteiros de `value`; devolve {offset do ponteiro: destino}."""
@@ -97,6 +103,65 @@ class HeapStep:
 
     def object_list(self):
         return [self.objects[k] for k in sorted(self.objects, key=lambda i: int(i[1:]))]
+
+    def finish(self, layouts):
+        """Junta ponteiros para dentro de outro objeto ao objeto que os contém.
+
+        `layouts`: os layouts das variáveis do passo. Um objeto criado só por um
+        ponteiro comum, cujos bytes ficam inteiros dentro de outro objeto (um
+        elemento de um Vec, um campo de um Box), sai da lista; os ponteiros para
+        ele passam a apontar para o objeto maior, com `offset` somado. Assim
+        `&v[1]` mostra uma seta até o elemento 1 do buffer, e não uma cópia solta.
+        """
+        spans = {oid: (int(o["addr"], 16), int(o["addr"], 16) + o["size"])
+                 for oid, o in self.objects.items()}
+        moved = {}
+        candidates = sorted((oid for oid in self.plain
+                             if oid in self.objects and "collection" not in self.objects[oid]),
+                            key=lambda i: int(i[1:]))
+        # 1. Logo depois do fim de um buffer (o `end` de um slice::Iter): limite
+        # válido, mas os bytes ali não são do objeto, e lidos como um T eles podem
+        # até cobrir o bloco seguinte. Vem primeiro para esse objeto fantasma nunca
+        # servir de recipiente na etapa 2. Só buffers de coleções contam: dois
+        # blocos do heap nunca ficam colados (o malloc põe um cabeçalho entre eles).
+        for oid in candidates:
+            if self.objects[oid]["kind"] != "heap":
+                continue
+            start = spans[oid][0]
+            best = next((cid for cid in sorted(spans, key=lambda i: int(i[1:]))
+                         if cid not in candidates and spans[cid][1] == start
+                         and self.objects[cid]["kind"] == "heap"), None)
+            if best is not None:
+                moved[oid] = (best, start - spans[best][0], 0)
+        # 2. Dentro de outro objeto: um elemento de um buffer, um campo de um Box.
+        for oid in candidates:
+            if oid in moved:
+                continue
+            obj = self.objects[oid]
+            start, end = spans[oid]
+            best = None
+            for cid, (cstart, cend) in sorted(spans.items(), key=lambda i: int(i[0][1:])):
+                if cid == oid or cid in moved or self.objects[cid]["kind"] != obj["kind"]:
+                    continue
+                if cstart <= start and end <= cend and cend - cstart > end - start:
+                    if best is None or cend - cstart > spans[best][1] - spans[best][0]:
+                        best = cid  # o maior: o buffer inteiro, não um pedaço dele
+            if best is not None:
+                moved[oid] = (best, start - spans[best][0], None)
+        if not moved:
+            return
+        for oid in moved:
+            del self.objects[oid]
+        all_layouts = list(layouts) + [o.get("layout") for o in self.objects.values()]
+        for layout in all_layouts:
+            for seg in (layout or {}).get("segments", []):
+                target = seg.get("points_to")
+                if target and target.get("id") in moved:
+                    cid, offset, size = moved[target["id"]]
+                    target["id"] = cid
+                    target["offset"] = offset + target.get("offset", 0)
+                    if size is not None:
+                        target["size"] = size  # 0: aponta para o fim, não para um valor
 
     # ------------------------------------------------------------ percurso
 
@@ -151,7 +216,13 @@ class HeapStep:
             pointers[offset] = {"kind": "stack", "addr": hex(addr)}
         else:
             oid = self._object(addr, target, 1, region, depth)
-            pointers[offset] = {"kind": region, "id": oid} if oid else {"kind": "invalid", "addr": hex(addr)}
+            if oid is None:
+                pointers[offset] = {"kind": "invalid", "addr": hex(addr)}
+                return
+            self.plain.add(oid)
+            # `size`: quanto do objeto o ponteiro enxerga. Se o objeto for um buffer
+            # maior (o mesmo endereço também é o início de um Vec), é só um elemento.
+            pointers[offset] = {"kind": region, "id": oid, "offset": 0, "size": size}
 
     def _vec(self, vec, base, pointers, depth, text=False):
         """Vec<T> (e String, que é um Vec<u8>): ponteiro + len + capacidade."""

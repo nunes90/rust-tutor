@@ -255,6 +255,7 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 - [x] Linha de comando: `serve --project`, `trace --project [--bin]`, `run --project [--bin]`
 - [x] Interface: origem "Arquivo" ou "Projeto Cargo"; abas por arquivo, com o arquivo do passo marcado e a contagem de erros; a aba acompanha o passo; breakpoints por arquivo e linha; "Recarregar" relê do disco (e Visualizar relê antes de compilar)
 - [x] Exemplo `examples/projetos/banco` e testes no traçador, no servidor e no frontend
+- [x] Referências para dentro de um objeto (`&v[1]`, `&caixa.campo`, o `self` de `v[0].metodo()`): apontam para o objeto que as contém, com offset e tamanho do trecho, em vez de criar uma cópia solta; a seta vai até a linha do elemento. O `end` de um iterador vira "fim de h1" em vez de ler os bytes depois do buffer. Exemplo `11_referencias.rs`
 - [ ] Workspaces com vários pacotes: funcionam, mas sem teste próprio
 - [ ] Testes (`cargo test`) e exemplos (`examples/`) como alvo, além de binários
 

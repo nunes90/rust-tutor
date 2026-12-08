@@ -2,7 +2,7 @@
   // Aba Memória: a stack (frames de main para baixo) à esquerda, o heap à direita, e
   // setas de cada ponteiro até o destino. Clicar num valor mostra os bytes dele.
   import { tick } from 'svelte';
-  import { describe, heapById, isGone, objectRows, ownershipNote, shortType, shortenPath } from './format';
+  import { describe, heapById, isGone, objectRows, ownershipNote, pointedPart, shortType, shortenPath } from './format';
   import type { HeapObject, PointsTo, Segment, Step, Variable } from './types';
 
   interface Props {
@@ -28,7 +28,12 @@
 
   function targetKey(t: PointsTo | undefined): string | null {
     if (!t || !step) return null;
-    if (t.kind === 'heap' || t.kind === 'static') return `o:${t.id}`;
+    if (t.kind === 'heap' || t.kind === 'static') {
+      // Ponteiro para um elemento ou campo: a seta vai até a linha dele.
+      const obj = heap.get(t.id);
+      const part = obj ? pointedPart(t, obj) : null;
+      return part && part !== 'end' ? `o:${t.id}/${part.split('.')[0]}` : `o:${t.id}`;
+    }
     if (t.kind === 'stack' && t.var !== undefined && t.frame !== undefined) {
       return varKeyOf(step.frames.length - 1 - t.frame, t.var);
     }
@@ -73,7 +78,11 @@
     };
     const out: typeof arrows = [];
     for (const a of container.querySelectorAll<HTMLElement>('[data-to]')) {
-      const target = container.querySelector(`[data-key="${CSS.escape(a.dataset.to!)}"]`);
+      const to = a.dataset.to!;
+      // Sem a linha (elemento fora das 64 mostradas), a seta vai até o objeto.
+      const target =
+        container.querySelector(`[data-key="${CSS.escape(to)}"]`) ??
+        container.querySelector(`[data-key="${CSS.escape(to.split('/')[0])}"]`);
       if (!target) continue;
       const p = pos(a);
       const t = pos(target);
@@ -121,7 +130,7 @@
       </marker>
     </defs>
     {#each arrows as a, i (i)}
-      <path d={a.d} class:dashed={a.dashed} class:hot={selected === a.target || selected?.startsWith(a.key.split('#')[0])} marker-end="url(#head)" />
+      <path d={a.d} class:dashed={a.dashed} class:hot={selected === a.target.split('/')[0] || selected?.startsWith(a.key.split('#')[0])} marker-end="url(#head)" />
     {/each}
   </svg>
 
@@ -181,7 +190,7 @@
           <span class="obj-meta">{objMeta(o)}{#if o.kind === 'static'}, só leitura{/if}</span>
           <span class="obj-rows">
             {#each objectRows(o, heap) as r, ri (ri)}
-              <span class="obj-row">
+              <span class="obj-row" data-key={r.path ? `${key}/${r.path}` : undefined}>
                 {#if r.label}<span class="label mono">{r.label}</span>{/if}
                 <span class="value mono">{r.value}</span>
                 <span class="anchors">

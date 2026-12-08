@@ -321,7 +321,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h3"
+           "id": "h3",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -592,7 +594,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h3"
+           "id": "h3",
+           "offset": 0,
+           "size": 8
           }
          }
         ],
@@ -816,7 +820,9 @@
           "pointer": true,
           "points_to": {
            "kind": "heap",
-           "id": "h3"
+           "id": "h3",
+           "offset": 0,
+           "size": 8
           }
          }
         ],

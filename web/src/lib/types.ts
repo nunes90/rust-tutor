@@ -3,7 +3,12 @@
 export type Role = 'data' | 'tag' | 'niche' | 'padding' | 'unused';
 
 export type PointsTo =
-  | { kind: 'heap' | 'static'; id: string; offset?: number }
+  /**
+   * `offset` e `size`: o trecho do objeto que o ponteiro enxerga, quando ele aponta
+   * para dentro de um objeto maior (`&v[1]` → o elemento 1 do buffer). `size` 0 é
+   * o fim do bloco (o `end` de um iterador).
+   */
+  | { kind: 'heap' | 'static'; id: string; offset?: number; size?: number }
   | { kind: 'stack'; addr: string; frame?: number; var?: string; offset?: number }
   | { kind: 'empty'; capacity: number | null }
   | { kind: 'null' | 'invalid' | 'unsized' | 'other'; addr: string };
