@@ -1,6 +1,6 @@
 <script lang="ts">
   // Aba Debugger: call stack, variáveis do frame escolhido e breakpoints.
-  import { describe, heapById, shortType } from './format';
+  import { describe, heapById, isGone, ownershipNote, shortType } from './format';
   import type { Step } from './types';
 
   interface Props {
@@ -52,9 +52,12 @@
         </thead>
         <tbody>
           {#each [...frame.locals].reverse() as v (v.name + v.decl_line)}
-            <tr class:changed={v.changed}>
+            <tr class:changed={v.changed} class:gone={isGone(v)}>
               <td class="mono">{v.name}</td>
-              <td class="mono value">{v.error ? v.error : describe(v, heap)}</td>
+              <td class="mono value">
+                {v.error ? v.error : isGone(v) ? '—' : describe(v, heap)}
+                {#if ownershipNote(v)}<span class="owner">{ownershipNote(v)}</span>{/if}
+              </td>
               <td class="mono type">{shortType(v.type)}</td>
               <td class="mono num">{v.size ?? ''}</td>
             </tr>
@@ -157,6 +160,16 @@
   }
   tr.changed td.value {
     background: var(--oxide-soft);
+  }
+  tr.gone td:first-child {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+  }
+  .owner {
+    display: block;
+    font-family: var(--font-ui);
+    font-style: italic;
+    color: var(--ink);
   }
   .bps {
     list-style: none;

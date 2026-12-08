@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "source": "05_panic.rs",
  "stop_reason": "panic",
  "exit_code": 101,
@@ -72,6 +72,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": true
       }
@@ -167,6 +170,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": false
       }
      ]
@@ -254,6 +260,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       },
       {
@@ -276,6 +285,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": true
       }
@@ -324,6 +336,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -413,6 +428,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": false
       },
       {
@@ -435,6 +453,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -483,6 +504,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }

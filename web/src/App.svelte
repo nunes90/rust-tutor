@@ -5,11 +5,12 @@
   import MemoryView from './lib/MemoryView.svelte';
   import DebuggerView from './lib/DebuggerView.svelte';
   import RegisterMap from './lib/RegisterMap.svelte';
-  import { fetchExamples, fetchTrace } from './lib/api';
+  import RunView from './lib/RunView.svelte';
+  import { fetchExamples, fetchRun, fetchTrace } from './lib/api';
   import {
     continueTo, previousLine, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
   } from './lib/navigation';
-  import type { Block, Example, Trace } from './lib/types';
+  import type { Block, Example, RunResponse, Trace } from './lib/types';
 
   const FALLBACK_CODE = 'fn main() {\n    let x = 5;\n    println!("{x}");\n}\n';
 
@@ -29,6 +30,10 @@
   let error = $state<string | null>(null);
   let stale = $state(false);
   let theme = $state<'light' | 'dark'>('light');
+  /** Passo a passo (trace) ou só executar (o modo compilador). */
+  let mode = $state<'trace' | 'run'>('trace');
+  let runResult = $state<RunResponse | null>(null);
+  let fontSize = $state(14);
 
   const steps = $derived(trace?.steps ?? []);
   const step = $derived(steps[index]);
@@ -36,7 +41,11 @@
   const st = $derived(stats(step));
   const consoleText = $derived(trace ? stdoutUntil(trace.stdout, step?.stdout_len ?? trace.stdout.length) : '');
   const compileErrors = $derived(trace?.compile_errors ?? []);
-  const errorsAndWarnings = $derived([...compileErrors, ...(trace?.warnings ?? [])]);
+  const errorsAndWarnings = $derived(
+    mode === 'run'
+      ? [...(runResult?.compile_errors ?? []), ...(runResult?.warnings ?? [])]
+      : [...compileErrors, ...(trace?.warnings ?? [])],
+  );
   const breakpointSteps = $derived(steps.flatMap((s, i) => (s.line !== null && breakpoints.has(s.line) ? [i] : [])));
   const failureIndex = $derived(trace && (trace.stop_reason === 'panic' || trace.stop_reason === 'signal') ? steps.length - 1 : null);
 
@@ -54,6 +63,8 @@
 
   onMount(() => {
     try {
+      const size = Number(localStorage.getItem('rust-tutor-font-size'));
+      if (size >= 11 && size <= 22) fontSize = size;
       const saved = localStorage.getItem('rust-tutor-theme');
       theme = saved === 'dark' || saved === 'light' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     } catch {
@@ -71,6 +82,7 @@
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem('rust-tutor-theme', theme);
+      localStorage.setItem('rust-tutor-font-size', String(fontSize));
     } catch {
       /* armazenamento indisponível: o tema vale só nesta aba */
     }
@@ -83,9 +95,35 @@
     code = ex.code;
     stdin = ex.stdin;
     trace = null;
+    runResult = null;
     stale = false;
     error = null;
     breakpoints = new Set();
+  }
+
+  async function execute() {
+    loading = true;
+    error = null;
+    try {
+      runResult = await fetchRun(code, stdin);
+      stale = false;
+    } catch (e) {
+      error = (e as Error).message;
+    } finally {
+      loading = false;
+    }
+  }
+
+  /** A ação principal do modo atual (botão e Ctrl+Enter). */
+  function primary() {
+    if (loading) return;
+    if (mode === 'run') execute();
+    else visualize();
+  }
+
+  function setMode(next: 'trace' | 'run') {
+    mode = next;
+    playing = false;
   }
 
   async function visualize() {
@@ -133,8 +171,14 @@
   });
 
   function onkeydown(e: KeyboardEvent) {
-    if (!hasSteps) return;
     const target = e.target as HTMLElement;
+    // Ctrl+Enter fora do editor (dentro dele, o próprio editor trata).
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !target.closest('.cm-editor')) {
+      e.preventDefault();
+      primary();
+      return;
+    }
+    if (!hasSteps || mode !== 'trace') return;
     if (target.closest('.cm-editor, input, textarea, select')) return;
     const keys: Record<string, () => void> = {
       ArrowRight: () => go(stepInto(index, steps)),
@@ -188,18 +232,26 @@
         {/each}
       </select>
     </label>
-    <button class="btn primary" onclick={visualize} disabled={loading}>
-      {loading ? 'Compilando e executando…' : trace && !stale ? 'Visualizar de novo' : 'Visualizar'}
+    <div class="modes" role="radiogroup" aria-label="Modo">
+      <button role="radio" aria-checked={mode === 'trace'} class:on={mode === 'trace'} onclick={() => setMode('trace')}>Passo a passo</button>
+      <button role="radio" aria-checked={mode === 'run'} class:on={mode === 'run'} onclick={() => setMode('run')}>Só executar</button>
+    </div>
+    <button class="btn primary" onclick={primary} disabled={loading} title="Ctrl+Enter">
+      {#if loading}Compilando e executando…{:else if mode === 'run'}Executar{:else}{trace && !stale ? 'Visualizar de novo' : 'Visualizar'}{/if}
     </button>
-    {#if trace}
+    {#if trace && mode === 'trace'}
       <p class="version mono">{trace.rustc.split(' (')[0]}</p>
     {/if}
-    <button class="btn theme" onclick={() => (theme = theme === 'dark' ? 'light' : 'dark')} aria-label="Alternar tema">
+    <div class="font" role="group" aria-label="Tamanho da fonte do editor">
+      <button class="btn icon-btn" onclick={() => (fontSize = Math.max(11, fontSize - 1))} aria-label="Diminuir fonte">A−</button>
+      <button class="btn icon-btn" onclick={() => (fontSize = Math.min(22, fontSize + 1))} aria-label="Aumentar fonte">A+</button>
+    </div>
+    <button class="btn" onclick={() => (theme = theme === 'dark' ? 'light' : 'dark')} aria-label="Alternar tema">
       {theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
     </button>
   </header>
 
-  {#if hasSteps}
+  {#if hasSteps && mode === 'trace'}
     <div class="bar">
       <Controls
         {index}
@@ -226,29 +278,33 @@
       <div class="editor-wrap">
         <Editor
           {code}
-          current={hasSteps && !stale ? step?.line ?? null : null}
-          previous={hasSteps && !stale ? previousLine(index, steps) : null}
+          {fontSize}
+          current={mode === 'trace' && hasSteps && !stale ? step?.line ?? null : null}
+          previous={mode === 'trace' && hasSteps && !stale ? previousLine(index, steps) : null}
           {breakpoints}
           errors={stale ? [] : errorsAndWarnings}
           onchange={(c) => {
             code = c;
-            if (trace) stale = true;
+            if (trace || runResult) stale = true;
           }}
           ontogglebreakpoint={toggleBreakpoint}
+          onsubmit={primary}
         />
       </div>
       {#if stale}
-        <p class="notice">O código mudou desde o último trace. Clique em Visualizar para atualizar.</p>
+        <p class="notice">O código mudou. {mode === 'run' ? 'Execute' : 'Visualize'} de novo para atualizar (Ctrl+Enter).</p>
       {/if}
-      <div class="io">
+      <div class="io" class:single={mode === 'run'}>
         <label class="stdin">
           <span>Entrada padrão</span>
           <textarea bind:value={stdin} rows="2" spellcheck="false" placeholder="Texto que o programa lê com stdin"></textarea>
         </label>
-        <div class="console" aria-live="polite">
-          <span>Saída</span>
-          <pre class="mono">{consoleText || ' '}</pre>
-        </div>
+        {#if mode === 'trace'}
+          <div class="console" aria-live="polite">
+            <span>Saída até este passo</span>
+            <pre class="mono">{consoleText || ' '}</pre>
+          </div>
+        {/if}
       </div>
     </div>
 
@@ -257,7 +313,16 @@
         <div class="message danger" role="alert">{error}</div>
       {/if}
 
-      {#if !trace}
+      {#if mode === 'run'}
+        {#if runResult}
+          <RunView result={runResult} onvisualize={() => { setMode('trace'); visualize(); }} />
+        {:else}
+          <div class="intro">
+            <h1>Execute sem visualizar</h1>
+            <p>Compila e roda o programa como no terminal, com a entrada padrão ao lado do editor. Use Ctrl+Enter para executar.</p>
+          </div>
+        {/if}
+      {:else if !trace}
         <div class="intro">
           <h1>Veja a memória do seu programa, linha por linha</h1>
           <p>Escolha um exemplo ou escreva um programa e clique em Visualizar. O programa roda de verdade: os valores, endereços e bytes que aparecem aqui são os da execução.</p>
@@ -274,6 +339,9 @@
         {@const message = stopMessage(trace)}
         {#if message}
           <div class="message" class:danger={trace.stop_reason === 'panic' || trace.stop_reason === 'signal'} role="status">{message}</div>
+        {/if}
+        {#if trace.ownership && !trace.ownership.available}
+          <div class="message" role="status">Move e drop não estão disponíveis neste trace ({trace.ownership.reason ?? 'análise da MIR desligada'}).</div>
         {/if}
 
         <div class="summary" aria-label="Resumo do passo">
@@ -367,7 +435,30 @@
     color: var(--ink-soft);
     font-size: var(--fs-0);
   }
-  .theme {
+  .modes {
+    display: inline-flex;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .modes button {
+    height: 2rem;
+    padding: 0 0.75rem;
+    border: none;
+    background: var(--surface);
+    color: var(--ink-soft);
+  }
+  .modes button + button {
+    border-left: 1px solid var(--rule);
+  }
+  .modes button.on {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+  }
+  .font {
+    display: inline-flex;
+    gap: 0.25rem;
     margin-left: auto;
   }
   .bar {
@@ -404,6 +495,9 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     border-top: 1px solid var(--rule);
+  }
+  .io.single {
+    grid-template-columns: 1fr;
   }
   .stdin,
   .console {

@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "source": "01_ipaddr.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -137,6 +137,9 @@
          }
         ]
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       }
      ]
@@ -245,6 +248,9 @@
           "niche_in": "V6.__0.vec.buf.inner.cap.__0"
          }
         ]
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": true
       },
@@ -355,6 +361,9 @@
           "niche_in": "V6.__0.vec.buf.inner.cap.__0"
          }
         ]
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -518,6 +527,9 @@
           "niche_in": "V6.__0.vec.buf.inner.cap.__0"
          }
         ]
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }

@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "source": "02_funcoes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -50,6 +50,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       }
      ]
@@ -87,6 +90,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       }
      ]
@@ -115,6 +121,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -153,6 +162,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": false
       }
      ]
@@ -181,6 +193,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -219,6 +234,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       },
       {
@@ -241,6 +259,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -279,6 +300,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       },
       {
@@ -302,6 +326,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": false
       },
       {
@@ -324,6 +351,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -362,6 +392,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": false
       },
       {
@@ -384,6 +417,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }
@@ -422,6 +458,9 @@
         ],
         "enums": []
        },
+       "ownership": {
+        "state": "live"
+       },
        "changed": true
       },
       {
@@ -444,6 +483,9 @@
          }
         ],
         "enums": []
+       },
+       "ownership": {
+        "state": "live"
        },
        "changed": false
       }

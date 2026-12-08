@@ -42,6 +42,17 @@ export interface Block {
   layout?: Layout;
 }
 
+/** Estado de ownership vindo da MIR (fase 6). */
+export interface Ownership {
+  state: 'live' | 'moved' | 'partially_moved' | 'dropped';
+  /** Linha onde aconteceu o move ou o drop. */
+  line?: number;
+  /** Para onde o valor foi: outra variável ("t") ou uma função ("consome()"). */
+  to?: string | null;
+  /** Campo movido, num move parcial. */
+  field?: number;
+}
+
 export interface Variable extends Block {
   name: string;
   is_arg: boolean;
@@ -49,6 +60,7 @@ export interface Variable extends Block {
   value?: string;
   changed?: boolean;
   error?: string;
+  ownership?: Ownership;
 }
 
 export interface HeapObject extends Block {
@@ -104,10 +116,29 @@ export interface Trace {
   signal?: string | null;
   compile_errors: CompileError[];
   warnings?: CompileError[];
+  ownership?: { available: boolean; reason?: string };
   steps: Step[];
   stdout: string;
   stderr: string;
   output_truncated?: boolean;
+}
+
+export interface RunOutput {
+  stdout: string;
+  stderr: string;
+  exit_code: number | null;
+  signal: number | null;
+  timed_out: boolean;
+  truncated: boolean;
+  duration_ms: number;
+}
+
+/** Resposta de POST /api/run (docs/api.md). */
+export interface RunResponse {
+  compiled: boolean;
+  compile_errors: CompileError[];
+  warnings?: CompileError[];
+  run: RunOutput | null;
 }
 
 export interface Example {

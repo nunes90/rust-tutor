@@ -1,0 +1,181 @@
+"""Move, move parcial, reatribuição e drop de cada variável, a partir da MIR do compilador.
+
+Os bytes não mostram ownership: depois de `let t = s;`, os bytes de `s` continuam na
+stack, idênticos. Quem sabe que `s` foi movido é o compilador. Este módulo pede ao
+`rustc` a MIR da fase ElaborateDrops (depois do borrow checker, antes das otimizações,
+que trocariam alguns `move` por `copy`) e extrai, por variável, os eventos com a linha
+do código:
+
+    move           `_2 = move _1`              s foi movido (para t)
+    partial_move   `_32 = move (_30.0: ...)`   só um campo de p foi movido
+    assign         `_1 = ...`                  s recebeu um valor (de novo)
+    drop           `drop(_14)`                 t foi liberado no fim do escopo
+
+A MIR é instável e exige opções do nightly (`-Z`). No Rust estável, elas são liberadas
+com RUSTC_BOOTSTRAP=1. Se algo falhar, o trace segue sem ownership.
+
+Uso direto, para depurar:
+    python3 tracer/ownership.py arquivo.rs [crate] [edição]
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+SPAN = re.compile(r"//.* at (?P<file>[^:]+):(?P<line>\d+):\d+: \d+:\d+\s*$")
+DEBUG = re.compile(r"^\s*debug (?P<name>[A-Za-z_][A-Za-z0-9_]*) => (?P<local>_\d+);")
+BLOCK = re.compile(r"^\s*bb\d+(?P<cleanup> \(cleanup\))?: \{")
+ASSIGN = re.compile(r"^\s*(?P<dest>_\d+) = (?P<rhs>.*?);?\s*(//|$)")
+CALL = re.compile(r"^\s*(?P<dest>_\d+) = (?P<callee>[^(=]+?)\((?P<args>.*)\) ->")
+MOVE = re.compile(r"\bmove (_\d+)\b(?![.\w])")
+PARTIAL = re.compile(r"\bmove \((_\d+)\.(\d+)")
+DROP = re.compile(r"^\s*drop\((_\d+)\) ->")
+
+
+def analyze(source, crate, edition="2024", env=None, timeout=60):
+    """Roda o rustc e devolve {função: {"vars": [...]}}; lança RuntimeError se falhar."""
+    source = os.path.abspath(source)
+    with tempfile.TemporaryDirectory(prefix="rust-tutor-mir-") as tmp:
+        cmd = [
+            "rustc", "--edition", edition, "-g", "-C", "opt-level=0", "--crate-name", crate,
+            "-Zdump-mir=ElaborateDrops", f"-Zdump-mir-dir={tmp}", "-Zmir-include-spans=on",
+            "--emit=mir", "-o", os.path.join(tmp, "out.mir"), os.path.basename(source),
+        ]
+        full_env = dict(os.environ if env is None else env)
+        full_env["RUSTC_BOOTSTRAP"] = "1"
+        result = subprocess.run(cmd, cwd=os.path.dirname(source), env=full_env,
+                                capture_output=True, text=True, timeout=timeout)
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "rustc falhou")
+        functions = {}
+        for name in sorted(os.listdir(tmp)):
+            if not name.endswith(".ElaborateDrops.after.mir") or not name.startswith(crate + "."):
+                continue
+            # "<crate>.<item>.2-2-004.ElaborateDrops.after.mir"; item: "main", "{impl#0}-novo"
+            item = name[len(crate) + 1:].split(".")[0]
+            if "{closure" in item:
+                continue  # closures ficam para depois
+            fn = item.split("-")[-1]
+            with open(os.path.join(tmp, name), encoding="utf-8") as fh:
+                functions.setdefault(fn, {"vars": []})["vars"].extend(
+                    parse_function(fh.read(), os.path.basename(source)))
+    return functions
+
+
+def parse_function(text, source_name):
+    """Variáveis do usuário de uma função e seus eventos (linha, tipo, destino)."""
+    lines = text.splitlines()
+    user_locals = {}
+    for line in lines:
+        m = DEBUG.match(line)
+        span = SPAN.search(line)
+        if m and span and os.path.basename(span.group("file")) == source_name:
+            user_locals[m.group("local")] = {"name": m.group("name"), "local": m.group("local"),
+                                             "decl_line": int(span.group("line")), "events": []}
+
+    statements = []  # (linha do código, texto do comando), na ordem do arquivo
+    in_cleanup = False
+    for line in lines:
+        block = BLOCK.match(line)
+        if block:
+            in_cleanup = bool(block.group("cleanup"))
+            continue
+        if in_cleanup:
+            continue  # caminhos de unwind (panic): não acontecem numa execução normal
+        span = SPAN.search(line)
+        if not span or os.path.basename(span.group("file")) != source_name:
+            continue
+        code = line.split("//")[0].rstrip()
+        if code.strip().startswith(("let ", "debug ", "scope ")):
+            continue
+        statements.append((int(span.group("line")), code))
+
+    seen = set()
+
+    def add(local, event):
+        key = (local, event["line"], event["kind"], event.get("to"))
+        if local in user_locals and key not in seen:
+            seen.add(key)
+            user_locals[local]["events"].append(event)
+
+    for i, (src_line, code) in enumerate(statements):
+        drop = DROP.match(code)
+        if drop:
+            add(drop.group(1), {"line": src_line, "kind": "drop"})
+            continue
+        for local, field in PARTIAL.findall(code):
+            add(local, {"line": src_line, "kind": "partial_move", "field": int(field)})
+        moved = MOVE.findall(code)
+        assign = ASSIGN.match(code)
+        dest = assign.group("dest") if assign else None
+        for local in moved:
+            if local in user_locals and local != dest:
+                add(local, {"line": src_line, "kind": "move", "to": describe_destination(code, dest, user_locals, statements, i)})
+        if dest in user_locals:
+            add(dest, {"line": src_line, "kind": "assign"})
+
+    return sorted(user_locals.values(), key=lambda v: (v["decl_line"], v["local"]))
+
+
+def describe_destination(code, dest, user_locals, statements, index):
+    """Para onde foi o valor: outra variável (`t`), uma função (`consome()`) ou um temporário."""
+    call = CALL.match(code)
+    if call:
+        return short_callee(call.group("callee")) + "()"
+    if dest in user_locals:
+        return user_locals[dest]["name"]
+    # O destino é um temporário: segue até onde ele é usado.
+    pattern = re.compile(rf"\bmove {re.escape(dest or '_')}\b(?![.\w])")
+    for _, later in statements[index + 1:]:
+        if not pattern.search(later):
+            continue
+        call = CALL.match(later)
+        if call:
+            return short_callee(call.group("callee")) + "()"
+        assign = ASSIGN.match(later)
+        if assign and assign.group("dest") in user_locals:
+            return user_locals[assign.group("dest")]["name"]
+        break
+    return None
+
+
+def short_callee(callee):
+    """`std::mem::drop::<Vec<i32>>` → `drop`; `<String as Clone>::clone` → `clone`."""
+    callee = re.sub(r"<[^<>]*(<[^<>]*>[^<>]*)*>", "", callee.strip())  # tira genéricos
+    callee = callee.replace("::::", "::").rstrip(":")
+    return callee.split("::")[-1] or callee
+
+
+def state_at(events, executed):
+    """Estado de uma variável dadas as linhas já executadas no frame, em ordem.
+
+    Começa viva (se a variável aparece, já recebeu valor). Para cada linha executada,
+    aplica os eventos dela: move → movida; move parcial → parcialmente movida;
+    atribuição → viva de novo; drop → liberada, mas só se estava viva (o drop de um
+    valor já movido não acontece: o compilador o desliga com uma flag).
+    """
+    by_line = {}
+    for e in events:
+        by_line.setdefault(e["line"], []).append(e)
+    state = {"state": "live"}
+    for line in executed:
+        for e in by_line.get(line, []):
+            if e["kind"] == "assign":
+                state = {"state": "live"}
+            elif e["kind"] == "move":
+                state = {"state": "moved", "line": line, "to": e.get("to")}
+            elif e["kind"] == "partial_move" and state["state"] == "live":
+                state = {"state": "partially_moved", "line": line, "field": e.get("field")}
+            elif e["kind"] == "drop" and state["state"] == "live":
+                state = {"state": "dropped", "line": line}
+    return state
+
+
+if __name__ == "__main__":
+    path = sys.argv[1]
+    crate = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(os.path.basename(path))[0]
+    edition = sys.argv[3] if len(sys.argv) > 3 else "2024"
+    print(json.dumps(analyze(path, crate, edition), ensure_ascii=False, indent=1))

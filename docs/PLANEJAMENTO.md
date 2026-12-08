@@ -219,21 +219,27 @@ Paridade com a página principal do app. Código em `web/` (Svelte 5 + TypeScrip
 
 Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no navegador, com os 8 bytes do nicho em destaque.
 
-### Fase 5: modo compilador (1 a 2 semanas)
+### Fase 5: modo compilador (feita em 7/12)
 
-- [ ] Página só de execução: editor, stdin, saída, Ctrl+Enter, exemplos, tamanho da fonte
-- [ ] Botão "Visualizar" que leva o código para o playground
+- [x] Modo "Só executar" ao lado do "Passo a passo": editor, entrada padrão, saída, saída de erro, código de saída e tempo
+- [x] Ctrl+Enter executa ou visualiza, conforme o modo (dentro e fora do editor)
+- [x] Tamanho da fonte do editor (A− e A+), lembrado entre visitas; exemplos no mesmo seletor
+- [x] Botão "Visualizar passo a passo" que leva o mesmo código para o playground
 - [ ] Opcional: autocompletar com rust-analyzer via servidor de linguagem
 
-### Fase 6: ownership (3 a 4 semanas, começa com pesquisa)
+### Fase 6: ownership (feita em 7/12: move e drop; empréstimos ficam para depois)
 
-- [ ] Pesquisa: `rustc +nightly -Zunpretty=mir` e como aparecem `move _1`, `drop(_1)`, `StorageDead` e `debug s => _1`
-- [ ] Ver como o Aquascope resolve o mesmo problema
-- [ ] Estado por variável: viva, movida, liberada; a movida aparece apagada
-- [ ] Drop: objeto do heap marcado como liberado no passo certo
-- [ ] Empréstimos `&` e `&mut` ativos (o mais difícil)
-
-Fica atrás de uma opção, para o resto continuar no Rust estável.
+- [x] **Pesquisa.** A MIR com a linha de cada comando sai no Rust estável com `RUSTC_BOOTSTRAP=1` (libera as opções `-Z` do nightly): `-Zdump-mir=ElaborateDrops -Zmir-include-spans=on --emit=mir`. A fase ElaborateDrops vem depois do borrow checker e antes das otimizações, que trocariam alguns `move` por `copy`
+- [x] `tracer/ownership.py`: liga cada variável ao seu local da MIR por `debug s => _1` e pela linha da declaração (funciona com sombreamento) e extrai os eventos com a linha: `move` (e para onde: outra variável ou uma função, seguindo temporários), move parcial de um campo, atribuição e `drop`. Drops de blocos `cleanup` (caminho de panic) são ignorados
+- [x] Estado por variável em cada passo, a partir das linhas já executadas no frame, em ordem: viva, movida, parcialmente movida, liberada. Uma reatribuição num laço volta a deixar a variável viva; o drop de um valor já movido não conta (o compilador o desliga com uma flag)
+- [x] Linhas que não viram passo (`let t = s;` quase não gera código) contam como executadas quando a execução avança no mesmo frame
+- [x] Variável movida ou liberada: os ponteiros dela não são seguidos. Antes, o traçador mostrava como valor válido o lixo de uma `String` já destruída por `consome()`; agora o buffer some do heap no passo em que é liberado
+- [x] Interface: variável movida aparece riscada e sem seta, com "movida para t na linha 10"; o mapa de bytes explica que os bytes continuam na stack, mas o valor tem outro dono
+- [x] Se a análise falhar (rustc sem suporte, por exemplo), o trace segue sem ownership e a interface avisa; `RT_OWNERSHIP=0` desliga
+- [x] Exemplo `10_ownership.rs` e testes no traçador, no servidor e no frontend
+- [ ] Closures (a MIR delas fica de fora por enquanto)
+- [ ] Empréstimos `&` e `&mut` ativos, com o estado do borrow checker (hoje aparecem como ponteiros com seta)
+- [ ] Ver como o Aquascope trata empréstimos, antes de começar
 
 ### Fase 7: exemplos, algoritmos e estruturas de dados (4 a 6 semanas)
 
@@ -269,7 +275,7 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 | Programas com muitos passos | Trace enorme, navegador lento | Limite de passos; mandar só o que mudou entre passos |
 | GDB é lento por passo | Espera de vários segundos | Medir na fase 1; cache no servidor; se preciso, passos em lote |
 | `HashMap` sorteia a semente do hash | Posições mudam a cada execução | Normal; nos testes, hasher com semente fixa |
-| Fase 6 depende do nightly | Instalação mais chata | Opção separada |
+| A fase 6 usa opções instáveis do rustc (`RUSTC_BOOTSTRAP=1`, `-Z`) | O formato da MIR pode mudar entre versões | Versão fixa; se a análise falhar, o trace segue sem ownership |
 | Versões diferentes do GDB | O que funciona na 15 pode falhar na 18 | Testar nas duas; não limitar a memória do próprio GDB |
 | Executar código de terceiros | Segurança | Só local até a fase 9 |
 
@@ -281,5 +287,5 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Fase 5: modo compilador (executar sem visualizar, com stdin e Ctrl+Enter).
-2. Fase 6: ownership pela MIR (move e drop), que é a maior diferença em relação ao app original.
+1. Fase 7: exemplos por capítulo do livro, algoritmos e estruturas de dados dirigidos por programas Rust.
+2. Empréstimos (o que sobrou da fase 6).

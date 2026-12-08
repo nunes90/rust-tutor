@@ -1,6 +1,6 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 2: a 1 mais o heap.
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 3: a 2 mais o ownership (move e drop).
 
 ## Versão 1 (fase 1): stack e layout
 
@@ -162,4 +162,21 @@ Um objeto aparece num passo só se for alcançável a partir das variáveis daqu
 
 Em `stack`, `frame` conta a partir do frame mais recente (0), como em `frames`.
 
-A fase 6 acrescenta `state` por variável: `live | moved | dropped`.
+## Versão 3 (fase 6): ownership
+
+No topo do trace:
+
+```jsonc
+"ownership": { "available": true }                  // ou { "available": false, "reason": "..." }
+```
+
+Em cada variável, quando a análise da MIR funcionou:
+
+```jsonc
+"ownership": { "state": "live" }
+"ownership": { "state": "moved", "line": 10, "to": "t" }          // to: variável ou "consome()"
+"ownership": { "state": "partially_moved", "line": 22, "field": 0 }
+"ownership": { "state": "dropped", "line": 20 }
+```
+
+O estado vale para o passo: `line` é onde aconteceu o evento. Uma variável movida ou liberada não tem `points_to` nos ponteiros, porque eles podem apontar para memória já liberada.

@@ -1,4 +1,4 @@
-import type { Example, Trace } from './types';
+import type { Example, RunResponse, Trace } from './types';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
@@ -16,6 +16,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function fetchExamples(): Promise<Example[]> {
   return request<Example[]>('/api/examples');
+}
+
+export function fetchRun(code: string, stdin: string): Promise<RunResponse> {
+  return request<RunResponse>('/api/run', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ code, stdin }),
+  });
 }
 
 export function fetchTrace(code: string, stdin: string): Promise<Trace> {

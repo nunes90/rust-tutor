@@ -2,7 +2,7 @@
 
 As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para Rust: playground com execução passo a passo, debugger, modo compilador, algoritmos, estruturas de dados e ferramentas. A diferença é que a memória mostrada é a real: stack, heap e os bytes de cada variável, lidos do programa rodando.
 
-**Status:** fase 4. O playground no navegador funciona: editor, execução passo a passo, debugger e a memória com stack, heap, setas e os bytes de cada valor. O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+**Status:** fase 6. O playground no navegador mostra a execução passo a passo, a memória (stack, heap, setas e os bytes de cada valor) e o ownership (variáveis movidas e liberadas); há também o modo "Só executar". O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Requisitos
 

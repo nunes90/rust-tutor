@@ -17,11 +17,14 @@
     previous: number | null;
     breakpoints: Set<number>;
     errors: CompileError[];
+    fontSize: number;
     onchange: (code: string) => void;
     ontogglebreakpoint: (line: number) => void;
+    /** Ctrl+Enter (Cmd+Enter no Mac). */
+    onsubmit: () => void;
   }
 
-  let { code, current, previous, breakpoints, errors, onchange, ontogglebreakpoint }: Props = $props();
+  let { code, current, previous, breakpoints, errors, fontSize, onchange, ontogglebreakpoint, onsubmit }: Props = $props();
 
   let host: HTMLDivElement;
   let view: EditorView | undefined;
@@ -103,7 +106,7 @@
   ]);
 
   const theme = EditorView.theme({
-    '&': { height: '100%', fontSize: '14px', backgroundColor: 'var(--surface)', color: 'var(--ink)' },
+    '&': { height: '100%', fontSize: 'var(--code-size, 14px)', backgroundColor: 'var(--surface)', color: 'var(--ink)' },
     '.cm-scroller': { fontFamily: 'var(--font-code)', lineHeight: '1.6', fontVariantLigatures: 'none' },
     '.cm-content': { caretColor: 'var(--ink)' },
     '.cm-gutters': { backgroundColor: 'var(--surface)', color: 'var(--rule)', border: 'none', borderRight: '1px solid var(--rule-soft)' },
@@ -149,7 +152,7 @@
           bracketMatching(),
           syntaxHighlighting(highlight),
           rust(),
-          keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
+          keymap.of([{ key: 'Mod-Enter', run: () => (onsubmit(), true) }, ...defaultKeymap, ...historyKeymap, indentWithTab]),
           lineField,
           theme,
           EditorView.contentAttributes.of({ 'aria-label': 'Código Rust' }),
@@ -190,7 +193,7 @@
   });
 </script>
 
-<div class="editor" bind:this={host}></div>
+<div class="editor" bind:this={host} style:--code-size="{fontSize}px"></div>
 
 <style>
   .editor {

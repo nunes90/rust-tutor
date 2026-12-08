@@ -14,7 +14,7 @@ Por padrão o servidor só aceita conexões da própria máquina. Com `--host 0.
 ## `GET /api/health`
 
 ```json
-{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 2 }
+{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 3 }
 ```
 
 ## `GET /api/examples`

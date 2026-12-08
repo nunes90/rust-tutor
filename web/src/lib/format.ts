@@ -305,6 +305,21 @@ export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[
   return heads.map((h) => ({ label: shortenPath(h), value: readPath(obj, heap, h, true) ?? '…', pointers: withTarget(h) }));
 }
 
+/** Frase curta sobre o ownership de uma variável; `null` se ela está viva (o normal). */
+export function ownershipNote(v: Variable): string | null {
+  const o = v.ownership;
+  if (!o || o.state === 'live') return null;
+  const where = o.line ? ` na linha ${o.line}` : '';
+  if (o.state === 'moved') return `movida para ${o.to ?? 'outro dono'}${where}`;
+  if (o.state === 'partially_moved') return `campo ${o.field ?? '?'} movido${where}`;
+  return `liberada${where}`;
+}
+
+/** Variável cujo valor já não pertence a ela: não tem seta, aparece esmaecida. */
+export function isGone(v: Variable): boolean {
+  return v.ownership?.state === 'moved' || v.ownership?.state === 'dropped';
+}
+
 /** Chave estável de uma variável na tela: frame contado de baixo (main = 0) + nome. */
 export function varKey(frameFromBottom: number, v: Variable): string {
   return `${frameFromBottom}:${v.name}`;

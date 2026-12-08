@@ -2,7 +2,7 @@
   // Mapa de bytes no estilo dos mapas de registradores de datasheets: cada linha tem
   // 8 bytes; acima, faixas com o nome de cada campo; a cor diz o papel do byte.
   import { decodePrimitive, parseBytes, shortType, shortenPath } from './format';
-  import type { Block, Segment } from './types';
+  import type { Block, Segment, Variable } from './types';
 
   interface Props {
     title: string;
@@ -14,6 +14,7 @@
   const MAX_BYTES = 256;
 
   const bytes = $derived(parseBytes(block.bytes).slice(0, MAX_BYTES));
+  const owner = $derived((block as Variable).ownership);
   const segments = $derived((block.layout?.segments ?? []).filter((s) => s.size > 0));
   const enums = $derived(block.layout?.enums ?? []);
   // Campos onde mora o nicho de algum enum (quando essa variante está ativa, o campo é dado de verdade).
@@ -113,6 +114,17 @@
     <p class="meta mono">{shortType(block.type)}, {block.size} bytes{#if block.addr}, em {block.addr}{/if}</p>
   </header>
 
+  {#if owner?.state === 'moved'}
+    <p class="owner-note">
+      Estes bytes continuam na stack, mas o valor foi movido{owner.to ? ` para ${owner.to}` : ''} na linha {owner.line}.
+      Agora quem é dono dele é {owner.to ?? 'outro'}, e <span class="mono">{title}</span> não pode mais ser usada.
+    </p>
+  {:else if owner?.state === 'partially_moved'}
+    <p class="owner-note">O campo {owner.field} foi movido na linha {owner.line}. Os outros campos ainda podem ser usados; o valor inteiro, não.</p>
+  {:else if owner?.state === 'dropped'}
+    <p class="owner-note">O valor foi liberado na linha {owner.line}. Os bytes são o que sobrou na memória.</p>
+  {/if}
+
   {#each enums as e (e.path)}
     <p class="enum-note">
       {#if e.path}<span class="mono">{shortenPath(e.path)}</span>: {/if}variante ativa <strong class="mono">{e.active}</strong>.
@@ -178,6 +190,13 @@
   .enum-note {
     margin: 0.5rem 0 0;
     max-width: 70ch;
+  }
+  .owner-note {
+    margin: 0.5rem 0 0;
+    max-width: 70ch;
+    padding: 0.4rem 0.7rem;
+    border-left: 3px solid var(--ink);
+    background: var(--paper);
   }
   .grid {
     margin-top: 0.75rem;

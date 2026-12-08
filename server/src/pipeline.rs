@@ -231,6 +231,9 @@ impl Pipeline {
             .env("RT_TIMEOUT", limits.trace_timeout.as_secs().to_string())
             .env("RT_RUSTC", &self.rustc_version)
             .env("RT_MEMORY_BYTES", limits.memory_bytes.to_string())
+            // O traçador roda o rustc de novo para obter a MIR (move e drop): mesma
+            // edição e mesma toolchain da compilação.
+            .env("RT_EDITION", EDITION)
             .stdin(Stdio::null())
             .stdout(log.try_clone()?)
             .stderr(log)
@@ -245,6 +248,9 @@ impl Pipeline {
             limits.max_file_bytes,
         );
 
+        if let Some(toolchain) = &self.config.toolchain {
+            cmd.env("RUSTUP_TOOLCHAIN", toolchain);
+        }
         let mut child = cmd.spawn()?;
         // Margem além do RT_TIMEOUT: o traçador para sozinho e ainda grava o JSON.
         let hard_limit = limits.trace_timeout + Duration::from_secs(15);
@@ -285,7 +291,7 @@ impl Pipeline {
     /// Trace no lugar de um programa que não compilou (mesmo formato, sem passos).
     pub fn compile_error_trace(&self, errors: &[CompileError]) -> Value {
         serde_json::json!({
-            "version": 2,
+            "version": 3,
             "source": SOURCE,
             "rustc": self.rustc_version,
             "stop_reason": "compile_error",

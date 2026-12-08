@@ -289,3 +289,48 @@ async fn limite_de_memoria_vale_so_para_o_programa_no_trace() {
     assert_eq!(last["signal"], "SIGABRT");
     assert_eq!(last["line"], 3);
 }
+
+#[tokio::test]
+async fn trace_mostra_move_e_destino() {
+    let (_, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": example("10_ownership") })),
+    )
+    .await;
+    assert_eq!(t["ownership"]["available"], true, "{}", t["ownership"]);
+    let steps = t["steps"].as_array().unwrap();
+    let states: Vec<(String, String, String)> = steps
+        .iter()
+        .flat_map(|s| {
+            s["frames"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|f| f["locals"].as_array().unwrap().iter())
+        })
+        .filter_map(|v| {
+            let o = v.get("ownership")?;
+            Some((
+                v["name"].as_str()?.to_string(),
+                o["state"].as_str()?.to_string(),
+                o.get("to")
+                    .and_then(Value::as_str)
+                    .unwrap_or("")
+                    .to_string(),
+            ))
+        })
+        .collect();
+    assert!(
+        states.contains(&("s".into(), "moved".into(), "t".into())),
+        "{states:?}"
+    );
+    assert!(states.contains(&("t".into(), "moved".into(), "consome()".into())));
+    assert!(states.contains(&("v".into(), "moved".into(), "drop()".into())));
+    assert!(states.contains(&("par".into(), "partially_moved".into(), "".into())));
+    assert!(
+        !states.iter().any(|(n, s, _)| n == "x" && s != "live"),
+        "x é Copy"
+    );
+}

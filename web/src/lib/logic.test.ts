@@ -5,7 +5,7 @@ import { describe as group, expect, it } from 'vitest';
 import {
   continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
 } from './navigation';
-import { decodePrimitive, describe, describeObject, heapById, parseBytes, shortenPath, shortType } from './format';
+import { decodePrimitive, describe, describeObject, heapById, isGone, ownershipNote, parseBytes, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
 
 function load(name: string): Trace {
@@ -128,5 +128,21 @@ group('valores', () => {
       'Some({ esq: Some({ esq: None, dir: None, valor: 3 }), dir: Some({ esq: None, dir: None, valor: 8 }), valor: 5 })');
     expect(describe(findVar(s, 'contador'), h)).toBe('[1, 2, 3]');
     expect(describe(findVar(s, 'notas'), h)).toBe('1 par');
+  });
+});
+
+group('ownership', () => {
+  it('descreve move, move parcial e cópia', () => {
+    const t = load('10_ownership');
+    const all = t.steps.flatMap((st) => st.frames.flatMap((f) => f.locals));
+    const s = all.find((v) => v.name === 's' && v.ownership?.state === 'moved')!;
+    expect(ownershipNote(s)).toBe('movida para t na linha 10');
+    expect(isGone(s)).toBe(true);
+    const tt = all.find((v) => v.name === 't' && v.ownership?.state === 'moved')!;
+    expect(ownershipNote(tt)).toBe('movida para consome() na linha 11');
+    const par = all.find((v) => v.name === 'par' && v.ownership?.state === 'partially_moved')!;
+    expect(ownershipNote(par)).toBe('campo 0 movido na linha 22');
+    expect(isGone(par)).toBe(false);
+    expect(all.filter((v) => v.name === 'x').every((v) => ownershipNote(v) === null)).toBe(true);
   });
 });

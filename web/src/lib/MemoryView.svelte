@@ -2,7 +2,7 @@
   // Aba Memória: a stack (frames de main para baixo) à esquerda, o heap à direita, e
   // setas de cada ponteiro até o destino. Clicar num valor mostra os bytes dele.
   import { tick } from 'svelte';
-  import { describe, heapById, objectRows, shortType, shortenPath } from './format';
+  import { describe, heapById, isGone, objectRows, ownershipNote, shortType, shortenPath } from './format';
   import type { HeapObject, PointsTo, Segment, Step, Variable } from './types';
 
   interface Props {
@@ -142,6 +142,7 @@
             {@const key = varKeyOf(fi, v.name)}
             <button
               class="var"
+              class:gone={isGone(v)}
               class:changed={v.changed}
               class:selected={selected === key}
               data-key={key}
@@ -149,10 +150,11 @@
               title="{shortType(v.type)}, {v.size} bytes"
             >
               <span class="name mono">{v.name}</span>
-              <span class="value mono">{v.error ? 'erro de leitura' : describe(v, heap, true)}</span>
-              {#if emptyNote(v)}<span class="note">{emptyNote(v)}</span>{/if}
+              <span class="value mono">{v.error ? 'erro de leitura' : isGone(v) ? '—' : describe(v, heap, true)}</span>
+              {#if ownershipNote(v)}<span class="note owner">{ownershipNote(v)}</span>
+              {:else if emptyNote(v)}<span class="note">{emptyNote(v)}</span>{/if}
               <span class="anchors">
-                {#each pointerSegments(v) as s (s.offset)}
+                {#each isGone(v) ? [] : pointerSegments(v) as s (s.offset)}
                   <span class="anchor" data-from="{key}#{s.offset}" data-to={targetKey(s.points_to)} data-kind={s.points_to?.kind} title="{shortenPath(s.path) || 'ponteiro'} aponta para cá"></span>
                 {/each}
               </span>
@@ -296,6 +298,17 @@
   }
   .var .name {
     font-weight: 600;
+  }
+  /* movida ou liberada: os bytes continuam na stack, mas o valor não é mais dela */
+  .var.gone .name,
+  .var.gone .value {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule);
+  }
+  .note.owner {
+    color: var(--ink);
+    font-style: italic;
   }
   .value {
     word-break: break-word;

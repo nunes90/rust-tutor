@@ -15,10 +15,12 @@ Variáveis de ambiente:
     RT_MAX_STEPS  limite de passos (padrão 500)
     RT_TIMEOUT    limite de tempo em segundos (padrão 20)
     RT_MEMORY_BYTES  limite de memória virtual só do programa (o GDB fica livre)
+    RT_EDITION    edição do Rust usada na compilação (padrão 2024)
+    RT_OWNERSHIP  "0" desliga a análise de move e drop pela MIR (tracer/ownership.py)
     RT_RUSTC      texto de `rustc --version`, gravado no trace
 
 Limitações conhecidas (ver docs/PLANEJAMENTO.md):
-    - não sabe se um valor foi movido (fase 6)
+    - empréstimos (&, &mut) aparecem como ponteiros, sem o estado do borrow checker
     - HashMap e outras estruturas com ponteiros para o meio de um bloco
       aparecem só parcialmente
     - escopos do DWARF são aproximados: variáveis podem sumir antes da hora
@@ -35,6 +37,7 @@ import gdb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from heap import HeapStep, Mappings, Registry, attach_pointers  # noqa: E402
 from layout import describe_layout  # noqa: E402
+import ownership  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
 SOURCE = os.path.basename(os.environ["RT_SOURCE"])
@@ -46,16 +49,20 @@ MAX_STEPS = int(os.environ.get("RT_MAX_STEPS", "500"))
 TIMEOUT = float(os.environ.get("RT_TIMEOUT", "20"))
 MEMORY_BYTES = int(os.environ.get("RT_MEMORY_BYTES", "0") or 0)
 RUSTC = os.environ.get("RT_RUSTC", "")
+EDITION = os.environ.get("RT_EDITION", "2024")
+OWNERSHIP_ON = os.environ.get("RT_OWNERSHIP", "1") != "0"
 
-TRACE_VERSION = 2
+TRACE_VERSION = 3
 MAX_VALUE_CHARS = 300
 
 state = {"panicked": False, "signal": None}
 registry = Registry()
-# Frames do usuário vivos e as linhas que cada um já executou: [(gdb.Frame, set())].
+# Frames do usuário vivos e as linhas que cada um já executou, em ordem: [(gdb.Frame, [])].
 # gdb.Frame compara pela identidade do frame, então o mesmo frame é reconhecido
 # de um passo para o outro.
 frame_history = []
+# Eventos de ownership por função, vindos da MIR (ou vazio, se a análise falhar).
+ownership_info = {}
 panic_bp = None
 
 
@@ -111,7 +118,7 @@ def executed_lines(frame):
     for f, lines in frame_history:
         if f == frame:
             return lines
-    return set()
+    return []
 
 
 def update_frame_history(user_frames):
@@ -121,6 +128,25 @@ def update_frame_history(user_frames):
     for f in user_frames:
         kept.append((f, executed_lines(f)))
     frame_history = kept
+
+
+def mark_passed_lines():
+    """Depois de um passo, marca como executadas as linhas puladas no frame atual.
+
+    Uma linha como `let t = s;` quase não gera código e pode nunca virar um passo: a
+    execução vai da 9 direto para a 11. Se o frame avançou para frente, as linhas entre
+    a última registrada e a atual também foram executadas (num laço, a linha volta para
+    trás e nada é marcado).
+    """
+    if not process_alive():
+        return
+    newest = gdb.newest_frame()
+    if not is_user_frame(newest):
+        return
+    lines = executed_lines(newest)
+    current = newest.find_sal().line
+    if lines and current > lines[-1] + 1:
+        lines.extend(range(lines[-1] + 1, current))
 
 
 def first_body_line(frame):
@@ -183,14 +209,31 @@ def collect_locals(frame, current_line, heap):
             if not sym.is_argument and (sym.line >= current_line or not started):
                 continue
             seen.add(sym.name)
-            result.append(describe_var(frame, sym, heap))
+            state = ownership_state(frame, sym)
+            # Variável movida ou liberada: o ponteiro dela pode apontar para memória já
+            # liberada (ex.: a String que consome() destruiu). Seguir mostraria lixo
+            # como se fosse um valor válido, então os ponteiros dela não são seguidos.
+            gone = state is not None and state["state"] in ("moved", "dropped")
+            entry = describe_var(frame, sym, heap, follow=not gone)
+            if state is not None:
+                entry["ownership"] = state
+            result.append(entry)
         if block.function is not None:
             break
         block = block.superblock
     return result
 
 
-def describe_var(frame, sym, heap):
+def ownership_state(frame, sym):
+    """Estado (viva, movida, parcialmente movida, liberada) pela MIR e pelas linhas já executadas."""
+    fn = (frame.name() or "").split("::")[-1]
+    for var in ownership_info.get(fn, {}).get("vars", []):
+        if var["name"] == sym.name and var["decl_line"] == sym.line:
+            return ownership.state_at(var["events"], executed_lines(frame))
+    return None
+
+
+def describe_var(frame, sym, heap, follow=True):
     entry = {"name": sym.name, "is_arg": bool(sym.is_argument), "decl_line": sym.line}
     try:
         val = frame.read_var(sym)
@@ -209,6 +252,8 @@ def describe_var(frame, sym, heap):
         entry["layout"] = describe_layout(val, sym.type)
     except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
         entry["layout_error"] = str(exc)
+        return entry
+    if not follow:
         return entry
     try:
         attach_pointers(entry["layout"], heap.follow(val))
@@ -331,7 +376,14 @@ def exit_code():
 
 
 def main():
-    global panic_bp
+    global panic_bp, ownership_info
+    ownership_status = {"available": False}
+    if OWNERSHIP_ON:
+        try:
+            ownership_info = ownership.analyze(os.environ["RT_SOURCE"], CRATE, EDITION)
+            ownership_status = {"available": True}
+        except Exception as exc:  # a análise é opcional: o trace segue sem ela
+            ownership_status = {"available": False, "reason": str(exc)[:300]}
     gdb.execute("set pagination off")
     gdb.execute("set confirm off")
     gdb.execute("set print pretty off")
@@ -386,12 +438,14 @@ def main():
             break
         steps.append(snapshot())
         if frame_history:
-            frame_history[0][1].add(steps[-1]["line"])
+            frame_history[0][1].append(steps[-1]["line"])
         depth_before = steps[-1]["depth"]
         try:
             step_into_user_code()
             if not stopped() and count_user_frames() > depth_before:
                 skip_to_body()
+            if not stopped():
+                mark_passed_lines()
         except gdb.error as exc:
             stop_reason = "exited" if not process_alive() else f"gdb_error: {exc}"
             break
@@ -408,6 +462,7 @@ def main():
         "panic": panic,
         "signal": signal,
         "compile_errors": [],
+        "ownership": ownership_status,
         "steps": steps,
     }
     with open(OUT, "w", encoding="utf-8") as fh:
