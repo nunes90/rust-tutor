@@ -8,6 +8,8 @@
   import RunView from './lib/RunView.svelte';
   import ArrayView from './lib/ArrayView.svelte';
   import { findArrays } from './lib/arrays';
+  import StructureView from './lib/StructureView.svelte';
+  import { learnSchema } from './lib/structures';
   import {
     fetchExamples, fetchHealth, fetchProjectRun, fetchProjectTrace, fetchRun, fetchTrace, openProject,
   } from './lib/api';
@@ -30,7 +32,7 @@
   let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
-  let tab = $state<'memoria' | 'debugger' | 'array'>('memoria');
+  let tab = $state<'memoria' | 'debugger' | 'array' | 'estruturas'>('memoria');
   let selectedFrame = $state(0);
   let selected = $state<string | null>(null);
   let loading = $state(false);
@@ -104,9 +106,15 @@
   );
   /** Algum passo tem um array: só então a aba Array aparece. */
   const hasArrays = $derived(steps.some((s) => findArrays(s).length > 0));
-  // Um trace novo sem arrays: a aba Array some, então volta para Memória.
+  /** Tipos de nó e campos de aresta, aprendidos no trace inteiro (aba Estruturas). */
+  const schema = $derived(learnSchema(steps));
+  const hasStructures = $derived(
+    schema.edges.size > 0 && steps.some((s) => s.heap.some((o) => schema.edges.has(o.type ?? ''))),
+  );
+
+  // Um trace novo sem arrays (ou sem estruturas): a aba some, então volta para Memória.
   $effect(() => {
-    if (tab === 'array' && !hasArrays) tab = 'memoria';
+    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures)) tab = 'memoria';
   });
 
   /** Código de uma linha (a visão de array procura comparações entre elementos). */
@@ -681,6 +689,9 @@
           {#if hasArrays}
             <button role="tab" aria-selected={tab === 'array'} class:active={tab === 'array'} onclick={() => (tab = 'array')}>Array</button>
           {/if}
+          {#if hasStructures}
+            <button role="tab" aria-selected={tab === 'estruturas'} class:active={tab === 'estruturas'} onclick={() => (tab = 'estruturas')}>Estruturas</button>
+          {/if}
         </div>
 
         <div class="panel">
@@ -688,6 +699,8 @@
             <MemoryView {step} {selected} showFiles={inProject} onselect={(k) => (selected = selected === k ? null : k)} />
           {:else if tab === 'array' && hasArrays}
             <ArrayView {steps} {index} {lineText} />
+          {:else if tab === 'estruturas' && hasStructures}
+            <StructureView {steps} {index} {schema} />
           {:else}
             <DebuggerView
               {step}

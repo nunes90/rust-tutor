@@ -283,7 +283,12 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
   - posições que mudaram no passo em destaque. Exemplo `15_ordenacao.rs` (bolha e busca binária)
 - [ ] Algoritmos, em ordem: ordenação (bolha, seleção, inserção, merge, quick), busca binária, dois ponteiros, janela deslizante, recursão (árvore de chamadas a partir da stack), programação dinâmica (tabela), guloso, busca em strings, caminhos em grade, backtracking
 - [ ] Tabela de complexidade por algoritmo
-- [ ] **Estruturas:** `Vec`, lista ligada com `Option<Box<Node>>`, pilha e fila com `Vec` e `VecDeque`, árvore de busca binária, grafo com lista de adjacência, `HashMap`, `BinaryHeap`
+- [x] **Estruturas** (8/12), aba "Estruturas", só no frontend (`web/src/lib/structures.ts`):
+  - nó: objeto do heap que aponta para outro do mesmo tipo (`Option<Box<No>>`, `Rc<RefCell<No>>`), aprendido no trace inteiro (uma lista de um nó só, com `prox: None`, continua sendo lista); campos de aresta pelo nome sem os invólucros da biblioteca padrão (`value.value.prox.Some.__0` → `prox`); esquerda antes da direita pelo nome (esq/left antes de dir/right), porque o Rust pode reordenar os campos na memória
+  - forma decidida pela estrutura: até uma aresta por nó, lista na horizontal; sem nó com dois pais, árvore (posição em ordem: numa árvore de busca, as chaves saem ordenadas da esquerda para a direita); o resto, grafo em camadas. `None` aparece como ∅
+  - raízes: as variáveis que apontam para um nó; numa recursão, só a ocorrência mais recente de cada nome. Uma variável que aponta para um campo `None` (o `no` de `inserir(&mut n.esq)`) fica em cima do ∅: é ali que o próximo nó vai entrar
+  - nós novos no passo e campos que mudaram ficam em destaque. Exemplo `16_estruturas.rs` (lista e árvore de busca)
+- [ ] Pilha e fila com `Vec` e `VecDeque` já aparecem na aba Array; `HashMap` e `BinaryHeap` como estruturas próprias ficam para depois
 - [ ] Botões de operação (inserir, remover, buscar) que editam o programa e rodam de novo
 
 ### Fase 8: ferramentas (2 semanas)

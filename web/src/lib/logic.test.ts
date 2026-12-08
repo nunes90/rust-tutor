@@ -8,6 +8,7 @@ import {
 import { borrowKind, borrowNote, captureNote, decodePrimitive, describe, frameName, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
 import { arrayStats, changedPositions, findArrays, findPointers } from './arrays';
+import { findStructures, learnSchema, userField } from './structures';
 import { readFileSync as readSource } from 'node:fs';
 
 function load(name: string): Trace {
@@ -320,5 +321,56 @@ group('visão de array', () => {
   it('posições que mudaram', () => {
     expect(changedPositions(['5', '2', '8'], ['2', '5', '8'])).toEqual([0, 1]);
     expect(changedPositions(undefined, ['1'])).toEqual([]);
+  });
+});
+
+group('estruturas de dados', () => {
+  const t = load('16_estruturas');
+  const schema = learnSchema(t.steps);
+  const last = t.steps[t.steps.length - 2];
+
+  it('nome do campo sem os invólucros da biblioteca padrão', () => {
+    expect(userField('prox.Some.__0')?.name).toBe('prox');
+    expect(userField('value.value.next.Some.__0.ptr.pointer')?.name).toBe('next');
+    expect(userField('esq.Some.__0')?.prefix).toBe('esq');
+  });
+
+  it('aprende os tipos de nó e os campos de aresta, esquerda antes da direita', () => {
+    const tipos = [...schema.edges.keys()].map((k) => k.split('::').pop());
+    expect(tipos.sort()).toEqual(['Arvore', 'No']);
+    const arvore = [...schema.edges.entries()].find(([k]) => k.endsWith('Arvore'))![1];
+    expect(arvore).toEqual(['esq', 'dir']);
+  });
+
+  it('lista na horizontal, terminando em ∅', () => {
+    const lista = findStructures(last, schema).find((s) => s.typeName === 'No')!;
+    expect(lista.kind).toBe('list');
+    const ordem = [...lista.nodes].sort((a, b) => a.col - b.col).map((n) => n.fields[0].value);
+    expect(ordem).toEqual(['1', '2', '3']);
+    expect(lista.nulls).toHaveLength(1);
+    expect(lista.roots.map((r) => r.label)).toContain('lista');
+  });
+
+  it('árvore de busca: em ordem (por coluna), as chaves saem ordenadas', () => {
+    const arvore = findStructures(last, schema).find((s) => s.typeName === 'Arvore')!;
+    expect(arvore.kind).toBe('tree');
+    const porColuna = [...arvore.nodes].sort((a, b) => a.col - b.col).map((n) => Number(n.fields[0].value));
+    expect(porColuna).toEqual([20, 30, 40, 50, 60, 70]);
+    const raiz = arvore.nodes.find((n) => n.row === 0)!;
+    expect(raiz.fields[0]).toEqual({ name: 'chave', value: '50' });
+    expect(arvore.roots.map((r) => r.label)).toContain('raiz');
+  });
+
+  it('dentro de inserir, o parâmetro aponta para o campo de um nó', () => {
+    const step = t.steps.find((s) => s.frames.length >= 3 && s.frames[0].function.endsWith('inserir'))!;
+    const labels = findStructures(step, schema).flatMap((s) => s.roots.map((r) => r.label));
+    expect(labels.some((l) => /^no → (esq|dir)$/.test(l))).toBe(true);
+  });
+
+  it('a árvore do exemplo 09 também é reconhecida', () => {
+    const arvore09 = load('09_arvore');
+    const s = learnSchema(arvore09.steps);
+    const found = findStructures(arvore09.steps[arvore09.steps.length - 2], s);
+    expect(found.some((x) => x.kind === 'tree' && x.nodes.length === 3)).toBe(true);
   });
 });
