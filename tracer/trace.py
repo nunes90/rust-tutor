@@ -8,6 +8,13 @@ Uso (normalmente via scripts/run.sh):
 Variáveis de ambiente:
     RT_CRATE      nome do crate; o ponto de partida é <crate>::main
     RT_SOURCE     arquivo .rs do usuário; só frames desse arquivo entram no trace
+    RT_SOURCE_ROOT  projeto Cargo: pasta raiz. Todo arquivo .rs dentro dela (fora de
+                  target/) é código do usuário, e cada passo diz em qual arquivo está
+                  (caminho relativo à raiz). Com ela, RT_SOURCE não é usado.
+    RT_CARGO_BIN  projeto Cargo: binário analisado (para a MIR do ownership)
+    RT_MIR_TARGET projeto Cargo: diretório de build usado só para a MIR
+    RT_OWNERSHIP_FILE  análise de ownership já feita (JSON de `ownership.py --cargo`);
+                  um arquivo `{"error": "..."}` diz por que ela não está disponível
     RT_OUT        caminho do JSON de saída
     RT_STDOUT     arquivo que recebe a saída padrão do programa
     RT_STDERR     arquivo que recebe a saída de erro (mensagem de panic)
@@ -40,7 +47,11 @@ from layout import describe_layout  # noqa: E402
 import ownership  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
-SOURCE = os.path.basename(os.environ["RT_SOURCE"])
+SOURCE_ROOT = os.path.realpath(os.environ["RT_SOURCE_ROOT"]) if os.environ.get("RT_SOURCE_ROOT") else None
+SOURCE = None if SOURCE_ROOT else os.path.basename(os.environ["RT_SOURCE"])
+CARGO_BIN = os.environ.get("RT_CARGO_BIN", "")
+MIR_TARGET = os.environ.get("RT_MIR_TARGET", "")
+OWNERSHIP_FILE = os.environ.get("RT_OWNERSHIP_FILE", "")
 OUT = os.environ["RT_OUT"]
 STDOUT = os.environ.get("RT_STDOUT", "/dev/null")
 STDERR = os.environ.get("RT_STDERR", "/dev/null")
@@ -52,7 +63,7 @@ RUSTC = os.environ.get("RT_RUSTC", "")
 EDITION = os.environ.get("RT_EDITION", "2024")
 OWNERSHIP_ON = os.environ.get("RT_OWNERSHIP", "1") != "0"
 
-TRACE_VERSION = 3
+TRACE_VERSION = 4
 MAX_VALUE_CHARS = 300
 
 state = {"panicked": False, "signal": None}
@@ -68,9 +79,44 @@ panic_bp = None
 
 # ---------------------------------------------------------------- utilidades
 
+_file_keys = {}
+
+
+def file_key(symtab):
+    """Chave do arquivo do usuário ("ipaddr.rs" ou "src/conta.rs"), ou None se não é dele.
+
+    Arquivo único: compara o nome. Projeto: o caminho completo precisa estar dentro
+    da raiz e fora de target/ (código gerado por build.rs fica lá).
+    """
+    if symtab is None:
+        return None
+    name = symtab.filename
+    if name not in _file_keys:
+        if SOURCE_ROOT is None:
+            key = SOURCE if os.path.basename(name) == SOURCE else None
+        else:
+            try:
+                full = symtab.fullname()
+            except (gdb.error, RuntimeError):
+                full = name
+            # A glibc vem com caminhos relativos ("./stdlib/exit.c"), sem pasta de
+            # compilação: resolvidos a partir da pasta atual, cairiam dentro da raiz.
+            if not os.path.isabs(full) or not full.endswith(".rs"):
+                _file_keys[name] = None
+                return None
+            rel = os.path.relpath(os.path.realpath(full), SOURCE_ROOT)
+            outside = rel.startswith("..") or rel.split(os.sep)[0] == "target"
+            key = None if outside else rel.replace(os.sep, "/")
+        _file_keys[name] = key
+    return _file_keys[name]
+
+
+def frame_file(frame):
+    return file_key(frame.find_sal().symtab)
+
+
 def is_user_frame(frame):
-    sal = frame.find_sal()
-    return sal.symtab is not None and os.path.basename(sal.symtab.filename) == SOURCE
+    return frame_file(frame) is not None
 
 
 def count_user_frames():
@@ -227,8 +273,9 @@ def collect_locals(frame, current_line, heap):
 def ownership_state(frame, sym):
     """Estado (viva, movida, parcialmente movida, liberada) pela MIR e pelas linhas já executadas."""
     fn = (frame.name() or "").split("::")[-1]
+    file = frame_file(frame)
     for var in ownership_info.get(fn, {}).get("vars", []):
-        if var["name"] == sym.name and var["decl_line"] == sym.line:
+        if var["name"] == sym.name and var["decl_line"] == sym.line and var.get("file") == file:
             return ownership.state_at(var["events"], executed_lines(frame))
     return None
 
@@ -275,12 +322,13 @@ def snapshot():
     frames = []
     for frame in user_frames:
         sal = frame.find_sal()
-        frames.append({"function": frame.name(), "line": sal.line,
+        frames.append({"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
                        "locals": collect_locals(frame, sal.line, heap)})
     objects = heap.object_list()
     resolve_stack_pointers(frames, objects)
     line = frames[0]["line"] if frames else None
-    return {"line": line, "depth": len(frames), "stdout_len": file_size(STDOUT),
+    file = frames[0]["file"] if frames else None
+    return {"file": file, "line": line, "depth": len(frames), "stdout_len": file_size(STDOUT),
             "frames": frames, "heap": objects}
 
 
@@ -364,8 +412,11 @@ def parse_panic(stderr_text, fallback_line):
     m = re.search(r"panicked at (.+?):(\d+):(\d+):\n(.*?)(?:\nnote:|\nstack backtrace:|\Z)", stderr_text, re.S)
     if not m:
         return {"message": stderr_text.strip()[:500], "line": fallback_line}
+    path = m.group(1)
+    if SOURCE_ROOT is None:
+        path = os.path.basename(path)
     return {"message": m.group(4).strip(), "line": int(m.group(2)), "column": int(m.group(3)),
-            "file": os.path.basename(m.group(1))}
+            "file": path}
 
 
 def exit_code():
@@ -380,7 +431,16 @@ def main():
     ownership_status = {"available": False}
     if OWNERSHIP_ON:
         try:
-            ownership_info = ownership.analyze(os.environ["RT_SOURCE"], CRATE, EDITION)
+            if OWNERSHIP_FILE:
+                with open(OWNERSHIP_FILE, encoding="utf-8") as fh:
+                    loaded = json.load(fh)
+                if isinstance(loaded, dict) and isinstance(loaded.get("error"), str):
+                    raise RuntimeError(loaded["error"])
+                ownership_info = loaded
+            elif SOURCE_ROOT is None:
+                ownership_info = ownership.analyze(os.environ["RT_SOURCE"], CRATE, EDITION)
+            else:
+                ownership_info = ownership.analyze_cargo(SOURCE_ROOT, CARGO_BIN, MIR_TARGET)
             ownership_status = {"available": True}
         except Exception as exc:  # a análise é opcional: o trace segue sem ela
             ownership_status = {"available": False, "reason": str(exc)[:300]}
@@ -453,7 +513,8 @@ def main():
     mark_changes(steps)
     trace = {
         "version": TRACE_VERSION,
-        "source": SOURCE,
+        "source": SOURCE if SOURCE_ROOT is None else (steps[0]["file"] if steps else None),
+        "project": None if SOURCE_ROOT is None else {"bin": CARGO_BIN},
         "crate": CRATE,
         "rustc": RUSTC,
         "stdin": open(STDIN, encoding="utf-8", errors="replace").read() if STDIN else None,

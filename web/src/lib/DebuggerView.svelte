@@ -6,16 +6,26 @@
   interface Props {
     step: Step | undefined;
     selectedFrame: number;
-    breakpoints: Set<number>;
+    /** Chaves "arquivo:linha" (arquivo vazio num programa de um arquivo). */
+    breakpoints: Set<string>;
+    /** Projeto: mostra o arquivo de cada frame e de cada breakpoint. */
+    showFiles?: boolean;
     onselectframe: (i: number) => void;
-    onremovebreakpoint: (line: number) => void;
+    onremovebreakpoint: (key: string) => void;
   }
-  let { step, selectedFrame, breakpoints, onselectframe, onremovebreakpoint }: Props = $props();
+  let { step, selectedFrame, breakpoints, showFiles = false, onselectframe, onremovebreakpoint }: Props = $props();
 
   const frames = $derived(step?.frames ?? []);
   const frame = $derived(frames[Math.min(selectedFrame, frames.length - 1)]);
   const heap = $derived(heapById(step?.heap ?? []));
-  const sortedBreakpoints = $derived([...breakpoints].sort((a, b) => a - b));
+  const sortedBreakpoints = $derived(
+    [...breakpoints]
+      .map((key) => {
+        const at = key.lastIndexOf(':');
+        return { key, file: key.slice(0, at), line: Number(key.slice(at + 1)) };
+      })
+      .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
+  );
 
   function shortFn(name: string) {
     return name.split('::').slice(1).join('::') || name;
@@ -33,7 +43,7 @@
           <li>
             <button class:selected={i === selectedFrame} onclick={() => onselectframe(i)}>
               <span class="mono">{shortFn(f.function)}</span>
-              <span class="line">linha {f.line}</span>
+              <span class="line">{showFiles && f.file ? `${f.file}:${f.line}` : `linha ${f.line}`}</span>
             </button>
           </li>
         {/each}
@@ -73,11 +83,12 @@
       <p class="empty">Clique na margem do editor, à esquerda dos números, para marcar uma linha.</p>
     {:else}
       <ul class="bps">
-        {#each sortedBreakpoints as line (line)}
+        {#each sortedBreakpoints as bp (bp.key)}
+          {@const where = bp.file ? `${bp.file}, linha ${bp.line}` : `Linha ${bp.line}`}
           <li>
             <span class="dot" aria-hidden="true"></span>
-            <span>Linha {line}</span>
-            <button class="remove" onclick={() => onremovebreakpoint(line)} aria-label="Remover breakpoint da linha {line}">Remover</button>
+            <span>{where}</span>
+            <button class="remove" onclick={() => onremovebreakpoint(bp.key)} aria-label="Remover breakpoint: {where}">Remover</button>
           </li>
         {/each}
       </ul>

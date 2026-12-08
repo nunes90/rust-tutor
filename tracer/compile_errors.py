@@ -25,6 +25,7 @@ def main(diag_path, source, out, rustc):
                 "level": d["level"],
                 "code": (d.get("code") or {}).get("code"),
                 "message": d.get("message"),
+                "file": os.path.basename(span["file_name"]) if span else None,
                 "line": span["line_start"] if span else None,
                 "column": span["column_start"] if span else None,
                 "end_line": span["line_end"] if span else None,
@@ -33,7 +34,7 @@ def main(diag_path, source, out, rustc):
                 "rendered": d.get("rendered"),
             })
     trace = {
-        "version": 3,
+        "version": 4,
         "source": os.path.basename(source),
         "rustc": rustc,
         "stop_reason": "compile_error",

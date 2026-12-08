@@ -34,20 +34,33 @@ export function stepOut(i: number, steps: Step[]): number {
   return steps.length - 1;
 }
 
+/**
+ * Chave de um breakpoint. Num programa de um arquivo, só a linha (`file` nulo);
+ * num projeto, arquivo e linha ("src/conta.rs:12").
+ */
+export function breakpointKey(file: string | null | undefined, line: number): string {
+  return `${file ?? ''}:${line}`;
+}
+
+/** A chave do passo, para comparar com os breakpoints. */
+export function stepKey(step: Step, withFiles: boolean): string | null {
+  return step.line === null ? null : breakpointKey(withFiles ? step.file : null, step.line);
+}
+
 /** Continua até o próximo passo numa linha com breakpoint; sem nenhum, vai ao fim. */
-export function continueTo(i: number, steps: Step[], breakpoints: Set<number>): number {
+export function continueTo(i: number, steps: Step[], breakpoints: Set<string>, withFiles = false): number {
   for (let j = i + 1; j < steps.length; j++) {
-    const line = steps[j].line;
-    if (line !== null && breakpoints.has(line)) return j;
+    const key = stepKey(steps[j], withFiles);
+    if (key !== null && breakpoints.has(key)) return j;
   }
   return steps.length - 1;
 }
 
 /** O mesmo, para trás; sem nenhum, vai ao começo. */
-export function reverseContinueTo(i: number, steps: Step[], breakpoints: Set<number>): number {
+export function reverseContinueTo(i: number, steps: Step[], breakpoints: Set<string>, withFiles = false): number {
   for (let j = i - 1; j >= 0; j--) {
-    const line = steps[j].line;
-    if (line !== null && breakpoints.has(line)) return j;
+    const key = stepKey(steps[j], withFiles);
+    if (key !== null && breakpoints.has(key)) return j;
   }
   return 0;
 }

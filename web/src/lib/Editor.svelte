@@ -2,7 +2,7 @@
   // Editor CodeMirror 6 com destaque de Rust, breakpoints na margem, a linha que vai
   // executar (forte) e a que acabou de executar (fraca), e os erros do rustc.
   import { onMount } from 'svelte';
-  import { EditorState, RangeSet, StateEffect, StateField, type Extension } from '@codemirror/state';
+  import { Compartment, EditorState, RangeSet, StateEffect, StateField, Transaction, type Extension } from '@codemirror/state';
   import { Decoration, EditorView, GutterMarker, gutter, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
   import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
   import { HighlightStyle, bracketMatching, indentOnInput, syntaxHighlighting } from '@codemirror/language';
@@ -18,13 +18,18 @@
     breakpoints: Set<number>;
     errors: CompileError[];
     fontSize: number;
+    /** Arquivos de projeto: só leitura (o usuário edita no editor dele). */
+    readonly?: boolean;
     onchange: (code: string) => void;
     ontogglebreakpoint: (line: number) => void;
     /** Ctrl+Enter (Cmd+Enter no Mac). */
     onsubmit: () => void;
   }
 
-  let { code, current, previous, breakpoints, errors, fontSize, onchange, ontogglebreakpoint, onsubmit }: Props = $props();
+  let { code, current, previous, breakpoints, errors, fontSize, readonly = false, onchange, ontogglebreakpoint, onsubmit }: Props = $props();
+
+  const editable = new Compartment();
+  const editableConfig = (ro: boolean) => [EditorState.readOnly.of(ro), EditorView.editable.of(!ro)];
 
   let host: HTMLDivElement;
   let view: EditorView | undefined;
@@ -154,6 +159,7 @@
           rust(),
           keymap.of([{ key: 'Mod-Enter', run: () => (onsubmit(), true) }, ...defaultKeymap, ...historyKeymap, indentWithTab]),
           lineField,
+          editable.of(editableConfig(readonly)),
           theme,
           EditorView.contentAttributes.of({ 'aria-label': 'Código Rust' }),
           EditorView.updateListener.of((u) => {
@@ -165,12 +171,21 @@
     return () => view?.destroy();
   });
 
-  // Código trocado por fora (exemplo escolhido): substitui o documento.
+  // Código trocado por fora (exemplo, arquivo aberto, aba do projeto): substitui o
+  // documento, fora do histórico (Ctrl+Z não volta para o arquivo anterior).
   $effect(() => {
     const text = code;
     if (view && view.state.doc.toString() !== text) {
-      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+      view.dispatch({
+        changes: { from: 0, to: view.state.doc.length, insert: text },
+        annotations: Transaction.addToHistory.of(false),
+      });
     }
+  });
+
+  $effect(() => {
+    const ro = readonly;
+    view?.dispatch({ effects: editable.reconfigure(editableConfig(ro)) });
   });
 
   $effect(() => {

@@ -1,6 +1,6 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 3: a 2 mais o ownership (move e drop).
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 4: a 3 mais o arquivo de cada passo, para projetos Cargo com vários arquivos.
 
 ## Versão 1 (fase 1): stack e layout
 
@@ -161,6 +161,25 @@ Um objeto aparece num passo só se for alcançável a partir das variáveis daqu
 ```
 
 Em `stack`, `frame` conta a partir do frame mais recente (0), como em `frames`.
+
+## Versão 4 (fase 6b): vários arquivos
+
+Cada passo e cada frame ganham `file`. Num programa de um arquivo, é o nome dele (`"main.rs"`); num projeto Cargo, o caminho relativo à raiz do workspace, com `/`:
+
+```jsonc
+{ "file": "src/conta.rs", "line": 13, "depth": 2, "frames": [
+  { "function": "banco::conta::Conta::depositar", "file": "src/conta.rs", "line": 13, "locals": [] },
+  { "function": "banco::main", "file": "src/main.rs", "line": 10, "locals": [] }
+] }
+```
+
+No topo, um trace de projeto tem `project` (e `source` é o arquivo do primeiro passo; nulo se não compilou):
+
+```jsonc
+"project": { "bin": "banco", "root": "/home/lucas/Projects/banco" }   // root: posto pelo servidor
+```
+
+Erros de compilação ganham `file` (mesma regra), e `panic.file` passa a ser o caminho relativo num projeto. Breakpoints, no frontend, são guardados como `arquivo:linha`.
 
 ## Versão 3 (fase 6): ownership
 

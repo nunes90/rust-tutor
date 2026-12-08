@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "05_panic.rs",
  "stop_reason": "panic",
  "exit_code": 101,
@@ -12,12 +12,14 @@
  "stdout": "antes\n",
  "steps": [
   {
+   "file": "05_panic.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_05_panic::main",
+     "file": "05_panic.rs",
      "line": 9,
      "locals": []
     }
@@ -25,12 +27,14 @@
    "heap": []
   },
   {
+   "file": "05_panic.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_05_panic::main",
+     "file": "05_panic.rs",
      "line": 10,
      "locals": [
       {
@@ -122,12 +126,14 @@
    ]
   },
   {
+   "file": "05_panic.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 6,
    "frames": [
     {
      "function": "ex_05_panic::main",
+     "file": "05_panic.rs",
      "line": 11,
      "locals": [
       {
@@ -219,12 +225,14 @@
    ]
   },
   {
+   "file": "05_panic.rs",
    "line": 5,
    "depth": 2,
    "stdout_len": 6,
    "frames": [
     {
      "function": "ex_05_panic::pegar",
+     "file": "05_panic.rs",
      "line": 5,
      "locals": [
       {
@@ -295,6 +303,7 @@
     },
     {
      "function": "ex_05_panic::main",
+     "file": "05_panic.rs",
      "line": 11,
      "locals": [
       {
@@ -386,6 +395,7 @@
    ]
   },
   {
+   "file": "05_panic.rs",
    "line": 5,
    "depth": 2,
    "stdout_len": 6,
@@ -393,6 +403,7 @@
    "frames": [
     {
      "function": "ex_05_panic::pegar",
+     "file": "05_panic.rs",
      "line": 5,
      "locals": [
       {
@@ -463,6 +474,7 @@
     },
     {
      "function": "ex_05_panic::main",
+     "file": "05_panic.rs",
      "line": 11,
      "locals": [
       {

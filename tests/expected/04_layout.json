@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "04_layout.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "1 1 20\n",
  "steps": [
   {
+   "file": "04_layout.rs",
    "line": 29,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 29,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 30,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 30,
      "locals": [
       {
@@ -81,12 +85,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 31,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 31,
      "locals": [
       {
@@ -180,12 +186,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 32,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 32,
      "locals": [
       {
@@ -350,12 +358,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 33,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 33,
      "locals": [
       {
@@ -627,12 +637,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 34,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 34,
      "locals": [
       {
@@ -930,12 +942,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 35,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 35,
      "locals": [
       {
@@ -1289,12 +1303,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 36,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 36,
      "locals": [
       {
@@ -1689,12 +1705,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 37,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 37,
      "locals": [
       {
@@ -2129,12 +2147,14 @@
    "heap": []
   },
   {
+   "file": "04_layout.rs",
    "line": 38,
    "depth": 1,
    "stdout_len": 7,
    "frames": [
     {
      "function": "ex_04_layout::main",
+     "file": "04_layout.rs",
      "line": 38,
      "locals": [
       {

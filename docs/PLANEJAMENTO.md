@@ -38,6 +38,8 @@ Legenda: **=** igual ao app; **+** além do app; **–** fora do escopo.
 | Funcionalidade do app | No rust-tutor | Fase |
 |---|---|---|
 | Editor com exemplos | = editor com destaque de Rust e exemplos | 4 |
+| — | + abrir, arrastar e baixar arquivos `.rs` | 6b |
+| — | + projetos Cargo: vários arquivos, módulos e dependências do crates.io | 6b |
 | Visualizar execução, Passo, Parar, Reiniciar | = | 4 |
 | Velocidade 0,5x a 4x e reprodução automática | = | 4 |
 | Linha do tempo arrastável | = | 4 |
@@ -101,6 +103,8 @@ Algoritmos, estruturas de dados e ferramentas usam o mesmo motor: são programas
 | D8 | Versão do Rust fixa (`1.99.1`) | O layout de `String`, `Vec` e afins muda entre versões; o 1.99.1 já se mostrou diferente do 1.97 no `RangeInclusive` |
 | D9 | Frontend em TypeScript + Vite + Svelte + CodeMirror 6 | Mais rápido de construir; ver a comparação abaixo |
 | D10 | Edição 2024 do Rust | A do livro; o `rustc` sozinho usaria a 2015 |
+| D11 | Projetos compilam no lugar, com o build em `~/.cache/rust-tutor` | Sem cópia do projeto e sem mexer no `target/` do usuário; o build da MIR fica num diretório separado, porque as opções `-Z` invalidariam o build normal |
+| D12 | Arquivos de projeto somente leitura na interface | O usuário edita no editor dele; o rust-tutor nunca sobrescreve os arquivos |
 
 ### Tecnologia do frontend (decidida em 7/12)
 
@@ -241,6 +245,19 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 - [ ] Empréstimos `&` e `&mut` ativos, com o estado do borrow checker (hoje aparecem como ponteiros com seta)
 - [ ] Ver como o Aquascope trata empréstimos, antes de começar
 
+### Fase 6b: arquivos e projetos Cargo (feita em 8/12)
+
+- [x] Modo arquivo: abrir um `.rs` pelo botão ou arrastando para o editor, e baixar o código do editor (com o nome do arquivo aberto ou do exemplo)
+- [x] Traçador com vários arquivos (`RT_SOURCE_ROOT`): é código do usuário todo `.rs` dentro da raiz do projeto e fora de `target/`; cada passo e cada frame dizem o arquivo (caminho relativo à raiz). Caminhos relativos sem pasta de compilação (a glibc traz `./stdlib/exit.c`) não contam
+- [x] Ownership do crate inteiro: `cargo rustc --bin X -- -Zdump-mir=...` num diretório de build próprio. O cargo não recompila por causa dos argumentos extras, então `cargo clean -p <pacote>` antes força o rustc a rodar (as dependências ficam no cache). Variáveis e eventos casam por arquivo, função, nome e linha
+- [x] Servidor: `POST /api/project/open` (metadados via `cargo metadata`, binários, arquivos `.rs` e `Cargo.toml`, com limite de tamanho), `/api/project/trace` e `/api/project/run`. `cargo build --message-format=json` dá os erros com o arquivo e o caminho do executável; erros do próprio cargo (Cargo.toml inválido, binário que não existe) viram um erro de compilação com o texto do cargo
+- [x] Perfil forçado só no build do rust-tutor: `opt-level = 0` e depuração completa, mesmo que o `Cargo.toml` peça otimização
+- [x] Linha de comando: `serve --project`, `trace --project [--bin]`, `run --project [--bin]`
+- [x] Interface: origem "Arquivo" ou "Projeto Cargo"; abas por arquivo, com o arquivo do passo marcado e a contagem de erros; a aba acompanha o passo; breakpoints por arquivo e linha; "Recarregar" relê do disco (e Visualizar relê antes de compilar)
+- [x] Exemplo `examples/projetos/banco` e testes no traçador, no servidor e no frontend
+- [ ] Workspaces com vários pacotes: funcionam, mas sem teste próprio
+- [ ] Testes (`cargo test`) e exemplos (`examples/`) como alvo, além de binários
+
 ### Fase 7: exemplos, algoritmos e estruturas de dados (4 a 6 semanas)
 
 A diferença para o app: cada animação é dirigida pelo trace de um programa Rust de verdade, que a pessoa pode editar.
@@ -278,6 +295,8 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 | A fase 6 usa opções instáveis do rustc (`RUSTC_BOOTSTRAP=1`, `-Z`) | O formato da MIR pode mudar entre versões | Versão fixa; se a análise falhar, o trace segue sem ownership |
 | Versões diferentes do GDB | O que funciona na 15 pode falhar na 18 | Testar nas duas; não limitar a memória do próprio GDB |
 | Executar código de terceiros | Segurança | Só local até a fase 9 |
+| Abrir um projeto Cargo roda o `build.rs` e as macros procedurais dele | Código do projeto roda já na compilação | O mesmo de um `cargo build`; só abrir projetos em que se confia |
+| Primeira compilação de um projeto com muitas dependências | Espera longa | Limite de 10 minutos; o build fica no cache e as próximas são rápidas |
 
 ## 7. Testes
 

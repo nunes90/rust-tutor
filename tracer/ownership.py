@@ -16,6 +16,10 @@ com RUSTC_BOOTSTRAP=1. Se algo falhar, o trace segue sem ownership.
 
 Uso direto, para depurar:
     python3 tracer/ownership.py arquivo.rs [crate] [edição]
+    python3 tracer/ownership.py --cargo pasta-do-projeto binário [diretório-de-build]
+
+Cada variável e cada evento trazem o arquivo (`file`): o nome do arquivo, num
+programa de um arquivo só, ou o caminho relativo à raiz, num projeto Cargo.
 """
 
 import json
@@ -36,8 +40,16 @@ DROP = re.compile(r"^\s*drop\((_\d+)\) ->")
 
 
 def analyze(source, crate, edition="2024", env=None, timeout=60):
-    """Roda o rustc e devolve {função: {"vars": [...]}}; lança RuntimeError se falhar."""
+    """Programa de um arquivo: roda o rustc e devolve {função: {"vars": [...]}}.
+
+    Lança RuntimeError se o rustc falhar.
+    """
     source = os.path.abspath(source)
+    name = os.path.basename(source)
+
+    def match(span_file):
+        return name if os.path.basename(span_file) == name else None
+
     with tempfile.TemporaryDirectory(prefix="rust-tutor-mir-") as tmp:
         cmd = [
             "rustc", "--edition", edition, "-g", "-C", "opt-level=0", "--crate-name", crate,
@@ -50,31 +62,91 @@ def analyze(source, crate, edition="2024", env=None, timeout=60):
                                 capture_output=True, text=True, timeout=timeout)
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "rustc falhou")
-        functions = {}
-        for name in sorted(os.listdir(tmp)):
-            if not name.endswith(".ElaborateDrops.after.mir") or not name.startswith(crate + "."):
-                continue
-            # "<crate>.<item>.2-2-004.ElaborateDrops.after.mir"; item: "main", "{impl#0}-novo"
-            item = name[len(crate) + 1:].split(".")[0]
-            if "{closure" in item:
-                continue  # closures ficam para depois
-            fn = item.split("-")[-1]
-            with open(os.path.join(tmp, name), encoding="utf-8") as fh:
-                functions.setdefault(fn, {"vars": []})["vars"].extend(
-                    parse_function(fh.read(), os.path.basename(source)))
+        return read_dump(tmp, crate, match)
+
+
+def analyze_cargo(root, bin_name, target_dir, env=None, timeout=300):
+    """Projeto Cargo: compila o binário com o dump da MIR e devolve o mesmo formato.
+
+    Usa um diretório de build próprio (`target_dir`), porque RUSTC_BOOTSTRAP e as
+    opções -Z mudam a impressão digital do build: no `target/` normal, elas
+    obrigariam a recompilar tudo a cada alternância.
+    """
+    root = os.path.abspath(root)
+    crate = bin_name.replace("-", "_")
+
+    def match(span_file):
+        full = span_file if os.path.isabs(span_file) else os.path.join(root, span_file)
+        rel = os.path.relpath(os.path.normpath(full), root)
+        if rel.startswith("..") or rel.split(os.sep)[0] == "target":
+            return None
+        return rel
+
+    full_env = dict(os.environ if env is None else env)
+    full_env["RUSTC_BOOTSTRAP"] = "1"
+    full_env["CARGO_TARGET_DIR"] = target_dir
+    # O cargo não leva os argumentos extras do `cargo rustc` em conta ao decidir se
+    # recompila: se o crate já está compilado nesse diretório, o rustc nem roda e o
+    # dump sai vazio. Limpar só o pacote do binário força a recompilação dele; as
+    # dependências continuam no cache.
+    package = package_of_bin(root, bin_name, full_env, timeout)
+    subprocess.run(["cargo", "clean", "--quiet", "-p", package], cwd=root, env=full_env,
+                   capture_output=True, text=True, timeout=timeout)
+    with tempfile.TemporaryDirectory(prefix="rust-tutor-mir-") as tmp:
+        cmd = ["cargo", "rustc", "--quiet", "--bin", bin_name, "--",
+               "-Zdump-mir=ElaborateDrops", f"-Zdump-mir-dir={tmp}", "-Zmir-include-spans=on"]
+        result = subprocess.run(cmd, cwd=root, env=full_env, capture_output=True, text=True, timeout=timeout)
+        if result.returncode != 0:
+            raise RuntimeError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "cargo falhou")
+        return read_dump(tmp, crate, match)
+
+
+def package_of_bin(root, bin_name, env, timeout):
+    """Nome do pacote que contém o binário (num workspace, pode não ser o da raiz)."""
+    result = subprocess.run(["cargo", "metadata", "--no-deps", "--format-version", "1"],
+                            cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
+    if result.returncode != 0:
+        raise RuntimeError("cargo metadata falhou")
+    for package in json.loads(result.stdout)["packages"]:
+        for target in package["targets"]:
+            if target["name"] == bin_name and "bin" in target["kind"]:
+                return package["name"]
+    raise RuntimeError(f"binário {bin_name} não encontrado")
+
+
+def read_dump(directory, crate, match):
+    """Lê os arquivos `<crate>.<item>.*.ElaborateDrops.after.mir` de um diretório de dump."""
+    functions = {}
+    for name in sorted(os.listdir(directory)):
+        if not name.endswith(".ElaborateDrops.after.mir") or not name.startswith(crate + "."):
+            continue
+        # "<crate>.<item>.2-2-004.ElaborateDrops.after.mir"
+        # item: "main", "{impl#0}-novo", "conta-{impl#0}-depositar" (módulo conta)
+        item = name[len(crate) + 1:].split(".")[0]
+        if "{closure" in item:
+            continue  # closures ficam para depois
+        fn = item.split("-")[-1]
+        with open(os.path.join(directory, name), encoding="utf-8") as fh:
+            functions.setdefault(fn, {"vars": []})["vars"].extend(parse_function(fh.read(), match))
     return functions
 
 
-def parse_function(text, source_name):
-    """Variáveis do usuário de uma função e seus eventos (linha, tipo, destino)."""
+def parse_function(text, match):
+    """Variáveis do usuário de uma função e seus eventos (linha, tipo, destino).
+
+    `match(caminho_do_span)` devolve a chave do arquivo (ex.: "src/conta.rs") se o
+    caminho é código do usuário, ou None (biblioteca padrão, macros, dependências).
+    """
     lines = text.splitlines()
     user_locals = {}
     for line in lines:
         m = DEBUG.match(line)
         span = SPAN.search(line)
-        if m and span and os.path.basename(span.group("file")) == source_name:
+        file_key = match(span.group("file")) if (m and span) else None
+        if file_key is not None:
             user_locals[m.group("local")] = {"name": m.group("name"), "local": m.group("local"),
-                                             "decl_line": int(span.group("line")), "events": []}
+                                             "file": file_key, "decl_line": int(span.group("line")),
+                                             "events": []}
 
     statements = []  # (linha do código, texto do comando), na ordem do arquivo
     in_cleanup = False
@@ -86,7 +158,7 @@ def parse_function(text, source_name):
         if in_cleanup:
             continue  # caminhos de unwind (panic): não acontecem numa execução normal
         span = SPAN.search(line)
-        if not span or os.path.basename(span.group("file")) != source_name:
+        if not span or match(span.group("file")) is None:
             continue
         code = line.split("//")[0].rstrip()
         if code.strip().startswith(("let ", "debug ", "scope ")):
@@ -175,6 +247,17 @@ def state_at(events, executed):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--cargo":
+        # Usado pelo servidor antes do traçador: imprime o JSON, ou a mensagem de erro
+        # no stderr com código 1.
+        target = sys.argv[4] if len(sys.argv) > 4 else os.path.join(tempfile.gettempdir(), "rust-tutor-mir-target")
+        try:
+            result = analyze_cargo(sys.argv[2], sys.argv[3], target)
+        except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+            print(str(exc), file=sys.stderr)
+            sys.exit(1)
+        print(json.dumps(result, ensure_ascii=False))
+        sys.exit(0)
     path = sys.argv[1]
     crate = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(os.path.basename(path))[0]
     edition = sys.argv[3] if len(sys.argv) > 3 else "2024"

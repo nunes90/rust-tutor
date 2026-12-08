@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "10_ownership.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "2 5 a01 x 1\n",
  "steps": [
   {
+   "file": "10_ownership.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 9,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "10_ownership.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 11,
      "locals": [
       {
@@ -155,12 +159,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 5,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::consome",
+     "file": "10_ownership.rs",
      "line": 5,
      "locals": [
       {
@@ -212,6 +218,7 @@
     },
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 11,
      "locals": [
       {
@@ -338,12 +345,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 12,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 12,
      "locals": [
       {
@@ -464,12 +473,14 @@
    "heap": []
   },
   {
+   "file": "10_ownership.rs",
    "line": 13,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 13,
      "locals": [
       {
@@ -666,12 +677,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 15,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 15,
      "locals": [
       {
@@ -861,12 +874,14 @@
    "heap": []
   },
   {
+   "file": "10_ownership.rs",
    "line": 16,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 16,
      "locals": [
       {
@@ -1082,12 +1097,14 @@
    "heap": []
   },
   {
+   "file": "10_ownership.rs",
    "line": 17,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 17,
      "locals": [
       {
@@ -1373,12 +1390,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 18,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 18,
      "locals": [
       {
@@ -1723,12 +1742,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 19,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 19,
      "locals": [
       {
@@ -2116,12 +2137,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 20,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 20,
      "locals": [
       {
@@ -2473,12 +2496,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 18,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 18,
      "locals": [
       {
@@ -2830,12 +2855,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 19,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 19,
      "locals": [
       {
@@ -3230,12 +3257,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 20,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 20,
      "locals": [
       {
@@ -3594,12 +3623,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 21,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 21,
      "locals": [
       {
@@ -3899,12 +3930,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 22,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 22,
      "locals": [
       {
@@ -4286,12 +4319,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 23,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 23,
      "locals": [
       {
@@ -4720,12 +4755,14 @@
    ]
   },
   {
+   "file": "10_ownership.rs",
    "line": 24,
    "depth": 1,
    "stdout_len": 12,
    "frames": [
     {
      "function": "ex_10_ownership::main",
+     "file": "10_ownership.rs",
      "line": 24,
      "locals": [
       {

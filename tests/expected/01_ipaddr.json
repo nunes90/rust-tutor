@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "01_ipaddr.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "tamanho de IpAddr: 24\n",
  "steps": [
   {
+   "file": "01_ipaddr.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_01_ipaddr::main",
+     "file": "01_ipaddr.rs",
      "line": 11,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "01_ipaddr.rs",
    "line": 12,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_01_ipaddr::main",
+     "file": "01_ipaddr.rs",
      "line": 12,
      "locals": [
       {
@@ -148,12 +152,14 @@
    "heap": []
   },
   {
+   "file": "01_ipaddr.rs",
    "line": 13,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_01_ipaddr::main",
+     "file": "01_ipaddr.rs",
      "line": 13,
      "locals": [
       {
@@ -412,12 +418,14 @@
    ]
   },
   {
+   "file": "01_ipaddr.rs",
    "line": 14,
    "depth": 1,
    "stdout_len": 22,
    "frames": [
     {
      "function": "ex_01_ipaddr::main",
+     "file": "01_ipaddr.rs",
      "line": 14,
      "locals": [
       {

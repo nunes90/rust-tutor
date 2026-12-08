@@ -43,10 +43,10 @@ def normalize(trace, stdout):
     out["stdout"] = stdout
     out["steps"] = []
     for step in trace.get("steps", []):
-        s = {k: step.get(k) for k in ("line", "depth", "stdout_len", "panic") if k in step}
+        s = {k: step.get(k) for k in ("file", "line", "depth", "stdout_len", "panic") if k in step}
         s["frames"] = []
         for frame in step["frames"]:
-            f = {"function": frame["function"], "line": frame["line"], "locals": []}
+            f = {"function": frame["function"], "file": frame.get("file"), "line": frame["line"], "locals": []}
             for var in frame["locals"]:
                 f["locals"].append(normalize_block(var, label))
             s["frames"].append(f)

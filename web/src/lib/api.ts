@@ -1,4 +1,4 @@
-import type { Example, RunResponse, Trace } from './types';
+import type { Example, Health, ProjectInfo, RunResponse, Trace } from './types';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
@@ -32,4 +32,29 @@ export function fetchTrace(code: string, stdin: string): Promise<Trace> {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ code, stdin }),
   });
+}
+
+export function fetchHealth(): Promise<Health> {
+  return request<Health>('/api/health');
+}
+
+function post<T>(path: string, body: unknown): Promise<T> {
+  return request<T>(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+}
+
+/** Lê o projeto Cargo em `path` (pasta, subpasta ou Cargo.toml; aceita `~`). */
+export function openProject(path: string): Promise<ProjectInfo> {
+  return post<ProjectInfo>('/api/project/open', { path });
+}
+
+export function fetchProjectTrace(root: string, bin: string, stdin: string): Promise<Trace> {
+  return post<Trace>('/api/project/trace', { path: root, bin, stdin });
+}
+
+export function fetchProjectRun(root: string, bin: string, stdin: string): Promise<RunResponse> {
+  return post<RunResponse>('/api/project/run', { path: root, bin, stdin });
 }

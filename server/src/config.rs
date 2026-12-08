@@ -11,6 +11,9 @@ pub struct Config {
     /// O programa compila numa pasta temporária, fora do repositório, então o
     /// `rust-toolchain.toml` não valeria sozinho.
     pub toolchain: Option<String>,
+    /// Builds de projetos Cargo, um diretório por projeto, para não mexer no
+    /// `target/` do usuário (`$XDG_CACHE_HOME/rust-tutor` ou `~/.cache/rust-tutor`).
+    pub cache_dir: PathBuf,
     pub limits: Limits,
 }
 
@@ -21,6 +24,12 @@ pub struct Limits {
     /// Tamanho máximo da entrada padrão recebida.
     pub max_stdin_bytes: usize,
     pub compile_timeout: Duration,
+    /// Tempo máximo do `cargo build` de um projeto (a primeira vez compila as dependências).
+    pub project_build_timeout: Duration,
+    /// Quanto do código de um projeto é enviado para a interface.
+    pub max_project_bytes: usize,
+    /// Quantos arquivos de um projeto são listados.
+    pub max_project_files: usize,
     /// Tempo máximo de uma execução sem trace (`/api/run`).
     pub run_timeout: Duration,
     /// Tempo máximo do traçador (passado ao GDB como `RT_TIMEOUT`).
@@ -42,6 +51,9 @@ impl Default for Limits {
             max_code_bytes: 64 * 1024,
             max_stdin_bytes: 64 * 1024,
             compile_timeout: Duration::from_secs(30),
+            project_build_timeout: Duration::from_secs(600),
+            max_project_bytes: 4 * 1024 * 1024,
+            max_project_files: 400,
             run_timeout: Duration::from_secs(5),
             trace_timeout: Duration::from_secs(20),
             max_steps: 500,
@@ -66,6 +78,7 @@ impl Config {
         Config {
             root,
             toolchain,
+            cache_dir: default_cache_dir(),
             limits: Limits::default(),
         }
     }
@@ -92,6 +105,15 @@ impl Config {
     pub fn web_dist(&self) -> PathBuf {
         self.root.join("web").join("dist")
     }
+}
+
+fn default_cache_dir() -> PathBuf {
+    let base = std::env::var_os("XDG_CACHE_HOME")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".cache")))
+        .unwrap_or_else(std::env::temp_dir);
+    base.join("rust-tutor")
 }
 
 /// Lê `channel = "..."` de um `rust-toolchain.toml`, sem dependência de um parser TOML.

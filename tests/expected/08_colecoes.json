@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "08_colecoes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "2\n",
  "steps": [
   {
+   "file": "08_colecoes.rs",
    "line": 6,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 6,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "08_colecoes.rs",
    "line": 7,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 7,
      "locals": [
       {
@@ -204,12 +208,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 8,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 8,
      "locals": [
       {
@@ -438,12 +444,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 9,
      "locals": [
       {
@@ -743,12 +751,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 10,
      "locals": [
       {
@@ -1079,12 +1089,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 11,
      "locals": [
       {
@@ -1441,12 +1453,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 13,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 13,
      "locals": [
       {
@@ -1905,12 +1919,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 14,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 14,
      "locals": [
       {
@@ -2407,12 +2423,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 15,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 15,
      "locals": [
       {
@@ -3018,12 +3036,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 16,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 16,
      "locals": [
       {
@@ -3754,12 +3774,14 @@
    ]
   },
   {
+   "file": "08_colecoes.rs",
    "line": 17,
    "depth": 1,
    "stdout_len": 2,
    "frames": [
     {
      "function": "ex_08_colecoes::main",
+     "file": "08_colecoes.rs",
      "line": 17,
      "locals": [
       {

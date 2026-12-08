@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "03_heap.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "oi [10, 20, 30] 42\n",
  "steps": [
   {
+   "file": "03_heap.rs",
    "line": 4,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 4,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "03_heap.rs",
    "line": 5,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 5,
      "locals": [
       {
@@ -112,12 +116,14 @@
    ]
   },
   {
+   "file": "03_heap.rs",
    "line": 6,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 6,
      "locals": [
       {
@@ -285,12 +291,14 @@
    ]
   },
   {
+   "file": "03_heap.rs",
    "line": 7,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 7,
      "locals": [
       {
@@ -509,12 +517,14 @@
    ]
   },
   {
+   "file": "03_heap.rs",
    "line": 8,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 8,
      "locals": [
       {
@@ -776,12 +786,14 @@
    ]
   },
   {
+   "file": "03_heap.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 19,
    "frames": [
     {
      "function": "ex_03_heap::main",
+     "file": "03_heap.rs",
      "line": 9,
      "locals": [
       {

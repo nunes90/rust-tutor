@@ -7,6 +7,8 @@ cd server
 cargo run -- serve --open          # sobe e abre o navegador
 cargo run -- trace ../examples/01_ipaddr.rs > ipaddr.json
 cargo run -- run ../examples/06_entrada.rs --stdin ../examples/06_entrada.stdin
+cargo run -- serve --project ~/Projects/meu-projeto          # a interface abre o projeto
+cargo run -- trace --project ../examples/projetos/banco --bin banco
 ```
 
 Por padrão o servidor só aceita conexões da própria máquina. Com `--host 0.0.0.0`, qualquer um que alcance a máquina pode executar código nela.
@@ -14,8 +16,10 @@ Por padrão o servidor só aceita conexões da própria máquina. Com `--host 0.
 ## `GET /api/health`
 
 ```json
-{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 3 }
+{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 4, "project": null }
 ```
+
+`project` é a pasta passada em `serve --project`, ou `null`.
 
 ## `GET /api/examples`
 
@@ -61,12 +65,38 @@ Executa sem traçar (o modo compilador). Mesmo pedido.
 
 Se não compila: `{ "compiled": false, "compile_errors": [...], "run": null }`.
 
+## `POST /api/project/open`
+
+Pedido: `{ "path": "~/Projects/banco" }`. Aceita a pasta do projeto, uma pasta dentro dele ou o `Cargo.toml`; `~` vira a pasta do usuário; caminhos relativos são recusados.
+
+```json
+{
+  "root": "/home/lucas/Projects/banco",       // raiz do workspace
+  "name": "banco",
+  "bins": ["banco"],
+  "default_bin": "banco",                     // default-run, o binário com o nome do pacote, ou o primeiro
+  "files": [ { "path": "src/main.rs", "size": 412, "content": "..." } ],
+  "truncated": false
+}
+```
+
+`files` traz os `.rs` e `Cargo.toml` fora de `target/` e de pastas ocultas (até 400 arquivos e 4 MB de conteúdo; acima disso, `content` vem `null` e `truncated` vem `true`). Pasta que não é projeto: `400`.
+
+## `POST /api/project/trace` e `POST /api/project/run`
+
+Pedido: `{ "path": "<root devolvido por open>", "bin": "banco", "stdin": "opcional" }`
+
+As respostas têm o mesmo formato de `/api/trace` e `/api/run`. O trace tem `project` e o arquivo de cada passo (versão 4). O projeto compila com `cargo build` num diretório próprio em `~/.cache/rust-tutor/projects/` (ou `$XDG_CACHE_HOME`), com `opt-level = 0` e depuração completa; o programa roda com a raiz do projeto como pasta atual, como no `cargo run`. A primeira compilação baixa e compila as dependências e pode levar minutos. Projetos não passam pelo cache de respostas.
+
+Compilar roda o `build.rs` e as macros procedurais do projeto, como um `cargo build`. O único arquivo que pode aparecer na pasta do projeto é o `Cargo.lock`, se ele faltar.
+
 ## Erros
 
 Status diferente de 200, com `{ "error": "mensagem" }`:
 
 | Status | Quando |
 |---|---|
+| 400 | pasta que não é um projeto Cargo, caminho relativo, binário inválido |
 | 413 | código ou entrada maiores que 64 KB |
 | 504 | a compilação ou o traçador passaram do tempo limite |
 | 500 | falha do servidor (por exemplo, o GDB não gravou o trace) |
@@ -76,7 +106,7 @@ Status diferente de 200, com `{ "error": "mensagem" }`:
 | Limite | Valor |
 |---|---|
 | Código / entrada | 64 KB cada |
-| Compilação | 30 s |
+| Compilação | 30 s (projeto Cargo: 10 min, por causa das dependências) |
 | Execução (`/api/run`) | 5 s |
 | Traçador | 20 s e 500 passos |
 | Saída devolvida | 256 KB |

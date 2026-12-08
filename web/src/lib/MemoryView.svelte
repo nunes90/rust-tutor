@@ -9,8 +9,10 @@
     step: Step | undefined;
     selected: string | null;
     onselect: (key: string) => void;
+    /** Projeto: mostra o arquivo de cada frame. */
+    showFiles?: boolean;
   }
-  let { step, selected, onselect }: Props = $props();
+  let { step, selected, onselect, showFiles = false }: Props = $props();
 
   let container: HTMLDivElement;
   let arrows = $state<{ d: string; key: string; target: string; dashed: boolean }[]>([]);
@@ -133,7 +135,7 @@
         <div class="frame" class:current={fi === frames.length - 1}>
           <div class="frame-head">
             <span class="mono">{f.function.split('::').slice(1).join('::') || f.function}</span>
-            <span class="where">linha {f.line}</span>
+            <span class="where">{showFiles && f.file ? `${f.file}:${f.line}` : `linha ${f.line}`}</span>
           </div>
           {#if f.locals.length === 0}
             <p class="empty small">Nenhuma variável viva.</p>

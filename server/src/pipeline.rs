@@ -1,11 +1,12 @@
 //! Compilar, executar e traçar um programa, cada um numa pasta temporária própria.
 //!
 //! A pasta é apagada quando o [`Job`] sai de escopo (`tempfile::TempDir` faz
-//! isso no `Drop`).
+//! isso no `Drop`). Um projeto Cargo compila no lugar, com o build num diretório
+//! do cache ([`crate::project::build_dir`]); a pasta temporária guarda só o trace.
 
 use std::fmt;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::{ExitStatus, Stdio};
 use std::time::{Duration, Instant};
 
@@ -17,6 +18,7 @@ use tokio::process::Command;
 
 use crate::config::Config;
 use crate::diagnostics::{self, CompileError};
+use crate::project;
 
 /// Edição do Rust usada para compilar (a do livro).
 pub const EDITION: &str = "2024";
@@ -28,6 +30,8 @@ const SOURCE: &str = "main.rs";
 pub enum PipelineError {
     /// Uma etapa passou do tempo limite.
     Timeout(&'static str),
+    /// Pedido inválido (pasta que não é um projeto, binário que não existe...).
+    BadRequest(String),
     /// Falha do próprio servidor (rustc ou gdb ausentes, arquivo que não abriu...).
     Internal(String),
 }
@@ -36,7 +40,7 @@ impl fmt::Display for PipelineError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             PipelineError::Timeout(stage) => write!(f, "{stage} passou do tempo limite"),
-            PipelineError::Internal(msg) => write!(f, "{msg}"),
+            PipelineError::BadRequest(msg) | PipelineError::Internal(msg) => write!(f, "{msg}"),
         }
     }
 }
@@ -53,8 +57,22 @@ impl From<io::Error> for PipelineError {
 pub struct Job {
     dir: TempDir,
     bin: PathBuf,
+    /// Pasta onde o programa roda: a temporária, ou a raiz do projeto (como no `cargo run`).
+    cwd: PathBuf,
+    kind: JobKind,
     /// Avisos do compilador (o programa compilou mesmo assim).
     pub warnings: Vec<CompileError>,
+}
+
+enum JobKind {
+    /// Um arquivo, compilado com o `rustc` numa pasta temporária.
+    Single,
+    Project {
+        root: PathBuf,
+        bin: String,
+        /// Diretório de build só para a MIR (análise de ownership).
+        mir_target: PathBuf,
+    },
 }
 
 pub enum Compiled {
@@ -130,8 +148,54 @@ impl Pipeline {
             return Ok(Compiled::Failed(diagnostics));
         }
         Ok(Compiled::Ok(Job {
+            cwd: dir.path().to_path_buf(),
             dir,
             bin,
+            kind: JobKind::Single,
+            warnings: diagnostics,
+        }))
+    }
+
+    /// Compila o binário `bin` do projeto Cargo em `root` (a raiz do workspace).
+    pub async fn compile_project(&self, root: &Path, bin: &str) -> Result<Compiled, PipelineError> {
+        let build = project::build_dir(&self.config, root);
+        let mut cmd = cargo_command(&self.config);
+        cmd.args(["build", "--bin", bin, "--message-format=json"])
+            .current_dir(root)
+            .env("CARGO_TARGET_DIR", build.join("build"))
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .kill_on_drop(true);
+        let child = cmd.spawn()?;
+        let output = tokio::time::timeout(
+            self.config.limits.project_build_timeout,
+            child.wait_with_output(),
+        )
+        .await
+        .map_err(|_| PipelineError::Timeout("o cargo build"))??;
+
+        let result = diagnostics::parse_cargo(&String::from_utf8_lossy(&output.stdout), bin);
+        let mut diagnostics = result.diagnostics;
+        let executable = result.executable.filter(|_| output.status.success());
+        let Some(executable) = executable else {
+            if !diagnostics.iter().any(|d| d.level == "error") {
+                // Erro do próprio cargo (Cargo.toml inválido, dependência que não
+                // baixou...): vem como texto no stderr, sem JSON.
+                diagnostics.push(cargo_failure(&String::from_utf8_lossy(&output.stderr)));
+            }
+            return Ok(Compiled::Failed(diagnostics));
+        };
+        let dir = tempfile::Builder::new().prefix("rust-tutor-").tempdir()?;
+        Ok(Compiled::Ok(Job {
+            dir,
+            bin: PathBuf::from(executable),
+            cwd: root.to_path_buf(),
+            kind: JobKind::Project {
+                root: root.to_path_buf(),
+                bin: bin.to_string(),
+                mir_target: build.join("mir"),
+            },
             warnings: diagnostics,
         }))
     }
@@ -140,7 +204,7 @@ impl Pipeline {
     pub async fn run(&self, job: &Job, stdin: &str) -> Result<RunOutput, PipelineError> {
         let limits = &self.config.limits;
         let mut cmd = Command::new(&job.bin);
-        cmd.current_dir(job.dir.path())
+        cmd.current_dir(&job.cwd)
             .env("RUST_BACKTRACE", "0")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -214,10 +278,27 @@ impl Pipeline {
         cmd.args(["-batch", "-nx", "-x"])
             .arg(self.config.tracer_script())
             .arg(&job.bin)
-            .current_dir(dir)
-            .env("RT_CRATE", CRATE)
-            .env("RT_SOURCE", dir.join(SOURCE))
-            .env("RT_OUT", &out)
+            .current_dir(&job.cwd);
+        match &job.kind {
+            JobKind::Single => {
+                cmd.env("RT_CRATE", CRATE)
+                    .env("RT_SOURCE", dir.join(SOURCE));
+            }
+            JobKind::Project {
+                root,
+                bin,
+                mir_target,
+            } => {
+                let ownership = dir.join("ownership.json");
+                self.project_ownership(root, bin, mir_target, &ownership)
+                    .await?;
+                cmd.env("RT_CRATE", bin.replace('-', "_"))
+                    .env("RT_SOURCE_ROOT", root)
+                    .env("RT_CARGO_BIN", bin)
+                    .env("RT_OWNERSHIP_FILE", &ownership);
+            }
+        }
+        cmd.env("RT_OUT", &out)
             .env("RT_STDOUT", &stdout_path)
             .env("RT_STDERR", &stderr_path)
             .env(
@@ -288,11 +369,59 @@ impl Pipeline {
         Ok(trace)
     }
 
+    /// Análise de ownership de um projeto, gravada em `out` para o traçador.
+    ///
+    /// Roda antes do GDB e fora dos limites dele: na primeira vez, o build da MIR
+    /// compila também as dependências. Se falhar, grava `{"error": ...}` e o trace
+    /// segue sem ownership.
+    async fn project_ownership(
+        &self,
+        root: &Path,
+        bin: &str,
+        mir_target: &Path,
+        out: &Path,
+    ) -> Result<(), PipelineError> {
+        let mut cmd = Command::new("python3");
+        cmd.arg(self.config.root.join("tracer").join("ownership.py"))
+            .arg("--cargo")
+            .arg(root)
+            .arg(bin)
+            .arg(mir_target)
+            .current_dir(root)
+            .stdin(Stdio::null())
+            .kill_on_drop(true);
+        for (key, value) in cargo_env(&self.config) {
+            cmd.env(key, value);
+        }
+        let result =
+            tokio::time::timeout(self.config.limits.project_build_timeout, cmd.output()).await;
+        let text = match result {
+            Ok(Ok(output)) if output.status.success() => {
+                String::from_utf8_lossy(&output.stdout).into_owned()
+            }
+            Ok(Ok(output)) => {
+                let stderr = String::from_utf8_lossy(&output.stderr);
+                let reason = stderr.trim().lines().last().unwrap_or("a análise falhou");
+                serde_json::json!({ "error": reason }).to_string()
+            }
+            Ok(Err(e)) => serde_json::json!({ "error": e.to_string() }).to_string(),
+            Err(_) => {
+                serde_json::json!({ "error": "a análise passou do tempo limite" }).to_string()
+            }
+        };
+        tokio::fs::write(out, text).await?;
+        Ok(())
+    }
+
     /// Trace no lugar de um programa que não compilou (mesmo formato, sem passos).
-    pub fn compile_error_trace(&self, errors: &[CompileError]) -> Value {
+    ///
+    /// `project`: o binário, num projeto Cargo (aí `source` fica nulo: os erros
+    /// dizem o arquivo de cada um).
+    pub fn compile_error_trace(&self, errors: &[CompileError], project: Option<&str>) -> Value {
         serde_json::json!({
-            "version": 3,
-            "source": SOURCE,
+            "version": 4,
+            "source": if project.is_some() { None } else { Some(SOURCE) },
+            "project": project.map(|bin| serde_json::json!({ "bin": bin })),
             "rustc": self.rustc_version,
             "stop_reason": "compile_error",
             "compile_errors": errors,
@@ -300,6 +429,51 @@ impl Pipeline {
             "stdout": "",
             "stderr": "",
         })
+    }
+}
+
+/// Ambiente do `cargo`: toolchain do rust-tutor e perfil de desenvolvimento sem
+/// otimização e com informação de depuração completa, mesmo que o `Cargo.toml` do
+/// projeto diga outra coisa (vale só para o diretório de build do rust-tutor).
+fn cargo_env(config: &Config) -> Vec<(&'static str, String)> {
+    let mut env = vec![
+        ("CARGO_PROFILE_DEV_OPT_LEVEL", "0".to_string()),
+        ("CARGO_PROFILE_DEV_DEBUG", "true".to_string()),
+        ("CARGO_TERM_COLOR", "never".to_string()),
+    ];
+    if let Some(toolchain) = &config.toolchain {
+        env.push(("RUSTUP_TOOLCHAIN", toolchain.clone()));
+    }
+    env
+}
+
+fn cargo_command(config: &Config) -> Command {
+    let mut cmd = Command::new("cargo");
+    for (key, value) in cargo_env(config) {
+        cmd.env(key, value);
+    }
+    cmd
+}
+
+/// Erro de compilação sintético com a mensagem de texto do cargo.
+fn cargo_failure(stderr: &str) -> CompileError {
+    let message = stderr
+        .lines()
+        .find(|l| l.trim_start().starts_with("error"))
+        .unwrap_or("o cargo build falhou")
+        .trim()
+        .to_string();
+    CompileError {
+        level: "error".into(),
+        code: None,
+        message,
+        file: None,
+        line: None,
+        column: None,
+        end_line: None,
+        end_column: None,
+        label: None,
+        rendered: Some(stderr.trim().to_string()),
     }
 }
 

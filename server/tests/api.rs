@@ -19,6 +19,8 @@ async fn app() -> Router {
     config.limits.max_steps = 40;
     config.limits.max_output_bytes = 4096;
     config.limits.memory_bytes = 512 * 1024 * 1024;
+    // Builds de projetos num cache só dos testes (persiste entre execuções).
+    config.cache_dir = std::env::temp_dir().join("rust-tutor-tests-cache");
     router(AppState::new(
         Pipeline::new(config).await.expect("rustc e gdb instalados"),
     ))
@@ -333,4 +335,177 @@ async fn trace_mostra_move_e_destino() {
         !states.iter().any(|(n, s, _)| n == "x" && s != "live"),
         "x é Copy"
     );
+}
+
+// ------------------------------------------------------------------ projetos
+
+fn banco() -> String {
+    Config::default_root()
+        .join("examples/projetos/banco")
+        .to_string_lossy()
+        .into_owned()
+}
+
+#[tokio::test]
+async fn abre_um_projeto_com_binarios_e_arquivos() {
+    let (status, _, p) = send(
+        &app().await,
+        "POST",
+        "/api/project/open",
+        Some(json!({ "path": format!("{}/src", banco()) })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{p}");
+    assert!(
+        p["root"]
+            .as_str()
+            .unwrap()
+            .ends_with("examples/projetos/banco")
+    );
+    assert_eq!(p["name"], "banco");
+    assert_eq!(p["default_bin"], "banco");
+    let paths: Vec<&str> = p["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(paths, ["src/main.rs", "src/conta.rs", "Cargo.toml"]);
+    assert!(
+        p["files"][1]["content"]
+            .as_str()
+            .unwrap()
+            .contains("pub struct Conta")
+    );
+}
+
+#[tokio::test]
+async fn pasta_que_nao_e_projeto_da_400() {
+    let dir = tempfile::tempdir().unwrap();
+    let (status, _, v) = send(
+        &app().await,
+        "POST",
+        "/api/project/open",
+        Some(json!({ "path": dir.path() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(v["error"].is_string());
+    let (status, _, _) = send(
+        &app().await,
+        "POST",
+        "/api/project/open",
+        Some(json!({ "path": "relativo/x" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn traca_um_projeto_em_varios_arquivos() {
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/project/trace",
+        Some(json!({ "path": banco(), "bin": "banco" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    assert_eq!(t["stop_reason"], "exited");
+    assert_eq!(t["stdout"], "Ana saiu; total era 50\n");
+    assert_eq!(t["project"]["bin"], "banco");
+    assert_eq!(t["ownership"]["available"], true);
+    let steps = t["steps"].as_array().unwrap();
+    let files: Vec<&str> = steps.iter().map(|s| s["file"].as_str().unwrap()).collect();
+    assert_eq!(files[0], "src/main.rs");
+    assert!(files.contains(&"src/conta.rs"));
+    // Dentro de `encerrar`, a variável `primeira` de main já foi movida.
+    let inside = steps
+        .iter()
+        .find(|s| {
+            s["frames"][0]["function"]
+                .as_str()
+                .unwrap()
+                .ends_with("encerrar")
+        })
+        .unwrap();
+    assert_eq!(inside["frames"][0]["file"], "src/conta.rs");
+    let primeira = inside["frames"][1]["locals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|v| v["name"] == "primeira")
+        .unwrap();
+    assert_eq!(primeira["ownership"]["state"], "moved");
+}
+
+#[tokio::test]
+async fn projeto_com_erro_diz_o_arquivo() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    std::fs::create_dir(root.join("src")).unwrap();
+    std::fs::write(
+        root.join("Cargo.toml"),
+        "[package]\nname = \"quebrado\"\nversion = \"0.1.0\"\nedition = \"2024\"\n",
+    )
+    .unwrap();
+    std::fs::write(
+        root.join("src/main.rs"),
+        "mod outro;\nfn main() { outro::f(); }\n",
+    )
+    .unwrap();
+    std::fs::write(
+        root.join("src/outro.rs"),
+        "pub fn f() {\n    let x: u32 = \"texto\";\n}\n",
+    )
+    .unwrap();
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/project/trace",
+        Some(json!({ "path": root, "bin": "quebrado" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    assert_eq!(t["stop_reason"], "compile_error");
+    let error = t["compile_errors"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["level"] == "error")
+        .unwrap();
+    assert_eq!(error["code"], "E0308");
+    assert_eq!(error["file"], "src/outro.rs");
+    assert_eq!(error["line"], 2);
+
+    // Binário que não existe: o erro do cargo vem como erro de compilação.
+    let (_, _, r) = send(
+        &app().await,
+        "POST",
+        "/api/project/run",
+        Some(json!({ "path": root, "bin": "nao-existe" })),
+    )
+    .await;
+    assert_eq!(r["compiled"], false);
+    assert!(
+        r["compile_errors"][0]["message"]
+            .as_str()
+            .unwrap()
+            .contains("nao-existe")
+    );
+}
+
+#[tokio::test]
+async fn executa_um_projeto() {
+    let (status, _, r) = send(
+        &app().await,
+        "POST",
+        "/api/project/run",
+        Some(json!({ "path": banco(), "bin": "banco" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{r}");
+    assert_eq!(r["compiled"], true);
+    assert_eq!(r["run"]["stdout"], "Ana saiu; total era 50\n");
+    assert_eq!(r["run"]["exit_code"], 0);
 }

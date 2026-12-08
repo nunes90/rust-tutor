@@ -6,9 +6,15 @@
 //! | `GET /api/examples` | exemplos de `examples/`, com código e entrada |
 //! | `POST /api/trace` | `{ code, stdin }` → trace (ver docs/formato-do-trace.md) |
 //! | `POST /api/run` | `{ code, stdin }` → saída da execução, sem trace |
+//! | `POST /api/project/open` | `{ path }` → binários e arquivos de um projeto Cargo |
+//! | `POST /api/project/trace` | `{ path, bin, stdin }` → trace do binário |
+//! | `POST /api/project/run` | `{ path, bin, stdin }` → saída da execução |
+//!
+//! Projetos não passam pelo cache: os arquivos mudam fora do servidor.
 //!
 //! Qualquer outro caminho serve os arquivos de `web/dist/` (o frontend, fase 4).
 
+use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use axum::extract::{DefaultBodyLimit, State};
@@ -23,6 +29,7 @@ use tower_http::services::ServeDir;
 
 use crate::cache::Cache;
 use crate::pipeline::{Compiled, EDITION, Pipeline, PipelineError};
+use crate::project;
 
 const CACHE_ENTRIES: usize = 64;
 
@@ -34,15 +41,22 @@ struct Inner {
     /// Limita quantas compilações e execuções rodam ao mesmo tempo.
     jobs: Semaphore,
     cache: Mutex<Cache>,
+    /// Projeto passado em `serve --project`; a interface abre ele de início.
+    initial_project: Option<PathBuf>,
 }
 
 impl AppState {
     pub fn new(pipeline: Pipeline) -> Self {
+        Self::with_project(pipeline, None)
+    }
+
+    pub fn with_project(pipeline: Pipeline, initial_project: Option<PathBuf>) -> Self {
         let jobs = Semaphore::new(pipeline.config.limits.max_parallel_jobs.max(1));
         AppState(Arc::new(Inner {
             pipeline,
             jobs,
             cache: Mutex::new(Cache::new(CACHE_ENTRIES)),
+            initial_project,
         }))
     }
 
@@ -60,6 +74,9 @@ pub fn router(state: AppState) -> Router {
         .route("/api/examples", get(examples))
         .route("/api/trace", post(trace))
         .route("/api/run", post(run))
+        .route("/api/project/open", post(project_open))
+        .route("/api/project/trace", post(project_trace))
+        .route("/api/project/run", post(project_run))
         .layer(DefaultBodyLimit::max(body_limit))
         .with_state(state);
     if web.is_dir() {
@@ -91,6 +108,7 @@ impl From<PipelineError> for ApiError {
     fn from(e: PipelineError) -> Self {
         match e {
             PipelineError::Timeout(_) => ApiError(StatusCode::GATEWAY_TIMEOUT, e.to_string()),
+            PipelineError::BadRequest(_) => ApiError(StatusCode::BAD_REQUEST, e.to_string()),
             PipelineError::Internal(_) => {
                 ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string())
             }
@@ -143,7 +161,8 @@ async fn health(State(state): State<AppState>) -> Json<Value> {
         "rustc": p.rustc_version,
         "gdb": p.gdb_version,
         "edition": EDITION,
-        "trace_version": 3,
+        "trace_version": 4,
+        "project": state.0.initial_project.as_ref().map(|p| p.to_string_lossy()),
     }))
 }
 
@@ -213,7 +232,7 @@ async fn trace(
         )
     })?;
     let value = match pipeline.compile(&req.code).await? {
-        Compiled::Failed(errors) => pipeline.compile_error_trace(&errors),
+        Compiled::Failed(errors) => pipeline.compile_error_trace(&errors, None),
         Compiled::Ok(job) => pipeline.trace(&job, &req.stdin).await?,
     };
     cache_put(&state, key, &value);
@@ -255,4 +274,100 @@ async fn run(
         cache_put(&state, key, &value);
     }
     Ok(cached_response(value, false))
+}
+
+// ------------------------------------------------------------------ projetos
+
+#[derive(Deserialize)]
+struct OpenRequest {
+    path: String,
+}
+
+#[derive(Deserialize)]
+struct ProjectRequest {
+    /// Raiz do projeto, como `/api/project/open` devolveu.
+    path: String,
+    bin: String,
+    #[serde(default)]
+    stdin: String,
+}
+
+async fn project_open(
+    State(state): State<AppState>,
+    Json(req): Json<OpenRequest>,
+) -> Result<Json<project::ProjectInfo>, ApiError> {
+    let path = project::expand_path(&req.path)?;
+    Ok(Json(project::open(&state.pipeline().config, &path).await?))
+}
+
+/// Confere o pedido e devolve a raiz canônica do projeto.
+fn project_root(state: &AppState, req: &ProjectRequest) -> Result<PathBuf, ApiError> {
+    if req.stdin.len() > state.pipeline().config.limits.max_stdin_bytes {
+        return Err(ApiError(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            "a entrada passou do limite".into(),
+        ));
+    }
+    let path = project::expand_path(&req.path)?;
+    let root = std::fs::canonicalize(&path)
+        .map_err(|e| ApiError(StatusCode::BAD_REQUEST, format!("{}: {e}", path.display())))?;
+    if !Path::new(&root).join("Cargo.toml").is_file() {
+        return Err(ApiError(
+            StatusCode::BAD_REQUEST,
+            format!("{}: não tem Cargo.toml", root.display()),
+        ));
+    }
+    if req.bin.is_empty() || req.bin.starts_with('-') {
+        return Err(ApiError(StatusCode::BAD_REQUEST, "binário inválido".into()));
+    }
+    Ok(root)
+}
+
+async fn project_trace(
+    State(state): State<AppState>,
+    Json(req): Json<ProjectRequest>,
+) -> Result<Json<Value>, ApiError> {
+    let root = project_root(&state, &req)?;
+    let pipeline = state.pipeline();
+    let _permit = state.0.jobs.acquire().await.map_err(|_| {
+        ApiError(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "servidor encerrando".into(),
+        )
+    })?;
+    let mut value = match pipeline.compile_project(&root, &req.bin).await? {
+        Compiled::Failed(errors) => pipeline.compile_error_trace(&errors, Some(&req.bin)),
+        Compiled::Ok(job) => pipeline.trace(&job, &req.stdin).await?,
+    };
+    if let Some(project) = value.get_mut("project").and_then(Value::as_object_mut) {
+        project.insert(
+            "root".into(),
+            Value::String(root.to_string_lossy().into_owned()),
+        );
+    }
+    Ok(Json(value))
+}
+
+async fn project_run(
+    State(state): State<AppState>,
+    Json(req): Json<ProjectRequest>,
+) -> Result<Json<Value>, ApiError> {
+    let root = project_root(&state, &req)?;
+    let pipeline = state.pipeline();
+    let _permit = state.0.jobs.acquire().await.map_err(|_| {
+        ApiError(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "servidor encerrando".into(),
+        )
+    })?;
+    let value = match pipeline.compile_project(&root, &req.bin).await? {
+        Compiled::Failed(errors) => {
+            json!({ "compiled": false, "compile_errors": errors, "run": null })
+        }
+        Compiled::Ok(job) => {
+            let output = pipeline.run(&job, &req.stdin).await?;
+            json!({ "compiled": true, "compile_errors": [], "warnings": job.warnings, "run": output })
+        }
+    };
+    Ok(Json(value))
 }

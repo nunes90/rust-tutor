@@ -1,18 +1,21 @@
 //! `rust-tutor`: linha de comando do servidor local.
 //!
 //! ```text
-//! rust-tutor serve [--port 4000] [--open]     sobe o servidor
-//! rust-tutor trace arquivo.rs [--stdin f]     imprime o trace JSON
-//! rust-tutor run arquivo.rs [--stdin f]       executa e mostra a saída
+//! rust-tutor serve [--port 4000] [--open] [--project pasta]   sobe o servidor
+//! rust-tutor trace arquivo.rs [--stdin f]                     imprime o trace JSON
+//! rust-tutor trace --project pasta [--bin nome] [--stdin f]   o mesmo, num projeto Cargo
+//! rust-tutor run arquivo.rs [--stdin f]                       executa e mostra a saída
+//! rust-tutor run --project pasta [--bin nome] [--stdin f]
 //! ```
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use rust_tutor::app::{AppState, router};
 use rust_tutor::config::Config;
 use rust_tutor::pipeline::{Compiled, Pipeline};
+use rust_tutor::project;
 
 #[derive(Parser)]
 #[command(
@@ -38,19 +41,38 @@ enum Cmd {
         /// Abre o navegador.
         #[arg(long)]
         open: bool,
+        /// Projeto Cargo que a interface abre de início.
+        #[arg(long)]
+        project: Option<PathBuf>,
     },
-    /// Compila e traça um arquivo; imprime o trace JSON.
+    /// Compila e traça um arquivo (ou um projeto); imprime o trace JSON.
     Trace {
-        arquivo: PathBuf,
+        #[arg(required_unless_present = "project")]
+        arquivo: Option<PathBuf>,
+        #[command(flatten)]
+        target: ProjectArgs,
         #[arg(long)]
         stdin: Option<PathBuf>,
     },
-    /// Compila e executa um arquivo, sem trace.
+    /// Compila e executa um arquivo (ou um projeto), sem trace.
     Run {
-        arquivo: PathBuf,
+        #[arg(required_unless_present = "project")]
+        arquivo: Option<PathBuf>,
+        #[command(flatten)]
+        target: ProjectArgs,
         #[arg(long)]
         stdin: Option<PathBuf>,
     },
+}
+
+#[derive(clap::Args)]
+struct ProjectArgs {
+    /// Pasta de um projeto Cargo, no lugar de um arquivo.
+    #[arg(long, conflicts_with = "arquivo")]
+    project: Option<PathBuf>,
+    /// Binário do projeto (padrão: o do pacote, ou o primeiro).
+    #[arg(long, requires = "project")]
+    bin: Option<String>,
 }
 
 #[tokio::main]
@@ -64,9 +86,22 @@ async fn main() -> ExitCode {
         }
     };
     let result = match cli.command {
-        Cmd::Serve { port, host, open } => serve(pipeline, &host, port, open).await,
-        Cmd::Trace { arquivo, stdin } => trace(&pipeline, &arquivo, stdin.as_ref()).await,
-        Cmd::Run { arquivo, stdin } => run(&pipeline, &arquivo, stdin.as_ref()).await,
+        Cmd::Serve {
+            port,
+            host,
+            open,
+            project,
+        } => serve(pipeline, &host, port, open, project).await,
+        Cmd::Trace {
+            arquivo,
+            target,
+            stdin,
+        } => trace(&pipeline, arquivo, target, stdin.as_ref()).await,
+        Cmd::Run {
+            arquivo,
+            target,
+            stdin,
+        } => run(&pipeline, arquivo, target, stdin.as_ref()).await,
     };
     match result {
         Ok(code) => code,
@@ -84,7 +119,16 @@ async fn serve(
     host: &str,
     port: u16,
     open: bool,
+    project: Option<PathBuf>,
 ) -> Result<ExitCode, AnyError> {
+    let project = match project {
+        Some(p) => {
+            let p = std::fs::canonicalize(&p).map_err(|e| format!("{}: {e}", p.display()))?;
+            println!("projeto: {}", p.display());
+            Some(p)
+        }
+        None => None,
+    };
     if host != "127.0.0.1" && host != "localhost" {
         eprintln!(
             "aviso: escutando em {host}; qualquer um que alcance esse endereço pode executar código aqui"
@@ -103,31 +147,57 @@ async fn serve(
         // Se não houver navegador, segue sem ele.
         let _ = std::process::Command::new("xdg-open").arg(&url).spawn();
     }
-    axum::serve(listener, router(AppState::new(pipeline))).await?;
+    axum::serve(listener, router(AppState::with_project(pipeline, project))).await?;
     Ok(ExitCode::SUCCESS)
 }
 
-async fn read_inputs(
-    arquivo: &PathBuf,
-    stdin: Option<&PathBuf>,
-) -> Result<(String, String), AnyError> {
-    let code = tokio::fs::read_to_string(arquivo).await?;
-    let input = match stdin {
+async fn read_stdin(stdin: Option<&PathBuf>) -> Result<String, AnyError> {
+    Ok(match stdin {
         Some(p) => tokio::fs::read_to_string(p).await?,
         None => String::new(),
-    };
-    Ok((code, input))
+    })
+}
+
+/// Compila o arquivo ou o projeto. Num projeto, devolve também o binário escolhido.
+async fn compile(
+    pipeline: &Pipeline,
+    arquivo: Option<PathBuf>,
+    target: ProjectArgs,
+) -> Result<(Compiled, Option<String>), AnyError> {
+    match (arquivo, target.project) {
+        (_, Some(dir)) => {
+            let info = project::open(&pipeline.config, &absolute(&dir)?).await?;
+            let bin = target
+                .bin
+                .or(info.default_bin)
+                .ok_or("o projeto não tem binários")?;
+            let compiled = pipeline
+                .compile_project(Path::new(&info.root), &bin)
+                .await?;
+            Ok((compiled, Some(bin)))
+        }
+        (Some(arquivo), None) => {
+            let code = tokio::fs::read_to_string(&arquivo).await?;
+            Ok((pipeline.compile(&code).await?, None))
+        }
+        (None, None) => Err("informe um arquivo ou --project".into()),
+    }
+}
+
+fn absolute(path: &Path) -> Result<PathBuf, AnyError> {
+    Ok(std::fs::canonicalize(path).map_err(|e| format!("{}: {e}", path.display()))?)
 }
 
 async fn trace(
     pipeline: &Pipeline,
-    arquivo: &PathBuf,
+    arquivo: Option<PathBuf>,
+    target: ProjectArgs,
     stdin: Option<&PathBuf>,
 ) -> Result<ExitCode, AnyError> {
-    let (code, input) = read_inputs(arquivo, stdin).await?;
-    let value = match pipeline.compile(&code).await? {
-        Compiled::Failed(errors) => pipeline.compile_error_trace(&errors),
-        Compiled::Ok(job) => pipeline.trace(&job, &input).await?,
+    let input = read_stdin(stdin).await?;
+    let value = match compile(pipeline, arquivo, target).await? {
+        (Compiled::Failed(errors), bin) => pipeline.compile_error_trace(&errors, bin.as_deref()),
+        (Compiled::Ok(job), _) => pipeline.trace(&job, &input).await?,
     };
     println!("{}", serde_json::to_string_pretty(&value)?);
     Ok(ExitCode::SUCCESS)
@@ -135,11 +205,12 @@ async fn trace(
 
 async fn run(
     pipeline: &Pipeline,
-    arquivo: &PathBuf,
+    arquivo: Option<PathBuf>,
+    target: ProjectArgs,
     stdin: Option<&PathBuf>,
 ) -> Result<ExitCode, AnyError> {
-    let (code, input) = read_inputs(arquivo, stdin).await?;
-    match pipeline.compile(&code).await? {
+    let input = read_stdin(stdin).await?;
+    match compile(pipeline, arquivo, target).await?.0 {
         Compiled::Failed(errors) => {
             for e in errors {
                 eprintln!("{}", e.rendered.unwrap_or(e.message));

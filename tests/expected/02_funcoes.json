@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "02_funcoes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "12\n30 9\n",
  "steps": [
   {
+   "file": "02_funcoes.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 9,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 10,
      "locals": [
       {
@@ -61,12 +65,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 4,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::quadrado",
+     "file": "02_funcoes.rs",
      "line": 4,
      "locals": [
       {
@@ -99,6 +105,7 @@
     },
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 10,
      "locals": [
       {
@@ -133,12 +140,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 6,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::quadrado",
+     "file": "02_funcoes.rs",
      "line": 6,
      "locals": [
       {
@@ -171,6 +180,7 @@
     },
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 10,
      "locals": [
       {
@@ -205,12 +215,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 12,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 12,
      "locals": [
       {
@@ -271,12 +283,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 13,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 13,
      "locals": [
       {
@@ -363,12 +377,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 15,
    "depth": 1,
    "stdout_len": 3,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 15,
      "locals": [
       {
@@ -429,12 +445,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 16,
    "depth": 1,
    "stdout_len": 3,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 16,
      "locals": [
       {
@@ -495,12 +513,14 @@
    "heap": []
   },
   {
+   "file": "02_funcoes.rs",
    "line": 17,
    "depth": 1,
    "stdout_len": 8,
    "frames": [
     {
      "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
      "line": 17,
      "locals": []
     }

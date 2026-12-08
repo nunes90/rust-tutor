@@ -2,7 +2,7 @@
 
 As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para Rust: playground com execução passo a passo, debugger, modo compilador, algoritmos, estruturas de dados e ferramentas. A diferença é que a memória mostrada é a real: stack, heap e os bytes de cada variável, lidos do programa rodando.
 
-**Status:** fase 6. O playground no navegador mostra a execução passo a passo, a memória (stack, heap, setas e os bytes de cada valor) e o ownership (variáveis movidas e liberadas); há também o modo "Só executar". O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
+**Status:** fase 6b. O playground no navegador mostra a execução passo a passo, a memória (stack, heap, setas e os bytes de cada valor) e o ownership (variáveis movidas e liberadas); há também o modo "Só executar". Além do editor, abre arquivos `.rs` e projetos Cargo inteiros, com vários arquivos e dependências. O plano está em [docs/PLANEJAMENTO.md](docs/PLANEJAMENTO.md).
 
 ## Requisitos
 
@@ -25,7 +25,10 @@ Depois:
 ```sh
 cd server
 cargo run -- serve --open                       # abre http://127.0.0.1:4000
+cargo run -- serve --open --project ~/Projects/meu-projeto   # já abre um projeto Cargo
 ```
+
+Na interface, "Arquivo" é o editor (com "Abrir .rs", arrastar um arquivo e "Baixar"); "Projeto Cargo" abre uma pasta com `Cargo.toml`. Os arquivos do projeto aparecem em abas, somente leitura: edite no seu editor e clique em Recarregar. O build vai para `~/.cache/rust-tutor/`, sem tocar no `target/` do projeto. Compilar roda o `build.rs` do projeto, como um `cargo build`: abra só projetos em que você confia.
 
 Desenvolvendo o frontend, com recarga automática (o servidor precisa estar rodando):
 
@@ -40,6 +43,7 @@ Linha de comando e testes do servidor ([API](docs/api.md)):
 cd server
 cargo run -- trace ../examples/01_ipaddr.rs     # imprime o trace JSON
 cargo run -- run ../examples/06_entrada.rs --stdin ../examples/06_entrada.stdin
+cargo run -- trace --project ../examples/projetos/banco   # projeto Cargo
 cargo test
 ```
 
@@ -58,7 +62,7 @@ O formato do trace está em [docs/formato-do-trace.md](docs/formato-do-trace.md)
 ```
 tracer/     traçador (Python, roda dentro do GDB), layout e heap
 scripts/    run.sh: compila e gera o trace
-examples/   programas de teste (.stdin = entrada padrão)
+examples/   programas de teste (.stdin = entrada padrão); projetos/ tem projetos Cargo
 tests/      testes e traces esperados
 docs/       planejamento e formato do trace
 server/     servidor local em Rust (axum)

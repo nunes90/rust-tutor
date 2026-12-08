@@ -6,13 +6,17 @@
   import DebuggerView from './lib/DebuggerView.svelte';
   import RegisterMap from './lib/RegisterMap.svelte';
   import RunView from './lib/RunView.svelte';
-  import { fetchExamples, fetchRun, fetchTrace } from './lib/api';
   import {
-    continueTo, previousLine, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
+    fetchExamples, fetchHealth, fetchProjectRun, fetchProjectTrace, fetchRun, fetchTrace, openProject,
+  } from './lib/api';
+  import {
+    breakpointKey, continueTo, stats, stdoutUntil, stepBack, stepInto, stepKey, stepOut, stepOver,
   } from './lib/navigation';
-  import type { Block, Example, RunResponse, Trace } from './lib/types';
+  import type { Block, Example, ProjectInfo, RunResponse, Trace } from './lib/types';
 
   const FALLBACK_CODE = 'fn main() {\n    let x = 5;\n    println!("{x}");\n}\n';
+  /** Mesmo limite do servidor para o código enviado. */
+  const MAX_FILE_BYTES = 64 * 1024;
 
   let examples = $state<Example[]>([]);
   let exampleName = $state('');
@@ -20,7 +24,8 @@
   let stdin = $state('');
   let trace = $state<Trace | null>(null);
   let index = $state(0);
-  let breakpoints = $state(new Set<number>());
+  /** Chaves "arquivo:linha"; num programa de um arquivo, o arquivo fica vazio. */
+  let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
   let tab = $state<'memoria' | 'debugger'>('memoria');
@@ -35,9 +40,48 @@
   let runResult = $state<RunResponse | null>(null);
   let fontSize = $state(14);
 
+  /** De onde vem o código: um arquivo no editor ou um projeto Cargo no disco. */
+  let source = $state<'file' | 'project'>('file');
+  /** Nome usado ao baixar o arquivo do editor. */
+  let fileName = $state('main.rs');
+  let fileInput = $state<HTMLInputElement>();
+  let dragging = $state(false);
+  let projectPath = $state('');
+  let project = $state<ProjectInfo | null>(null);
+  let bin = $state('');
+  /** Aba aberta no editor, num projeto. */
+  let activeFile = $state('');
+  let opening = $state(false);
+
+  const inProject = $derived(source === 'project');
   const steps = $derived(trace?.steps ?? []);
   const step = $derived(steps[index]);
   const hasSteps = $derived(steps.length > 0);
+  /** Arquivo da aba aberta, para breakpoints e erros (nulo fora de projetos). */
+  const editorFile = $derived(inProject ? activeFile : null);
+  const activeEntry = $derived(project?.files.find((f) => f.path === activeFile));
+  const editorCode = $derived(
+    !inProject
+      ? code
+      : !project
+        ? ''
+        : activeEntry?.content ?? `// ${activeFile}: arquivo grande demais para mostrar aqui`,
+  );
+  const showPosition = $derived(mode === 'trace' && hasSteps && !stale);
+  const currentLine = $derived(
+    showPosition && step && (!inProject || step.file === activeFile) ? step.line : null,
+  );
+  const previousStep = $derived(index > 0 ? steps[index - 1] : undefined);
+  const previousLine = $derived(
+    showPosition && previousStep && (!inProject || previousStep.file === activeFile) ? previousStep.line : null,
+  );
+  const editorBreakpoints = $derived(
+    new Set(
+      [...breakpoints]
+        .filter((k) => k.slice(0, k.lastIndexOf(':')) === (editorFile ?? ''))
+        .map((k) => Number(k.slice(k.lastIndexOf(':') + 1))),
+    ),
+  );
   const st = $derived(stats(step));
   const consoleText = $derived(trace ? stdoutUntil(trace.stdout, step?.stdout_len ?? trace.stdout.length) : '');
   const compileErrors = $derived(trace?.compile_errors ?? []);
@@ -46,7 +90,21 @@
       ? [...(runResult?.compile_errors ?? []), ...(runResult?.warnings ?? [])]
       : [...compileErrors, ...(trace?.warnings ?? [])],
   );
-  const breakpointSteps = $derived(steps.flatMap((s, i) => (s.line !== null && breakpoints.has(s.line) ? [i] : [])));
+  const editorErrors = $derived(
+    stale ? [] : inProject ? errorsAndWarnings.filter((e) => e.file === activeFile) : errorsAndWarnings,
+  );
+  /** Quantos erros (não avisos) cada arquivo do projeto tem. */
+  const errorsByFile = $derived(
+    errorsAndWarnings.reduce<Record<string, number>>((acc, e) => {
+      if (e.level === 'error' && e.file) acc[e.file] = (acc[e.file] ?? 0) + 1;
+      return acc;
+    }, {}),
+  );
+  const isBreak = (i: number) => {
+    const key = stepKey(steps[i], inProject);
+    return key !== null && breakpoints.has(key);
+  };
+  const breakpointSteps = $derived(steps.flatMap((_, i) => (isBreak(i) ? [i] : [])));
   const failureIndex = $derived(trace && (trace.stop_reason === 'panic' || trace.stop_reason === 'signal') ? steps.length - 1 : null);
 
   const selectedBlock = $derived.by((): { title: string; block: Block } | null => {
@@ -76,6 +134,35 @@
         if (list.length) pickExample(list[0].name);
       })
       .catch((e: Error) => (error = e.message));
+    // Projeto de `serve --project`, ou o último aberto, se a origem era projeto.
+    let saved: string | null = null;
+    let savedSource: string | null = null;
+    try {
+      saved = localStorage.getItem('rust-tutor-project');
+      savedSource = localStorage.getItem('rust-tutor-source');
+    } catch {
+      /* sem armazenamento */
+    }
+    if (saved) projectPath = saved;
+    fetchHealth()
+      .then((h) => {
+        const initial = h.project ?? (savedSource === 'project' ? saved : null);
+        if (initial) {
+          source = 'project';
+          loadProject(initial);
+        }
+      })
+      .catch(() => {
+        /* o erro de conexão já aparece pela lista de exemplos */
+      });
+  });
+
+  // A aba do editor acompanha o arquivo do passo atual.
+  $effect(() => {
+    const file = step?.file;
+    if (inProject && mode === 'trace' && file && project?.files.some((f) => f.path === file)) {
+      activeFile = file;
+    }
   });
 
   $effect(() => {
@@ -92,20 +179,143 @@
     const ex = examples.find((e) => e.name === name);
     if (!ex) return;
     exampleName = name;
+    fileName = `${name}.rs`;
     code = ex.code;
     stdin = ex.stdin;
+    clearResults();
+  }
+
+  function clearResults() {
     trace = null;
     runResult = null;
     stale = false;
     error = null;
+    playing = false;
     breakpoints = new Set();
   }
 
+  function setSource(next: 'file' | 'project') {
+    if (source === next) return;
+    source = next;
+    clearResults();
+    try {
+      localStorage.setItem('rust-tutor-source', next);
+    } catch {
+      /* sem armazenamento */
+    }
+    if (next === 'project' && !project && projectPath.trim()) loadProject(projectPath);
+  }
+
+  // ---- arquivo: abrir, arrastar e baixar
+
+  async function readFile(file: File) {
+    if (file.size > MAX_FILE_BYTES) {
+      error = `${file.name} tem ${Math.round(file.size / 1024)} KB; o limite é ${MAX_FILE_BYTES / 1024} KB.`;
+      return;
+    }
+    const text = await file.text();
+    source = 'file';
+    code = text;
+    fileName = file.name;
+    exampleName = '';
+    clearResults();
+  }
+
+  function onFilePicked(e: Event) {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (file) readFile(file);
+    input.value = ''; // permite abrir o mesmo arquivo de novo
+  }
+
+  function hasFiles(e: DragEvent) {
+    return [...(e.dataTransfer?.types ?? [])].includes('Files');
+  }
+
+  function onDragOver(e: DragEvent) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragging = true;
+  }
+
+  function onDragLeave(e: DragEvent) {
+    const to = e.relatedTarget as Node | null;
+    if (!to || !(e.currentTarget as HTMLElement).contains(to)) dragging = false;
+  }
+
+  function onDrop(e: DragEvent) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    dragging = false;
+    const files = [...(e.dataTransfer?.files ?? [])];
+    const file = files.find((f) => f.name.endsWith('.rs')) ?? files[0];
+    if (file) readFile(file);
+  }
+
+  function download() {
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/x-rust' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName.endsWith('.rs') ? fileName : `${fileName}.rs`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // ---- projeto Cargo
+
+  /** Abre (ou relê) o projeto. Relendo o mesmo projeto, mantém aba, binário e breakpoints. */
+  async function loadProject(path: string): Promise<boolean> {
+    opening = true;
+    error = null;
+    try {
+      const info = await openProject(path);
+      const same = project?.root === info.root;
+      if (same && project) {
+        const before = new Map(project.files.map((f) => [f.path, f.content]));
+        const changed =
+          info.files.length !== project.files.length || info.files.some((f) => before.get(f.path) !== f.content);
+        if (changed && (trace || runResult)) stale = true;
+      } else {
+        clearResults();
+        activeFile = '';
+      }
+      if (!info.files.some((f) => f.path === activeFile)) activeFile = info.files[0]?.path ?? '';
+      if (!info.bins.includes(bin)) bin = info.default_bin ?? '';
+      project = info;
+      projectPath = info.root;
+      try {
+        localStorage.setItem('rust-tutor-project', info.root);
+      } catch {
+        /* sem armazenamento */
+      }
+      return true;
+    } catch (e) {
+      error = (e as Error).message;
+      return false;
+    } finally {
+      opening = false;
+    }
+  }
+
+  /** Antes de compilar, relê os arquivos: o editor mostra o que vai ser executado. */
+  async function refreshProject(): Promise<boolean> {
+    if (!project) {
+      error = 'Abra um projeto primeiro: digite a pasta e clique em Abrir.';
+      return false;
+    }
+    if (!bin) {
+      error = 'Este projeto não tem binário para executar (só biblioteca).';
+      return false;
+    }
+    return loadProject(project.root);
+  }
+
   async function execute() {
+    if (inProject && !(await refreshProject())) return;
     loading = true;
     error = null;
     try {
-      runResult = await fetchRun(code, stdin);
+      runResult = inProject && project ? await fetchProjectRun(project.root, bin, stdin) : await fetchRun(code, stdin);
       stale = false;
     } catch (e) {
       error = (e as Error).message;
@@ -127,15 +337,19 @@
   }
 
   async function visualize() {
+    playing = false;
+    if (inProject && !(await refreshProject())) return;
     loading = true;
     error = null;
-    playing = false;
     try {
-      trace = await fetchTrace(code, stdin);
+      trace = inProject && project ? await fetchProjectTrace(project.root, bin, stdin) : await fetchTrace(code, stdin);
       index = 0;
       selectedFrame = 0;
       selected = null;
       stale = false;
+      // Erro de compilação num projeto: abre o arquivo do primeiro erro.
+      const first = trace.compile_errors.find((e) => e.level === 'error' && e.file);
+      if (inProject && first?.file && project?.files.some((f) => f.path === first.file)) activeFile = first.file;
     } catch (e) {
       error = (e as Error).message;
     } finally {
@@ -148,11 +362,15 @@
     selectedFrame = 0;
   }
 
-  function toggleBreakpoint(line: number) {
+  function toggleKey(key: string) {
     const next = new Set(breakpoints);
-    if (next.has(line)) next.delete(line);
-    else next.add(line);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
     breakpoints = next;
+  }
+
+  function toggleBreakpoint(line: number) {
+    toggleKey(breakpointKey(editorFile, line));
   }
 
   // Reprodução automática: para no fim ou ao chegar num breakpoint.
@@ -164,8 +382,7 @@
         return;
       }
       index += 1;
-      const line = steps[index].line;
-      if (line !== null && breakpoints.has(line)) playing = false;
+      if (isBreak(index)) playing = false;
     }, 700 / speed);
     return () => clearInterval(timer);
   });
@@ -185,7 +402,7 @@
       ArrowLeft: () => go(stepBack(index, steps)),
       F11: () => go(e.shiftKey ? stepOut(index, steps) : stepInto(index, steps)),
       F10: () => go(stepOver(index, steps)),
-      F8: () => go(continueTo(index, steps, breakpoints)),
+      F8: () => go(continueTo(index, steps, breakpoints, inProject)),
       Home: () => go(0),
       End: () => go(steps.length - 1),
       ' ': () => (playing = !playing),
@@ -200,7 +417,7 @@
   function stopMessage(t: Trace): string | null {
     switch (t.stop_reason) {
       case 'panic':
-        return `O programa entrou em pânico na linha ${t.panic?.line}: ${t.panic?.message}`;
+        return `O programa entrou em pânico na linha ${t.panic?.line}${t.project && t.panic?.file ? ` de ${t.panic.file}` : ''}: ${t.panic?.message}`;
       case 'signal':
         return `O programa foi encerrado pelo sinal ${t.signal}. ${t.stderr.trim().split('\n')[0] ?? ''}`;
       case 'max_steps':
@@ -223,15 +440,54 @@
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="name">rust-tutor</span>
     </div>
-    <label class="field">
-      <span class="visually-hidden">Exemplo</span>
-      <select value={exampleName} onchange={(e) => pickExample((e.currentTarget as HTMLSelectElement).value)} disabled={!examples.length}>
-        {#if !exampleName}<option value="">Escolha um exemplo</option>{/if}
-        {#each examples as ex (ex.name)}
-          <option value={ex.name}>{ex.name.replace(/^\d+_/, '').replace(/_/g, ' ')}</option>
-        {/each}
-      </select>
-    </label>
+    <div class="modes" role="radiogroup" aria-label="Origem do código">
+      <button role="radio" aria-checked={!inProject} class:on={!inProject} onclick={() => setSource('file')}>Arquivo</button>
+      <button role="radio" aria-checked={inProject} class:on={inProject} onclick={() => setSource('project')}>Projeto Cargo</button>
+    </div>
+    {#if !inProject}
+      <label class="field">
+        <span class="visually-hidden">Exemplo</span>
+        <select value={exampleName} onchange={(e) => pickExample((e.currentTarget as HTMLSelectElement).value)} disabled={!examples.length}>
+          {#if !exampleName}<option value="">{fileName}</option>{/if}
+          {#each examples as ex (ex.name)}
+            <option value={ex.name}>{ex.name.replace(/^\d+_/, '').replace(/_/g, ' ')}</option>
+          {/each}
+        </select>
+      </label>
+      <button class="btn" onclick={() => fileInput?.click()} title="Ou arraste um arquivo .rs para o editor">Abrir .rs</button>
+      <button class="btn" onclick={download} title="Salvar o código do editor como {fileName}">Baixar</button>
+      <input type="file" accept=".rs,text/x-rust,text/plain" hidden bind:this={fileInput} onchange={onFilePicked} />
+    {:else}
+      <form
+        class="project-form"
+        onsubmit={(e) => {
+          e.preventDefault();
+          loadProject(projectPath);
+        }}
+      >
+        <input
+          class="path mono"
+          bind:value={projectPath}
+          placeholder="~/Projects/meu-projeto"
+          aria-label="Pasta do projeto Cargo"
+          title={projectPath}
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <button class="btn" type="submit" disabled={opening || !projectPath.trim()}>{opening ? 'Abrindo…' : 'Abrir'}</button>
+      </form>
+      {#if project}
+        {#if project.bins.length > 1}
+          <label class="field bin">
+            <span class="visually-hidden">Binário</span>
+            <select bind:value={bin}>
+              {#each project.bins as b (b)}<option value={b}>{b}</option>{/each}
+            </select>
+          </label>
+        {/if}
+        <button class="btn" onclick={() => project && loadProject(project.root)} disabled={opening} title="Ler de novo os arquivos do disco">Recarregar</button>
+      {/if}
+    {/if}
     <div class="modes" role="radiogroup" aria-label="Modo">
       <button role="radio" aria-checked={mode === 'trace'} class:on={mode === 'trace'} onclick={() => setMode('trace')}>Passo a passo</button>
       <button role="radio" aria-checked={mode === 'run'} class:on={mode === 'run'} onclick={() => setMode('run')}>Só executar</button>
@@ -246,8 +502,13 @@
       <button class="btn icon-btn" onclick={() => (fontSize = Math.max(11, fontSize - 1))} aria-label="Diminuir fonte">A−</button>
       <button class="btn icon-btn" onclick={() => (fontSize = Math.min(22, fontSize + 1))} aria-label="Aumentar fonte">A+</button>
     </div>
-    <button class="btn" onclick={() => (theme = theme === 'dark' ? 'light' : 'dark')} aria-label="Alternar tema">
-      {theme === 'dark' ? 'Tema claro' : 'Tema escuro'}
+    <button
+      class="btn"
+      onclick={() => (theme = theme === 'dark' ? 'light' : 'dark')}
+      aria-label={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
+      title={theme === 'dark' ? 'Usar tema claro' : 'Usar tema escuro'}
+    >
+      {theme === 'dark' ? 'Claro' : 'Escuro'}
     </button>
   </header>
 
@@ -266,7 +527,7 @@
         oninto={() => go(stepInto(index, steps))}
         onover={() => go(stepOver(index, steps))}
         onout={() => go(stepOut(index, steps))}
-        oncontinue={() => go(continueTo(index, steps, breakpoints))}
+        oncontinue={() => go(continueTo(index, steps, breakpoints, inProject))}
         onplay={() => (playing = !playing)}
         onspeed={(s) => (speed = s)}
       />
@@ -274,25 +535,67 @@
   {/if}
 
   <main class="work">
-    <div class="left">
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div
+      class="left"
+      ondragover={inProject ? undefined : onDragOver}
+      ondragleave={inProject ? undefined : onDragLeave}
+      ondrop={inProject ? undefined : onDrop}
+    >
+      {#if inProject && project}
+        <div class="files">
+          <div class="file-tabs" role="tablist" aria-label="Arquivos de {project.name}">
+            {#each project.files as f (f.path)}
+              <button
+                role="tab"
+                aria-selected={f.path === activeFile}
+                class:active={f.path === activeFile}
+                title={f.path}
+                onclick={() => (activeFile = f.path)}
+              >
+                {#if showPosition && step?.file === f.path}<span class="here" aria-label="passo atual"></span>{/if}
+                <span class="mono">{f.path.replace(/^src\//, '')}</span>
+                {#if errorsByFile[f.path]}<span class="errs" aria-label="{errorsByFile[f.path]} erros">{errorsByFile[f.path]}</span>{/if}
+              </button>
+            {/each}
+          </div>
+          <p class="ro">Somente leitura: edite no seu editor e clique em Recarregar.</p>
+        </div>
+      {/if}
       <div class="editor-wrap">
-        <Editor
-          {code}
-          {fontSize}
-          current={mode === 'trace' && hasSteps && !stale ? step?.line ?? null : null}
-          previous={mode === 'trace' && hasSteps && !stale ? previousLine(index, steps) : null}
-          {breakpoints}
-          errors={stale ? [] : errorsAndWarnings}
-          onchange={(c) => {
-            code = c;
-            if (trace || runResult) stale = true;
-          }}
-          ontogglebreakpoint={toggleBreakpoint}
-          onsubmit={primary}
-        />
+        {#if inProject && !project}
+          <div class="intro project-intro">
+            <h1>Abra um projeto Cargo</h1>
+            <p>Digite acima a pasta do projeto (a que tem o <code>Cargo.toml</code>) e clique em Abrir. Os arquivos aparecem aqui em abas, e o passo a passo atravessa todos eles.</p>
+            <p>O build fica num diretório próprio do rust-tutor, sem tocar no <code>target/</code> do projeto. Compilar roda o <code>build.rs</code> dele, se houver, como um <code>cargo build</code>.</p>
+          </div>
+        {:else}
+          <Editor
+            code={editorCode}
+            {fontSize}
+            readonly={inProject}
+            current={currentLine}
+            previous={previousLine}
+            breakpoints={editorBreakpoints}
+            errors={editorErrors}
+            onchange={(c) => {
+              if (inProject) return;
+              code = c;
+              if (trace || runResult) stale = true;
+            }}
+            ontogglebreakpoint={toggleBreakpoint}
+            onsubmit={primary}
+          />
+        {/if}
       </div>
+      {#if dragging}
+        <div class="drop" aria-hidden="true">Solte o arquivo .rs para abrir</div>
+      {/if}
       {#if stale}
-        <p class="notice">O código mudou. {mode === 'run' ? 'Execute' : 'Visualize'} de novo para atualizar (Ctrl+Enter).</p>
+        <p class="notice">
+          {inProject ? 'Os arquivos mudaram no disco.' : 'O código mudou.'}
+          {mode === 'run' ? 'Execute' : 'Visualize'} de novo para atualizar (Ctrl+Enter).
+        </p>
       {/if}
       <div class="io" class:single={mode === 'run'}>
         <label class="stdin">
@@ -325,7 +628,11 @@
       {:else if !trace}
         <div class="intro">
           <h1>Veja a memória do seu programa, linha por linha</h1>
-          <p>Escolha um exemplo ou escreva um programa e clique em Visualizar. O programa roda de verdade: os valores, endereços e bytes que aparecem aqui são os da execução.</p>
+          {#if inProject}
+            <p>Clique em Visualizar: o projeto compila com o cargo e roda de verdade, e o passo a passo segue a execução de um arquivo para o outro. Os valores, endereços e bytes que aparecem aqui são os da execução.</p>
+          {:else}
+            <p>Escolha um exemplo, escreva um programa ou arraste um arquivo .rs para o editor, e clique em Visualizar. O programa roda de verdade: os valores, endereços e bytes que aparecem aqui são os da execução.</p>
+          {/if}
           <p>Use a margem esquerda do editor para marcar breakpoints, e as setas do teclado para avançar e voltar.</p>
         </div>
       {:else if trace.stop_reason === 'compile_error'}
@@ -358,14 +665,15 @@
 
         <div class="panel">
           {#if tab === 'memoria'}
-            <MemoryView {step} {selected} onselect={(k) => (selected = selected === k ? null : k)} />
+            <MemoryView {step} {selected} showFiles={inProject} onselect={(k) => (selected = selected === k ? null : k)} />
           {:else}
             <DebuggerView
               {step}
               {selectedFrame}
               {breakpoints}
+              showFiles={inProject}
               onselectframe={(i) => (selectedFrame = i)}
-              onremovebreakpoint={toggleBreakpoint}
+              onremovebreakpoint={toggleKey}
             />
           {/if}
         </div>
@@ -392,8 +700,9 @@
   }
   .top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem 0.75rem;
     padding: 0.6rem 1rem;
     border-bottom: 1px solid var(--rule);
     background: var(--surface);
@@ -431,6 +740,15 @@
     border-radius: var(--radius-control);
     background: var(--surface);
     padding: 0 0.4rem;
+  }
+  @media (max-width: 1500px) {
+    .version {
+      display: none;
+    }
+  }
+  .field.bin select {
+    min-width: 0;
+    max-width: 10rem;
   }
   .version {
     margin: 0;
@@ -475,17 +793,100 @@
     grid-template-columns: minmax(340px, 40%) minmax(0, 1fr);
   }
   .left {
+    position: relative;
     min-height: 0;
     min-width: 0;
     overflow: hidden;
-    display: grid;
-    grid-template-rows: 1fr auto auto;
+    display: flex;
+    flex-direction: column;
     border-right: 1px solid var(--rule);
   }
-  .editor-wrap {
+  .left > :global(*) {
+    flex: none;
+  }
+  .left > .editor-wrap {
+    flex: 1 1 auto;
     min-height: 0;
     min-width: 0;
     overflow: hidden;
+  }
+  .files {
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+  .file-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .file-tabs button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.8rem;
+    border: none;
+    border-right: 1px solid var(--rule-soft);
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--ink-soft);
+    font-size: var(--fs-0);
+  }
+  .file-tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+    background: var(--paper);
+  }
+  .here {
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+    transform: rotate(45deg);
+  }
+  .errs {
+    min-width: 1.1rem;
+    padding: 0 0.3rem;
+    border-radius: 0.6rem;
+    background: var(--danger);
+    color: var(--paper);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .ro {
+    margin: 0;
+    padding: 0.25rem 0.8rem 0.35rem;
+    border-top: 1px solid var(--rule-soft);
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+  .project-intro code {
+    font-family: var(--font-code);
+    font-size: 0.9em;
+  }
+  .drop {
+    position: absolute;
+    inset: 0.75rem;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--ink);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .project-form {
+    display: inline-flex;
+    gap: 0.4rem;
+  }
+  .path {
+    height: 2rem;
+    width: 14rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0 0.5rem;
+    font-size: 0.85rem;
   }
   .notice {
     margin: 0;

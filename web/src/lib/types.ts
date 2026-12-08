@@ -1,4 +1,4 @@
-// Tipos do trace (docs/formato-do-trace.md, versão 2) e das respostas da API (docs/api.md).
+// Tipos do trace (docs/formato-do-trace.md, versão 4) e das respostas da API (docs/api.md).
 
 export type Role = 'data' | 'tag' | 'niche' | 'padding' | 'unused';
 
@@ -78,11 +78,14 @@ export interface HeapObject extends Block {
 
 export interface Frame {
   function: string;
+  /** Arquivo do frame: "main.rs", ou "src/conta.rs" num projeto (versão 4). */
+  file?: string | null;
   line: number;
   locals: Variable[];
 }
 
 export interface Step {
+  file?: string | null;
   line: number | null;
   depth: number;
   stdout_len: number;
@@ -96,6 +99,7 @@ export interface CompileError {
   level: 'error' | 'warning';
   code: string | null;
   message: string;
+  file?: string | null;
   line: number | null;
   column: number | null;
   end_line: number | null;
@@ -109,10 +113,13 @@ export type StopReason =
 
 export interface Trace {
   version: number;
+  source?: string | null;
+  /** Presente quando o trace é de um projeto Cargo. */
+  project?: { bin: string; root?: string } | null;
   rustc: string;
   stop_reason: StopReason;
   exit_code?: number | null;
-  panic?: { message: string; line: number; column?: number } | null;
+  panic?: { message: string; line: number; column?: number; file?: string } | null;
   signal?: string | null;
   compile_errors: CompileError[];
   warnings?: CompileError[];
@@ -146,4 +153,30 @@ export interface Example {
   title: string;
   code: string;
   stdin: string;
+}
+
+/** Um arquivo de um projeto Cargo (POST /api/project/open). */
+export interface ProjectFile {
+  path: string;
+  size: number;
+  /** Nulo quando o arquivo passa do limite de tamanho. */
+  content: string | null;
+}
+
+export interface ProjectInfo {
+  root: string;
+  name: string;
+  bins: string[];
+  default_bin: string | null;
+  files: ProjectFile[];
+  truncated: boolean;
+}
+
+export interface Health {
+  rustc: string;
+  gdb: string;
+  edition: string;
+  trace_version: number;
+  /** Projeto passado em `serve --project`. */
+  project?: string | null;
 }

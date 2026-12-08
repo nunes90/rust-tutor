@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "09_arvore.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "4\n",
  "steps": [
   {
+   "file": "09_arvore.rs",
    "line": 28,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 28,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "09_arvore.rs",
    "line": 29,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 29,
      "locals": [
       {
@@ -83,12 +87,14 @@
    "heap": []
   },
   {
+   "file": "09_arvore.rs",
    "line": 30,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -231,12 +237,14 @@
    "heap": []
   },
   {
+   "file": "09_arvore.rs",
    "line": 15,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 15,
      "locals": [
       {
@@ -303,6 +311,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -445,12 +454,14 @@
    "heap": []
   },
   {
+   "file": "09_arvore.rs",
    "line": 16,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 16,
      "locals": [
       {
@@ -517,6 +528,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -659,12 +671,14 @@
    "heap": []
   },
   {
+   "file": "09_arvore.rs",
    "line": 25,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 25,
      "locals": [
       {
@@ -731,6 +745,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -956,12 +971,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 29,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 29,
      "locals": [
       {
@@ -1101,12 +1118,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 30,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -1332,12 +1351,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 15,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 15,
      "locals": [
       {
@@ -1404,6 +1425,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -1629,12 +1651,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 17,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 17,
      "locals": [
       {
@@ -1701,6 +1725,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -1926,12 +1951,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 18,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 18,
      "locals": [
       {
@@ -2032,6 +2059,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -2257,12 +2285,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 19,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 19,
      "locals": [
       {
@@ -2363,6 +2393,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -2588,12 +2619,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 15,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 15,
      "locals": [
       {
@@ -2657,6 +2690,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 19,
      "locals": [
       {
@@ -2757,6 +2791,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -3024,12 +3059,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 16,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 16,
      "locals": [
       {
@@ -3093,6 +3130,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 19,
      "locals": [
       {
@@ -3193,6 +3231,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -3460,12 +3499,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 25,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 25,
      "locals": [
       {
@@ -3529,6 +3570,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 19,
      "locals": [
       {
@@ -3629,6 +3671,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -3983,12 +4026,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 25,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 25,
      "locals": [
       {
@@ -4055,6 +4100,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -4362,12 +4408,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 29,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 29,
      "locals": [
       {
@@ -4589,12 +4637,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 30,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -4902,12 +4952,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 15,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 15,
      "locals": [
       {
@@ -4974,6 +5026,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -5281,12 +5334,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 17,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 17,
      "locals": [
       {
@@ -5353,6 +5408,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -5660,12 +5716,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 18,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 18,
      "locals": [
       {
@@ -5766,6 +5824,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -6073,12 +6132,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 21,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 21,
      "locals": [
       {
@@ -6179,6 +6240,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -6486,12 +6548,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 15,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 15,
      "locals": [
       {
@@ -6555,6 +6619,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 21,
      "locals": [
       {
@@ -6655,6 +6720,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -7004,12 +7070,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 16,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 16,
      "locals": [
       {
@@ -7073,6 +7141,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 21,
      "locals": [
       {
@@ -7173,6 +7242,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -7522,12 +7592,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 25,
    "depth": 3,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 25,
      "locals": [
       {
@@ -7591,6 +7663,7 @@
     },
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 21,
      "locals": [
       {
@@ -7691,6 +7764,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -8127,12 +8201,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 25,
    "depth": 2,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::inserir",
+     "file": "09_arvore.rs",
      "line": 25,
      "locals": [
       {
@@ -8199,6 +8275,7 @@
     },
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 30,
      "locals": [
       {
@@ -8588,12 +8665,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 29,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 29,
      "locals": [
       {
@@ -8897,12 +8976,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 31,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 31,
      "locals": [
       {
@@ -9206,12 +9287,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 32,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 32,
      "locals": [
       {
@@ -9515,12 +9598,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 33,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 33,
      "locals": [
       {
@@ -9906,12 +9991,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 36,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 36,
      "locals": [
       {
@@ -10304,12 +10391,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 37,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 37,
      "locals": [
       {
@@ -10754,12 +10843,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 38,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 38,
      "locals": [
       {
@@ -11374,12 +11465,14 @@
    ]
   },
   {
+   "file": "09_arvore.rs",
    "line": 39,
    "depth": 1,
    "stdout_len": 2,
    "frames": [
     {
      "function": "ex_09_arvore::main",
+     "file": "09_arvore.rs",
      "line": 39,
      "locals": [
       {

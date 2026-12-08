@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "source": "06_entrada.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -8,12 +8,14 @@
  "stdout": "i = 1, soma = 1\ni = 2, soma = 3\ni = 3, soma = 6\n",
  "steps": [
   {
+   "file": "06_entrada.rs",
    "line": 5,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 5,
      "locals": []
     }
@@ -21,12 +23,14 @@
    "heap": []
   },
   {
+   "file": "06_entrada.rs",
    "line": 6,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 6,
      "locals": [
       {
@@ -80,12 +84,14 @@
    "heap": []
   },
   {
+   "file": "06_entrada.rs",
    "line": 7,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 7,
      "locals": [
       {
@@ -171,12 +177,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 8,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 8,
      "locals": [
       {
@@ -288,12 +296,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 9,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 9,
      "locals": [
       {
@@ -431,12 +441,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 10,
      "locals": [
       {
@@ -646,12 +658,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 0,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 11,
      "locals": [
       {
@@ -861,12 +875,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 16,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 10,
      "locals": [
       {
@@ -1076,12 +1092,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 16,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 11,
      "locals": [
       {
@@ -1291,12 +1309,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 10,
    "depth": 1,
    "stdout_len": 32,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 10,
      "locals": [
       {
@@ -1506,12 +1526,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 11,
    "depth": 1,
    "stdout_len": 32,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 11,
      "locals": [
       {
@@ -1721,12 +1743,14 @@
    ]
   },
   {
+   "file": "06_entrada.rs",
    "line": 13,
    "depth": 1,
    "stdout_len": 48,
    "frames": [
     {
      "function": "ex_06_entrada::main",
+     "file": "06_entrada.rs",
      "line": 13,
      "locals": []
     }

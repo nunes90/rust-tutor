@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { describe as group, expect, it } from 'vitest';
 import {
-  continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
+  breakpointKey, continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
 } from './navigation';
 import { decodePrimitive, describe, describeObject, heapById, isGone, ownershipNote, parseBytes, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
@@ -35,11 +35,18 @@ group('navegação', () => {
   });
 
   it('continua até o breakpoint, para frente e para trás', () => {
-    const bp = new Set([13]);
+    const bp = new Set([breakpointKey(null, 13)]);
     expect(s[continueTo(0, s, bp)].line).toBe(13);
     expect(continueTo(5, s, bp)).toBe(s.length - 1);
     expect(s[reverseContinueTo(8, s, bp)].line).toBe(13);
     expect(reverseContinueTo(3, s, bp)).toBe(0);
+  });
+
+  it('num projeto, o breakpoint vale só no seu arquivo', () => {
+    const at = (file: string, line: number) => ({ file, line, depth: 1, stdout_len: 0, frames: [], heap: [] }) as Step;
+    const p = [at('src/main.rs', 3), at('src/conta.rs', 3), at('src/main.rs', 4)];
+    expect(continueTo(0, p, new Set([breakpointKey('src/conta.rs', 3)]), true)).toBe(1);
+    expect(continueTo(1, p, new Set([breakpointKey('src/main.rs', 3)]), true)).toBe(2);
   });
 
   it('linha anterior', () => {

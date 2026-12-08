@@ -11,9 +11,10 @@ cargo test
 |---|---|
 | `config.rs` | caminhos (traçador, exemplos, frontend) e limites |
 | `pipeline.rs` | compilar, executar e traçar numa pasta temporária, com `setrlimit` |
-| `diagnostics.rs` | erros do `rustc --error-format=json` |
+| `diagnostics.rs` | erros do `rustc --error-format=json` e do `cargo build --message-format=json` |
+| `project.rs` | projetos Cargo: metadados, arquivos, pasta de build no cache |
 | `cache.rs` | últimos resultados em memória |
 | `app.rs` | rotas HTTP |
-| `main.rs` | linha de comando (`serve`, `trace`, `run`) |
+| `main.rs` | linha de comando (`serve`, `trace`, `run`; `--project` para projetos Cargo) |
 
 A API está em [docs/api.md](../docs/api.md).
