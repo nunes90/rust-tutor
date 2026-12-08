@@ -1,6 +1,6 @@
 <script lang="ts">
   // Aba Debugger: call stack, variáveis do frame escolhido e breakpoints.
-  import { describe, heapById, isGone, ownershipNote, shortType } from './format';
+  import { borrowNote, describe, heapById, isGone, isInvalidated, referenceNote, ownershipNote, shortType } from './format';
   import type { Step } from './types';
 
   interface Props {
@@ -65,8 +65,10 @@
             <tr class:changed={v.changed} class:gone={isGone(v)}>
               <td class="mono">{v.name}</td>
               <td class="mono value">
-                {v.error ? v.error : isGone(v) ? '—' : describe(v, heap)}
-                {#if ownershipNote(v)}<span class="owner">{ownershipNote(v)}</span>{/if}
+                {v.error ? v.error : isGone(v) || isInvalidated(v) ? '—' : describe(v, heap)}
+                {#if ownershipNote(v)}<span class="owner">{ownershipNote(v)}</span>
+                {:else if borrowNote(v)}<span class="owner">{borrowNote(v)}</span>
+                {:else if referenceNote(v)}<span class="owner">{referenceNote(v)}</span>{/if}
               </td>
               <td class="mono type">{shortType(v.type)}</td>
               <td class="mono num">{v.size ?? ''}</td>

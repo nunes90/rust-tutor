@@ -242,8 +242,14 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 - [x] Se a análise falhar (rustc sem suporte, por exemplo), o trace segue sem ownership e a interface avisa; `RT_OWNERSHIP=0` desliga
 - [x] Exemplo `10_ownership.rs` e testes no traçador, no servidor e no frontend
 - [ ] Closures (a MIR delas fica de fora por enquanto)
-- [ ] Empréstimos `&` e `&mut` ativos, com o estado do borrow checker (hoje aparecem como ponteiros com seta)
-- [ ] Ver como o Aquascope trata empréstimos, antes de começar
+- [x] Empréstimos `&` e `&mut` (8/12), em `tracer/borrows.py`:
+  - a MIR da etapa `nll` com `-Zverbose-internals` traz cada empréstimo com a sua região (`| bw0: issued at bb0[4] in '?2`), os pontos de cada região e o ponto de cada comando; juntando, sai a faixa de linhas em que o empréstimo vale, pelo NLL de verdade. Fica numa compilação separada da de move e drop, porque a opção muda a impressão das chamadas
+  - quem segura: a variável que recebe a referência, seguindo temporários e resultados que são referências (`&v[0]` passa por `Index::index`); se ela vai direto para uma chamada, a função (`dobrar()`)
+  - ativo num passo se a linha do empréstimo rodou e, desde a última vez, a execução não saiu da região (num laço, o da volta anterior já acabou)
+  - `&mut` para uma chamada que ainda não começou aparece como reservado (empréstimo em duas fases)
+  - a referência também é marcada: ativa até a linha N, encerrada (último uso passou) ou invalidada (o dono mudou depois: `&mut`, atribuição, move ou drop). Invalidada não tem seta: depois de `numeros.push`, `ultimo` apontaria para o buffer antigo, já liberado
+  - interface: dona com `&` em verde, com `&mut` hachurada e bloqueada; referência encerrada com seta esmaecida; o mapa de bytes explica cada caso. Exemplo `12_emprestimos.rs`
+- [ ] Empréstimos dentro de closures e de laços com várias referências ao mesmo tempo (`iter_mut` com índices): conferir mais casos
 
 ### Fase 6b: arquivos e projetos Cargo (feita em 8/12)
 
@@ -308,4 +314,4 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 ## 8. Próximos passos
 
 1. Fase 7: exemplos por capítulo do livro, algoritmos e estruturas de dados dirigidos por programas Rust.
-2. Empréstimos (o que sobrou da fase 6).
+2. Closures na análise de ownership e de empréstimos.

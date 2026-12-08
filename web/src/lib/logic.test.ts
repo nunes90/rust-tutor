@@ -5,7 +5,7 @@ import { describe as group, expect, it } from 'vitest';
 import {
   breakpointKey, continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
 } from './navigation';
-import { decodePrimitive, describe, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
+import { borrowKind, borrowNote, decodePrimitive, describe, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
 
 function load(name: string): Trace {
@@ -197,5 +197,54 @@ group('referências para dentro de um objeto', () => {
     expect(pathForRange(buffer.layout!.segments, 8, 8)).toBe('[1]');
     expect(pathForRange(buffer.layout!.segments, 12, 4)).toBe('[1].y');
     expect(objectRows(buffer, heapById(step.heap)).map((r) => r.path)).toEqual(['[0]', '[1]', '[2]']);
+  });
+});
+
+group('empréstimos', () => {
+  const t = load('12_emprestimos');
+  const numerosAt = (line: number, fn = 'main') => {
+    const step = t.steps.find((s) => s.line === line && s.frames[0].function.endsWith(fn))!;
+    return step.frames.flatMap((f) => f.locals).find((v) => v.name === 'numeros')!;
+  };
+
+  it('dois & ao mesmo tempo: só leitura até o último uso', () => {
+    const v = numerosAt(22);
+    expect(borrowKind(v)).toBe('shared');
+    expect(borrowNote(v)).toBe('emprestada com & para r1 e r2: só leitura até a linha 22');
+  });
+
+  it('o & acaba no último uso (NLL), não no fim do bloco', () => {
+    expect(borrowKind(numerosAt(23))).toBeNull();
+  });
+
+  it('&mut para uma variável bloqueia a dona', () => {
+    const v = numerosAt(26);
+    expect(borrowKind(v)).toBe('mut');
+    expect(borrowNote(v)).toBe('emprestada com &mut para ultimo: bloqueada até a linha 26');
+  });
+
+  it('a referência diz até onde vale e depois aparece encerrada', () => {
+    const at = (line: number) => t.steps.find((s) => s.line === line)!.frames[0].locals.find((v) => v.name === 'r1')!;
+    expect(referenceNote(at(22))).toBe('empréstimo & de numeros até a linha 22');
+    expect(isExpired(at(23))).toBe(true);
+    expect(referenceNote(at(23))).toBe('empréstimo de numeros encerrado: último uso na linha 22');
+  });
+
+  it('referência encerrada mas intacta continua com o ponteiro; invalidada, não', () => {
+    const r1 = (line: number) => t.steps.find((s) => s.line === line)!.frames[0].locals.find((v) => v.name === 'r1')!;
+    expect((r1(23).layout?.segments ?? []).some((s) => s.points_to)).toBe(true);
+    expect(referenceNote(r1(25))).toBe('empréstimo de numeros encerrado; numeros mudou na linha 24');
+  });
+
+  it('referência encerrada não segue o ponteiro (o Vec realocou no push)', () => {
+    const step = t.steps.find((s) => s.line === 28)!;
+    const ultimo = step.frames[0].locals.find((v) => v.name === 'ultimo')!;
+    expect(isExpired(ultimo)).toBe(true);
+    expect((ultimo.layout?.segments ?? []).some((s) => s.points_to)).toBe(false);
+  });
+
+  it('dentro da função, a variável de quem chamou aparece emprestada para ela', () => {
+    expect(borrowNote(numerosAt(14, 'dobrar'))).toBe('emprestada com &mut para dobrar(): bloqueada');
+    expect(borrowNote(numerosAt(4, 'maior'))).toBe('emprestada com & para maior(): só leitura');
   });
 });

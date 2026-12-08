@@ -446,6 +446,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -663,6 +672,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -887,6 +905,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": true
       }
      ]
@@ -1573,6 +1600,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -1875,6 +1911,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -2211,6 +2256,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -2547,6 +2601,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -2949,6 +3012,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -3351,6 +3423,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -3753,6 +3834,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -4139,6 +4229,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -5077,6 +5176,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -5463,6 +5571,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -5883,6 +6000,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -6303,6 +6429,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -6789,6 +6924,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -7275,6 +7419,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -7761,6 +7914,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]
@@ -8231,6 +8393,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "inserir()",
+         "mut": true,
+         "line": 30,
+         "field": null,
+         "until": 30
+        }
+       ],
        "changed": false
       }
      ]

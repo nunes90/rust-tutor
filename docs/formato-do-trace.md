@@ -1,6 +1,6 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 4: a 3 mais o arquivo de cada passo, para projetos Cargo com vários arquivos.
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 4: a 3 mais o arquivo de cada passo, para projetos Cargo com vários arquivos, e os empréstimos (campos novos e opcionais, sem mudar os antigos).
 
 ## Versão 1 (fase 1): stack e layout
 
@@ -203,3 +203,27 @@ Em cada variável, quando a análise da MIR funcionou:
 ```
 
 O estado vale para o passo: `line` é onde aconteceu o evento. Uma variável movida ou liberada não tem `points_to` nos ponteiros, porque eles podem apontar para memória já liberada.
+
+### Empréstimos (`&` e `&mut`)
+
+Vêm do borrow checker (`tracer/borrows.py`, MIR da etapa `nll`): a região de cada empréstimo é o conjunto de linhas em que ele vale, pelo NLL, terminando no último uso da referência. No topo, `ownership.borrows` diz se a análise funcionou (`borrows_reason` explica quando não).
+
+Na variável dona, os empréstimos ativos no passo:
+
+```jsonc
+"borrowed": [
+  { "holder": "r1", "mut": false, "line": 20, "until": 22, "field": null },
+  { "holder": "push()", "mut": true, "line": 27, "until": 27, "field": null, "reserved": true }
+]
+```
+
+`holder` é a variável que recebeu a referência ou, se ela foi direto para uma chamada, a função (`"dobrar()"`), seguindo conversões como `Index::index` e `Deref`. `field` são os índices do campo emprestado. `reserved`: um `&mut` para uma chamada que ainda não começou (o empréstimo em duas fases do Rust, como em `v.push(f())` durante `f`).
+
+Na variável que segura a referência:
+
+```jsonc
+"reference": { "of": "numeros", "mut": false, "field": null, "line": 20, "until": 22,
+               "active": false, "invalidated": true, "changed_at": 24 }
+```
+
+`active` false: o último uso já passou; a variável existe, mas não pode mais ser usada. `invalidated`: depois disso, o dono foi emprestado com `&mut`, reatribuído, movido ou liberado (na linha `changed_at`), então o endereço pode não valer mais (um `push` pode ter realocado o buffer). Uma referência invalidada não tem `points_to`; uma só encerrada, sim.

@@ -58,6 +58,36 @@ export interface Ownership {
   field?: number;
 }
 
+/** Um empréstimo ativo da variável neste passo (borrow checker, NLL). */
+export interface Loan {
+  /** Quem segura a referência: uma variável ("r") ou a função que a recebeu ("push()"). */
+  holder: string;
+  mut: boolean;
+  /** Linha do empréstimo. */
+  line: number;
+  /** Última linha em que o empréstimo vale. */
+  until: number;
+  /** Campo emprestado (índices), quando não é a variável inteira. */
+  field: number[] | null;
+  /** `&mut` reservado para uma chamada que ainda não começou (empréstimo em duas fases). */
+  reserved?: boolean;
+}
+
+/** O empréstimo que uma variável de referência segura (ela é o `r` de `let r = &x`). */
+export interface HeldReference {
+  of: string;
+  mut: boolean;
+  field: number[] | null;
+  line: number;
+  until: number;
+  /** false: o último uso já passou (NLL); a variável existe, mas não pode mais ser usada. */
+  active: boolean;
+  /** O dono mudou depois (&mut, reatribuição, move, drop): o endereço pode não valer mais. */
+  invalidated?: boolean;
+  /** Linha em que o dono mudou. */
+  changed_at?: number;
+}
+
 export interface Variable extends Block {
   name: string;
   is_arg: boolean;
@@ -66,6 +96,8 @@ export interface Variable extends Block {
   changed?: boolean;
   error?: string;
   ownership?: Ownership;
+  borrowed?: Loan[];
+  reference?: HeldReference;
 }
 
 export interface HeapObject extends Block {
@@ -128,7 +160,7 @@ export interface Trace {
   signal?: string | null;
   compile_errors: CompileError[];
   warnings?: CompileError[];
-  ownership?: { available: boolean; reason?: string };
+  ownership?: { available: boolean; reason?: string; borrows?: boolean; borrows_reason?: string };
   steps: Step[];
   stdout: string;
   stderr: string;

@@ -1,6 +1,6 @@
 // Transformar bytes e caminhos do trace em texto legível.
 
-import type { Block, EnumInfo, HeapObject, Segment, Variable } from './types';
+import type { Block, EnumInfo, HeapObject, Loan, Segment, Variable } from './types';
 
 /** "ff 00 ?? 7f" → [255, 0, null, 127] */
 export function parseBytes(text: string | undefined): (number | null)[] {
@@ -358,6 +358,62 @@ export function ownershipNote(v: Variable): string | null {
   if (o.state === 'moved') return `movida para ${o.to ?? 'outro dono'}${where}`;
   if (o.state === 'partially_moved') return `campo ${o.field ?? '?'} movido${where}`;
   return `liberada${where}`;
+}
+
+/** Tipo do empréstimo mais forte em vigor: um `&mut` ativo bloqueia; `&` deixa ler. */
+export function borrowKind(v: Variable): 'mut' | 'shared' | 'reserved' | null {
+  const list = v.borrowed ?? [];
+  if (list.some((b) => b.mut && !b.reserved)) return 'mut';
+  if (list.some((b) => !b.mut)) return 'shared';
+  return list.length ? 'reserved' : null;
+}
+
+function joinNames(names: string[]): string {
+  return names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} e ${names.at(-1)}`;
+}
+
+/** Frase curta sobre os empréstimos ativos; `null` se a variável não está emprestada. */
+export function borrowNote(v: Variable): string | null {
+  const list = v.borrowed ?? [];
+  const kind = borrowKind(v);
+  if (!kind) return null;
+  const what = (b: Loan) => (b.field ? `campo ${b.field.join('.')} ` : '');
+  // Uma chamada segura o empréstimo só durante ela; uma variável, até o último uso.
+  const until = (bs: Loan[]) => {
+    const vars = bs.filter((b) => !b.holder.endsWith('()'));
+    return vars.length ? ` até a linha ${Math.max(...vars.map((b) => b.until))}` : '';
+  };
+  if (kind === 'mut') {
+    const b = list.find((x) => x.mut && !x.reserved)!;
+    return `${what(b)}emprestada com &mut para ${b.holder}: bloqueada${until([b])}`;
+  }
+  if (kind === 'shared') {
+    const shared = list.filter((b) => !b.mut);
+    const field = shared.every((b) => b.field) ? what(shared[0]) : '';
+    return `${field}emprestada com & para ${joinNames(shared.map((b) => b.holder))}: só leitura${until(shared)}`;
+  }
+  return `&mut reservado para ${list[0].holder}`;
+}
+
+/** Frase sobre a referência que a variável segura; `null` se ela não é uma referência emprestada. */
+export function referenceNote(v: Variable): string | null {
+  const r = v.reference;
+  if (!r) return null;
+  const kind = r.mut ? '&mut' : '&';
+  const of = r.field ? `${r.of}.${r.field.join('.')}` : r.of;
+  if (r.invalidated) return `empréstimo de ${of} encerrado; ${r.of} mudou na linha ${r.changed_at}`;
+  if (!r.active) return `empréstimo de ${of} encerrado: último uso na linha ${r.until}`;
+  return `empréstimo ${kind} de ${of} até a linha ${r.until}`;
+}
+
+/** Referência cujo empréstimo acabou: os bytes ainda apontam, mas ela não pode ser usada. */
+export function isExpired(v: Variable): boolean {
+  return v.reference?.active === false;
+}
+
+/** Referência encerrada e invalidada: o dono mudou depois, o endereço pode não valer (sem seta). */
+export function isInvalidated(v: Variable): boolean {
+  return v.reference?.invalidated === true;
 }
 
 /** Variável cujo valor já não pertence a ela: não tem seta, aparece esmaecida. */

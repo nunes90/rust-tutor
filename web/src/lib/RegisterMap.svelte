@@ -15,6 +15,11 @@
 
   const bytes = $derived(parseBytes(block.bytes).slice(0, MAX_BYTES));
   const owner = $derived((block as Variable).ownership);
+  const loans = $derived((block as Variable).borrowed ?? []);
+  const activeMut = $derived(loans.find((b) => b.mut && !b.reserved));
+  const shared = $derived(loans.filter((b) => !b.mut));
+  const reserved = $derived(loans.find((b) => b.reserved));
+  const reference = $derived((block as Variable).reference);
   const segments = $derived((block.layout?.segments ?? []).filter((s) => s.size > 0));
   const enums = $derived(block.layout?.enums ?? []);
   // Campos onde mora o nicho de algum enum (quando essa variante está ativa, o campo é dado de verdade).
@@ -123,6 +128,36 @@
     <p class="owner-note">O campo {owner.field} foi movido na linha {owner.line}. Os outros campos ainda podem ser usados; o valor inteiro, não.</p>
   {:else if owner?.state === 'dropped'}
     <p class="owner-note">O valor foi liberado na linha {owner.line}. Os bytes são o que sobrou na memória.</p>
+  {/if}
+
+  {#if activeMut}
+    <p class="owner-note">
+      <span class="mono">{title}</span> está emprestada com <span class="mono">&amp;mut</span> para <span class="mono">{activeMut.holder}</span>
+      {#if activeMut.field}(só o campo {activeMut.field.join('.')}){/if}.
+      Enquanto o empréstimo vale{#if !activeMut.holder.endsWith('()')}{' '}(até a linha {activeMut.until}, o último uso de <span class="mono">{activeMut.holder}</span>){/if},
+      só {activeMut.holder} pode ler ou mudar estes bytes: <span class="mono">{title}</span> não pode ser lida, modificada nem movida.
+    </p>
+  {:else if shared.length}
+    <p class="owner-note">
+      <span class="mono">{title}</span> está emprestada com <span class="mono">&amp;</span> para {shared.map((b) => b.holder).join(', ')}.
+      Várias referências compartilhadas podem existir ao mesmo tempo; enquanto valem, ninguém pode modificar nem mover o valor, só ler.
+    </p>
+  {:else if reserved}
+    <p class="owner-note">
+      <span class="mono">{reserved.holder}</span> já reservou um <span class="mono">&amp;mut</span> de <span class="mono">{title}</span>, mas a chamada ainda não começou:
+      os argumentos estão sendo calculados. É o empréstimo em duas fases do Rust; até a chamada, o valor ainda pode ser lido.
+    </p>
+  {:else if reference && !reference.active}
+    <p class="owner-note">
+      O empréstimo de <span class="mono">{reference.of}</span> acabou na linha {reference.until}, o último uso de <span class="mono">{title}</span>:
+      o borrow checker encerra um empréstimo no último uso, não no fim do bloco. A variável ainda existe e os bytes guardam o endereço,
+      mas o compilador não deixa mais usá-la.
+      {#if reference.invalidated}
+        Na linha {reference.changed_at}, <span class="mono">{reference.of}</span> mudou (um <span class="mono">&amp;mut</span>, uma
+        atribuição, um move ou um drop), então o endereço pode nem valer mais: um <span class="mono">push</span>, por exemplo, pode
+        realocar o buffer. Por isso a seta some.
+      {/if}
+    </p>
   {/if}
 
   {#each enums as e (e.path)}

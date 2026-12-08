@@ -649,6 +649,8 @@
         {/if}
         {#if trace.ownership && !trace.ownership.available}
           <div class="message" role="status">Move e drop não estão disponíveis neste trace ({trace.ownership.reason ?? 'análise da MIR desligada'}).</div>
+        {:else if trace.ownership?.borrows === false}
+          <div class="message" role="status">Os empréstimos não estão disponíveis neste trace ({trace.ownership.borrows_reason ?? 'o borrow checker não respondeu'}).</div>
         {/if}
 
         <div class="summary" aria-label="Resumo do passo">

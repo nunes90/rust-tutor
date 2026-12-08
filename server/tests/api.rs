@@ -509,3 +509,37 @@ async fn executa_um_projeto() {
     assert_eq!(r["run"]["stdout"], "Ana saiu; total era 50\n");
     assert_eq!(r["run"]["exit_code"], 0);
 }
+
+#[tokio::test]
+async fn trace_mostra_emprestimos_ate_o_ultimo_uso() {
+    let (_, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": example("12_emprestimos") })),
+    )
+    .await;
+    assert_eq!(t["ownership"]["borrows"], true, "{}", t["ownership"]);
+    let steps = t["steps"].as_array().unwrap();
+    let numeros_at = |line: u64| {
+        let step = steps.iter().find(|s| s["line"] == line).unwrap();
+        step["frames"][0]["locals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|v| v["name"] == "numeros")
+            .unwrap()
+            .clone()
+    };
+    let at_22 = numeros_at(22);
+    let holders: Vec<&str> = at_22["borrowed"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|b| b["holder"].as_str().unwrap())
+        .collect();
+    assert_eq!(holders, ["r1", "r2"]);
+    // NLL: depois do último uso de r1 e r2, numeros está livre de novo
+    assert!(numeros_at(23).get("borrowed").is_none());
+    assert_eq!(numeros_at(26)["borrowed"][0]["mut"], true);
+}

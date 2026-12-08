@@ -13,8 +13,9 @@ Variáveis de ambiente:
                   (caminho relativo à raiz). Com ela, RT_SOURCE não é usado.
     RT_CARGO_BIN  projeto Cargo: binário analisado (para a MIR do ownership)
     RT_MIR_TARGET projeto Cargo: diretório de build usado só para a MIR
-    RT_OWNERSHIP_FILE  análise de ownership já feita (JSON de `ownership.py --cargo`);
-                  um arquivo `{"error": "..."}` diz por que ela não está disponível
+    RT_OWNERSHIP_FILE  análise de ownership já feita (JSON de `ownership.py --cargo`:
+                  `{"functions", "borrows_error"}`); um arquivo `{"error": "..."}` diz
+                  por que ela não está disponível
     RT_OUT        caminho do JSON de saída
     RT_STDOUT     arquivo que recebe a saída padrão do programa
     RT_STDERR     arquivo que recebe a saída de erro (mensagem de panic)
@@ -44,6 +45,7 @@ import gdb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from heap import HeapStep, Mappings, Registry, attach_pointers  # noqa: E402
 from layout import describe_layout  # noqa: E402
+import borrows  # noqa: E402
 import ownership  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
@@ -231,7 +233,7 @@ def skip_to_body():
             gdb.execute("finish", to_string=True)
 
 
-def collect_locals(frame, current_line, heap):
+def collect_locals(frame, current_line, heap, callee=None):
     """Variáveis visíveis na linha atual, da mais interna para a mais externa.
 
     Sobe pelos blocos léxicos até o bloco da função. Com sombreamento, vale a
@@ -256,13 +258,23 @@ def collect_locals(frame, current_line, heap):
                 continue
             seen.add(sym.name)
             state = ownership_state(frame, sym)
+            loans = active_loans(frame, sym, current_line, callee)
+            reference = held_reference(frame, sym, current_line)
             # Variável movida ou liberada: o ponteiro dela pode apontar para memória já
             # liberada (ex.: a String que consome() destruiu). Seguir mostraria lixo
             # como se fosse um valor válido, então os ponteiros dela não são seguidos.
+            # O mesmo vale para uma referência cujo empréstimo acabou e foi invalidado: o
+            # dono mudou depois do último uso (`ultimo` depois de `numeros.push`, que
+            # pode ter realocado o buffer).
             gone = state is not None and state["state"] in ("moved", "dropped")
+            gone = gone or (reference is not None and reference.get("invalidated", False))
             entry = describe_var(frame, sym, heap, follow=not gone)
             if state is not None:
                 entry["ownership"] = state
+            if loans:
+                entry["borrowed"] = loans
+            if reference:
+                entry["reference"] = reference
             result.append(entry)
         if block.function is not None:
             break
@@ -278,6 +290,36 @@ def ownership_state(frame, sym):
         if var["name"] == sym.name and var["decl_line"] == sym.line and var.get("file") == file:
             return ownership.state_at(var["events"], executed_lines(frame))
     return None
+
+
+def active_loans(frame, sym, current_line, callee=None):
+    """Empréstimos ativos da variável neste passo (borrows.py), ou [] se não há."""
+    fn = (frame.name() or "").split("::")[-1]
+    file = frame_file(frame)
+    loans = [loan for loan in ownership_info.get(fn, {}).get("loans", [])
+             if loan["owner"] == sym.name and loan["owner_decl_line"] == sym.line and loan.get("file") == file]
+    if not loans:
+        return []
+    return borrows.state_at(loans, executed_lines(frame), current_line, callee)
+
+
+def held_reference(frame, sym, current_line):
+    """Empréstimo que esta variável segura (ela é a referência), ativo ou já encerrado."""
+    fn = (frame.name() or "").split("::")[-1]
+    file = frame_file(frame)
+    info = ownership_info.get(fn, {})
+    loans = [loan for loan in info.get("loans", []) if loan.get("file") == file]
+    if not loans:
+        return None
+    reference = borrows.reference_at(loans, sym.name, executed_lines(frame), current_line)
+    if reference is None or reference["active"]:
+        return reference
+    # Com os eventos do dono (reatribuição, move, drop), refaz a conta da invalidação.
+    held = next((l for l in loans if l["holder"] == sym.name and l["line"] == reference["line"]), None)
+    owner = next((v for v in info.get("vars", []) if held and v["name"] == held["owner"]
+                  and v["decl_line"] == held["owner_decl_line"] and v.get("file") == file), None)
+    return borrows.reference_at(loans, sym.name, executed_lines(frame), current_line,
+                                owner["events"] if owner else None)
 
 
 def describe_var(frame, sym, heap, follow=True):
@@ -320,10 +362,13 @@ def snapshot():
         frame = frame.older()
     update_frame_history(user_frames)
     frames = []
-    for frame in user_frames:
+    for i, frame in enumerate(user_frames):
         sal = frame.find_sal()
+        # Função do usuário que este frame chamou (o frame logo acima), para os
+        # empréstimos reservados (ver borrows.state_at).
+        callee = (user_frames[i - 1].name() or "").split("::")[-1] if i > 0 else None
         frames.append({"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
-                       "locals": collect_locals(frame, sal.line, heap)})
+                       "locals": collect_locals(frame, sal.line, heap, callee)})
     heap.finish([v.get("layout") for f in frames for v in f["locals"]])
     objects = heap.object_list()
     resolve_stack_pointers(frames, objects)
@@ -432,17 +477,31 @@ def main():
     ownership_status = {"available": False}
     if OWNERSHIP_ON:
         try:
+            borrows_error = None
             if OWNERSHIP_FILE:
                 with open(OWNERSHIP_FILE, encoding="utf-8") as fh:
                     loaded = json.load(fh)
                 if isinstance(loaded, dict) and isinstance(loaded.get("error"), str):
                     raise RuntimeError(loaded["error"])
-                ownership_info = loaded
+                ownership_info = loaded["functions"]
+                borrows_error = loaded.get("borrows_error")
             elif SOURCE_ROOT is None:
                 ownership_info = ownership.analyze(os.environ["RT_SOURCE"], CRATE, EDITION)
+                try:
+                    ownership_info = ownership.merge(
+                        ownership_info, borrows.analyze(os.environ["RT_SOURCE"], CRATE, EDITION))
+                except Exception as exc:  # empréstimos são opcionais: move e drop seguem
+                    borrows_error = str(exc)[:300]
             else:
                 ownership_info = ownership.analyze_cargo(SOURCE_ROOT, CARGO_BIN, MIR_TARGET)
-            ownership_status = {"available": True}
+                try:
+                    ownership_info = ownership.merge(ownership_info, ownership.cargo_dump(
+                        SOURCE_ROOT, CARGO_BIN, MIR_TARGET, borrows.FLAGS, borrows.read_dump))
+                except Exception as exc:
+                    borrows_error = str(exc)[:300]
+            ownership_status = {"available": True, "borrows": borrows_error is None}
+            if borrows_error:
+                ownership_status["borrows_reason"] = borrows_error
         except Exception as exc:  # a análise é opcional: o trace segue sem ela
             ownership_status = {"available": False, "reason": str(exc)[:300]}
     gdb.execute("set pagination off")

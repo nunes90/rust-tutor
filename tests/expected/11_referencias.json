@@ -262,6 +262,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "mover()",
+         "mut": true,
+         "line": 15,
+         "field": null,
+         "until": 15
+        }
+       ],
        "changed": false
       }
      ]
@@ -448,6 +457,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "mover()",
+         "mut": true,
+         "line": 15,
+         "field": null,
+         "until": 15
+        }
+       ],
        "changed": false
       }
      ]
@@ -676,6 +694,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": true
       },
       {
@@ -721,6 +748,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -862,6 +898,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -907,6 +952,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -1081,6 +1135,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -1126,6 +1189,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -1360,6 +1432,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -1405,6 +1486,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -1665,6 +1755,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -1710,6 +1809,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -1891,6 +1999,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 23,
+        "active": true,
+        "invalidated": false
        },
        "changed": true
       },
@@ -2050,6 +2167,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -2095,6 +2221,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -2355,6 +2497,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -2400,6 +2551,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -2582,6 +2749,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 23,
+        "active": true,
+        "invalidated": false
+       },
        "changed": true
       },
       {
@@ -2740,6 +2916,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -2785,6 +2970,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -3045,6 +3246,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -3090,6 +3300,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -3272,6 +3498,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 23,
+        "active": true,
+        "invalidated": false
+       },
        "changed": true
       },
       {
@@ -3430,6 +3665,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -3475,6 +3719,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -3735,6 +3995,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -3780,6 +4049,22 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        },
+        {
+         "holder": "iter",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 23
+        }
+       ],
        "changed": false
       }
      ]
@@ -4040,6 +4325,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": true,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -4085,6 +4379,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "segundo",
+         "mut": false,
+         "line": 16,
+         "field": null,
+         "until": 24
+        }
+       ],
        "changed": false
       }
      ]
@@ -4252,6 +4555,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "pontos",
+        "mut": false,
+        "field": null,
+        "line": 16,
+        "until": 24,
+        "active": false,
+        "invalidated": false
        },
        "changed": false
       },

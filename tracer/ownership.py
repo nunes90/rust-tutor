@@ -72,6 +72,16 @@ def analyze_cargo(root, bin_name, target_dir, env=None, timeout=300):
     opções -Z mudam a impressão digital do build: no `target/` normal, elas
     obrigariam a recompilar tudo a cada alternância.
     """
+    flags = ["-Zdump-mir=ElaborateDrops", "-Zmir-include-spans=on"]
+    return cargo_dump(root, bin_name, target_dir, flags, read_dump, env, timeout)
+
+
+def cargo_dump(root, bin_name, target_dir, flags, reader, env=None, timeout=300):
+    """Roda `cargo rustc --bin X -- <flags> -Zdump-mir-dir=...` e lê o dump com `reader`.
+
+    `reader(diretório, crate, match)`; `match` converte o caminho de um span na
+    chave do arquivo (relativa à raiz) ou None, fora do projeto.
+    """
     root = os.path.abspath(root)
     crate = bin_name.replace("-", "_")
 
@@ -93,12 +103,19 @@ def analyze_cargo(root, bin_name, target_dir, env=None, timeout=300):
     subprocess.run(["cargo", "clean", "--quiet", "-p", package], cwd=root, env=full_env,
                    capture_output=True, text=True, timeout=timeout)
     with tempfile.TemporaryDirectory(prefix="rust-tutor-mir-") as tmp:
-        cmd = ["cargo", "rustc", "--quiet", "--bin", bin_name, "--",
-               "-Zdump-mir=ElaborateDrops", f"-Zdump-mir-dir={tmp}", "-Zmir-include-spans=on"]
+        cmd = ["cargo", "rustc", "--quiet", "--bin", bin_name, "--", *flags, f"-Zdump-mir-dir={tmp}"]
         result = subprocess.run(cmd, cwd=root, env=full_env, capture_output=True, text=True, timeout=timeout)
         if result.returncode != 0:
             raise RuntimeError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "cargo falhou")
-        return read_dump(tmp, crate, match)
+        return reader(tmp, crate, match)
+
+
+def merge(functions, loans):
+    """Junta {função: {"vars"}} e {função: {"loans"}} num só dicionário."""
+    merged = {fn: dict(data) for fn, data in functions.items()}
+    for fn, data in loans.items():
+        merged.setdefault(fn, {"vars": []})["loans"] = data["loans"]
+    return merged
 
 
 def package_of_bin(root, bin_name, env, timeout):
@@ -256,7 +273,15 @@ if __name__ == "__main__":
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
             print(str(exc), file=sys.stderr)
             sys.exit(1)
-        print(json.dumps(result, ensure_ascii=False))
+        # Empréstimos: outra compilação (ver borrows.py). Se falhar, move e drop seguem.
+        import borrows
+        borrows_error = None
+        try:
+            result = merge(result, cargo_dump(sys.argv[2], sys.argv[3], target, borrows.FLAGS,
+                                              borrows.read_dump))
+        except (RuntimeError, OSError, subprocess.TimeoutExpired) as exc:
+            borrows_error = str(exc)[:300]
+        print(json.dumps({"functions": result, "borrows_error": borrows_error}, ensure_ascii=False))
         sys.exit(0)
     path = sys.argv[1]
     crate = sys.argv[2] if len(sys.argv) > 2 else os.path.splitext(os.path.basename(path))[0]

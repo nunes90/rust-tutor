@@ -2,7 +2,7 @@
   // Aba Memória: a stack (frames de main para baixo) à esquerda, o heap à direita, e
   // setas de cada ponteiro até o destino. Clicar num valor mostra os bytes dele.
   import { tick } from 'svelte';
-  import { describe, heapById, isGone, objectRows, ownershipNote, pointedPart, shortType, shortenPath } from './format';
+  import { borrowKind, borrowNote, describe, heapById, isExpired, isGone, isInvalidated, referenceNote, objectRows, ownershipNote, pointedPart, shortType, shortenPath } from './format';
   import type { HeapObject, PointsTo, Segment, Step, Variable } from './types';
 
   interface Props {
@@ -15,7 +15,7 @@
   let { step, selected, onselect, showFiles = false }: Props = $props();
 
   let container: HTMLDivElement;
-  let arrows = $state<{ d: string; key: string; target: string; dashed: boolean }[]>([]);
+  let arrows = $state<{ d: string; key: string; target: string; dashed: boolean; faded: boolean }[]>([]);
   let size = $state({ w: 0, h: 0 });
 
   const heap = $derived(heapById(step?.heap ?? []));
@@ -102,7 +102,7 @@
         const bend = Math.max(x1, x2) + 36;
         d = `M${x1},${y1} C${bend},${y1} ${bend},${y2} ${x2},${y2}`;
       }
-      out.push({ d, key: a.dataset.from!, target: a.dataset.to!, dashed: a.dataset.kind === 'stack' });
+      out.push({ d, key: a.dataset.from!, target: a.dataset.to!, dashed: a.dataset.kind === 'stack', faded: a.dataset.faded === '1' });
     }
     arrows = out;
     size = { w: container.scrollWidth, h: container.scrollHeight };
@@ -130,7 +130,7 @@
       </marker>
     </defs>
     {#each arrows as a, i (i)}
-      <path d={a.d} class:dashed={a.dashed} class:hot={selected === a.target.split('/')[0] || selected?.startsWith(a.key.split('#')[0])} marker-end="url(#head)" />
+      <path d={a.d} class:dashed={a.dashed} class:faded={a.faded} class:hot={selected === a.target.split('/')[0] || selected?.startsWith(a.key.split('#')[0])} marker-end="url(#head)" />
     {/each}
   </svg>
 
@@ -154,6 +154,9 @@
             <button
               class="var"
               class:gone={isGone(v)}
+              class:expired={isExpired(v)}
+              class:lent-mut={borrowKind(v) === 'mut'}
+              class:lent={borrowKind(v) === 'shared'}
               class:changed={v.changed}
               class:selected={selected === key}
               data-key={key}
@@ -161,12 +164,14 @@
               title="{shortType(v.type)}, {v.size} bytes"
             >
               <span class="name mono">{v.name}</span>
-              <span class="value mono">{v.error ? 'erro de leitura' : isGone(v) ? '—' : describe(v, heap, true)}</span>
+              <span class="value mono">{v.error ? 'erro de leitura' : isGone(v) || isInvalidated(v) ? '—' : describe(v, heap, true)}</span>
               {#if ownershipNote(v)}<span class="note owner">{ownershipNote(v)}</span>
+              {:else if borrowNote(v)}<span class="note loan" class:reserved={borrowKind(v) === 'reserved'}>{borrowNote(v)}</span>
+              {:else if referenceNote(v)}<span class="note" class:loan={!isExpired(v)}>{referenceNote(v)}</span>
               {:else if emptyNote(v)}<span class="note">{emptyNote(v)}</span>{/if}
               <span class="anchors">
                 {#each isGone(v) ? [] : pointerSegments(v) as s (s.offset)}
-                  <span class="anchor" data-from="{key}#{s.offset}" data-to={targetKey(s.points_to)} data-kind={s.points_to?.kind} title="{shortenPath(s.path) || 'ponteiro'} aponta para cá"></span>
+                  <span class="anchor" data-from="{key}#{s.offset}" data-to={targetKey(s.points_to)} data-kind={s.points_to?.kind} data-faded={isExpired(v) ? '1' : undefined} title="{shortenPath(s.path) || 'ponteiro'} aponta para cá"></span>
                 {/each}
               </span>
             </button>
@@ -231,6 +236,10 @@
   }
   .arrows path.dashed {
     stroke-dasharray: 4 3;
+  }
+  /* referência com o empréstimo encerrado: o endereço ainda está lá, mas não vale mais usar */
+  .arrows path.faded {
+    opacity: 0.25;
   }
   .arrows path.hot {
     stroke-width: 2.5;
@@ -320,6 +329,25 @@
   .note.owner {
     color: var(--ink);
     font-style: italic;
+  }
+  /* referência com o empréstimo encerrado: existe, mas o compilador não deixa usar */
+  .var.expired .name,
+  .var.expired .value {
+    color: var(--ink-soft);
+  }
+  /* emprestada: & deixa ler (borda simples); &mut bloqueia a dona (borda tracejada) */
+  .var.lent {
+    box-shadow: inset 3px 0 0 var(--oxide);
+  }
+  .var.lent-mut {
+    box-shadow: inset 3px 0 0 var(--danger);
+    background-image: repeating-linear-gradient(135deg, transparent 0 7px, var(--rule-soft) 7px 8px);
+  }
+  .note.loan {
+    color: var(--ink);
+  }
+  .note.loan.reserved {
+    color: var(--ink-soft);
   }
   .value {
     word-break: break-word;

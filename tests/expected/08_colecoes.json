@@ -1551,6 +1551,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 11,
+        "active": false,
+        "invalidated": false
+       },
        "changed": true
       },
       {
@@ -1989,6 +1998,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "v",
+        "mut": false,
+        "field": null,
+        "line": 13,
+        "until": 13,
+        "active": false,
+        "invalidated": false
+       },
        "changed": true
       },
       {
@@ -2060,6 +2078,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 11,
+        "active": false,
+        "invalidated": false
        },
        "changed": false
       },
@@ -2561,6 +2588,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "v",
+        "mut": false,
+        "field": null,
+        "line": 13,
+        "until": 13,
+        "active": false,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -2632,6 +2668,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 11,
+        "active": false,
+        "invalidated": false
        },
        "changed": false
       },
@@ -3234,6 +3279,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "v",
+        "mut": false,
+        "field": null,
+        "line": 13,
+        "until": 13,
+        "active": false,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -3305,6 +3359,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 11,
+        "active": false,
+        "invalidated": false
        },
        "changed": false
       },
@@ -3928,6 +3991,15 @@
        "ownership": {
         "state": "live"
        },
+       "reference": {
+        "of": "v",
+        "mut": false,
+        "field": null,
+        "line": 13,
+        "until": 13,
+        "active": false,
+        "invalidated": false
+       },
        "changed": false
       },
       {
@@ -3999,6 +4071,15 @@
        },
        "ownership": {
         "state": "live"
+       },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 11,
+        "active": false,
+        "invalidated": false
        },
        "changed": false
       },

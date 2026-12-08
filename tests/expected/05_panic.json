@@ -349,6 +349,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "pegar()",
+         "mut": false,
+         "line": 11,
+         "field": null,
+         "until": 11
+        }
+       ],
        "changed": false
       }
      ]
@@ -520,6 +529,15 @@
        "ownership": {
         "state": "live"
        },
+       "borrowed": [
+        {
+         "holder": "pegar()",
+         "mut": false,
+         "line": 11,
+         "field": null,
+         "until": 11
+        }
+       ],
        "changed": false
       }
      ]

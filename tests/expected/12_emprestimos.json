@@ -1,0 +1,7498 @@
+{
+ "version": 4,
+ "source": "12_emprestimos.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "3 3\n[6, 2, 12, 9]\n",
+ "steps": [
+  {
+   "file": "12_emprestimos.rs",
+   "line": 19,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 19,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 20,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 20,
+     "locals": [
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "r1",
+         "mut": false,
+         "line": 20,
+         "field": null,
+         "until": 22
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "r1",
+         "mut": false,
+         "line": 20,
+         "field": null,
+         "until": 22
+        },
+        {
+         "holder": "r2",
+         "mut": false,
+         "line": 21,
+         "field": null,
+         "until": 22
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 23,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 3,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 3,
+     "locals": [
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 4,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 4,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 5,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "core::slice::iter::Iter<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 4,
+           "size": 4
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 4,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 4,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 5,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "core::slice::iter::Iter<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 4
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 4,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 4,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 5,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "core::slice::iter::Iter<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 6,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 6,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "core::slice::iter::Iter<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 5,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "core::slice::iter::Iter<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::Iter<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 4,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 4,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 9,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 9,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 10,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::maior",
+     "file": "12_emprestimos.rs",
+     "line": 10,
+     "locals": [
+      {
+       "name": "a",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 23,
+     "locals": [
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "maior()",
+         "mut": false,
+         "line": 23,
+         "field": null,
+         "until": 23
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 24,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A10",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "core::slice::iter::IterMut<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::IterMut<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&mut i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 4,
+           "size": 4
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "03 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A10",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 4,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "core::slice::iter::IterMut<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::IterMut<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&mut i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 4
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 01 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A10",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "iter",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "core::slice::iter::IterMut<i32>",
+       "size": 16,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::slice::iter::IterMut<i32> {ptr: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, end_or_len: 0x?, _marker: core::marker::PhantomData<&mut i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         },
+         {
+          "path": "end_or_len",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 12,
+           "size": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 04 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 08 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 16,
+   "depth": 2,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::dobrar",
+     "file": "12_emprestimos.rs",
+     "line": 16,
+     "locals": [
+      {
+       "name": "v",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "numeros",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "dobrar()",
+         "mut": true,
+         "line": 24,
+         "field": null,
+         "until": 24
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 08 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 08 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "ultimo",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": true,
+        "field": null,
+        "line": 25,
+        "until": 26,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "ultimo",
+         "mut": true,
+         "line": 25,
+         "field": null,
+         "until": 26
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 08 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "ultimo",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 8,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": true,
+        "field": null,
+        "line": 25,
+        "until": 26,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "06 00 00 00 02 00 00 00 0c 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 4,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "ultimo",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A11",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": true,
+        "field": null,
+        "line": 25,
+        "until": 26,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 27
+       },
+       "changed": false
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 23,
+       "type": "i32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r2",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 21,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "r1",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::vec::Vec<i32, alloc::alloc::Global>",
+          "pointer": true
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 20,
+        "until": 22,
+        "active": false,
+        "invalidated": true,
+        "changed_at": 24
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 19,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 04 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "06 00 00 00 02 00 00 00 0c 00 00 00 09 00 00 00",
+     "collection": "Vec",
+     "len": 4,
+     "capacity": 6,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "12_emprestimos.rs",
+   "line": 29,
+   "depth": 1,
+   "stdout_len": 18,
+   "frames": [
+    {
+     "function": "ex_12_emprestimos::main",
+     "file": "12_emprestimos.rs",
+     "line": 29,
+     "locals": []
+    }
+   ],
+   "heap": []
+  }
+ ]
+}
