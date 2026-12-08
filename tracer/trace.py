@@ -117,8 +117,41 @@ def frame_file(frame):
     return file_key(frame.find_sal().symtab)
 
 
+_source_lines = {}
+_derived = {}
+
+
+def is_derived(fn_symbol):
+    """Função gerada por um `#[derive(...)]` (clone, eq, fmt de Debug...).
+
+    O compilador a coloca no crate do usuário, com as linhas da struct, mas o
+    usuário não a escreveu: entrar nela seria ruído. A linha da declaração dela é
+    a do atributo `derive`.
+    """
+    if fn_symbol is None or fn_symbol.symtab is None:
+        return False
+    key = (fn_symbol.symtab.filename, fn_symbol.line)
+    if key not in _derived:
+        path = fn_symbol.symtab.fullname()
+        if path not in _source_lines:
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    _source_lines[path] = fh.read().splitlines()
+            except OSError:
+                _source_lines[path] = []
+        lines = _source_lines[path]
+        text = lines[fn_symbol.line - 1] if 0 < fn_symbol.line <= len(lines) else ""
+        _derived[key] = "derive(" in text
+    return _derived[key]
+
+
 def is_user_frame(frame):
-    return frame_file(frame) is not None
+    if frame_file(frame) is None:
+        return False
+    try:
+        return not is_derived(frame.function())
+    except RuntimeError:
+        return True
 
 
 def count_user_frames():
@@ -244,6 +277,9 @@ def collect_locals(frame, current_line, heap, callee=None):
     Argumentos entram sempre: já têm valor quando a função começa.
     """
     started = bool(executed_lines(frame))
+    # Numa closure, as variáveis capturadas valem desde o começo, como argumentos.
+    captures = {c["name"]: c for c in ownership_info.get(ownership.function_key(frame.name()), {})
+                .get("captures", [])}
     seen = set()
     result = []
     try:
@@ -254,7 +290,8 @@ def collect_locals(frame, current_line, heap, callee=None):
         for sym in block:
             if not (sym.is_variable or sym.is_argument) or sym.name in seen:
                 continue
-            if not sym.is_argument and (sym.line >= current_line or not started):
+            captured = captures.get(sym.name)
+            if not sym.is_argument and not captured and (sym.line >= current_line or not started):
                 continue
             seen.add(sym.name)
             state = ownership_state(frame, sym)
@@ -275,6 +312,8 @@ def collect_locals(frame, current_line, heap, callee=None):
                 entry["borrowed"] = loans
             if reference:
                 entry["reference"] = reference
+            if captured:
+                entry["captured"] = {"mode": captured["mode"], "decl_line": captured["decl_line"]}
             result.append(entry)
         if block.function is not None:
             break
@@ -284,7 +323,7 @@ def collect_locals(frame, current_line, heap, callee=None):
 
 def ownership_state(frame, sym):
     """Estado (viva, movida, parcialmente movida, liberada) pela MIR e pelas linhas já executadas."""
-    fn = (frame.name() or "").split("::")[-1]
+    fn = ownership.function_key(frame.name())
     file = frame_file(frame)
     for var in ownership_info.get(fn, {}).get("vars", []):
         if var["name"] == sym.name and var["decl_line"] == sym.line and var.get("file") == file:
@@ -294,24 +333,24 @@ def ownership_state(frame, sym):
 
 def active_loans(frame, sym, current_line, callee=None):
     """Empréstimos ativos da variável neste passo (borrows.py), ou [] se não há."""
-    fn = (frame.name() or "").split("::")[-1]
+    info = ownership_info.get(ownership.function_key(frame.name()), {})
     file = frame_file(frame)
-    loans = [loan for loan in ownership_info.get(fn, {}).get("loans", [])
+    loans = [loan for loan in info.get("loans", [])
              if loan["owner"] == sym.name and loan["owner_decl_line"] == sym.line and loan.get("file") == file]
     if not loans:
         return []
-    return borrows.state_at(loans, executed_lines(frame), current_line, callee)
+    return borrows.state_at(loans, executed_lines(frame), current_line, callee, set(info.get("lines", [])))
 
 
 def held_reference(frame, sym, current_line):
     """Empréstimo que esta variável segura (ela é a referência), ativo ou já encerrado."""
-    fn = (frame.name() or "").split("::")[-1]
     file = frame_file(frame)
-    info = ownership_info.get(fn, {})
+    info = ownership_info.get(ownership.function_key(frame.name()), {})
     loans = [loan for loan in info.get("loans", []) if loan.get("file") == file]
     if not loans:
         return None
-    reference = borrows.reference_at(loans, sym.name, executed_lines(frame), current_line)
+    fn_lines = set(info.get("lines", []))
+    reference = borrows.reference_at(loans, sym.name, executed_lines(frame), current_line, fn_lines=fn_lines)
     if reference is None or reference["active"]:
         return reference
     # Com os eventos do dono (reatribuição, move, drop), refaz a conta da invalidação.
@@ -319,7 +358,7 @@ def held_reference(frame, sym, current_line):
     owner = next((v for v in info.get("vars", []) if held and v["name"] == held["owner"]
                   and v["decl_line"] == held["owner_decl_line"] and v.get("file") == file), None)
     return borrows.reference_at(loans, sym.name, executed_lines(frame), current_line,
-                                owner["events"] if owner else None)
+                                owner["events"] if owner else None, fn_lines)
 
 
 def describe_var(frame, sym, heap, follow=True):
@@ -366,9 +405,13 @@ def snapshot():
         sal = frame.find_sal()
         # Função do usuário que este frame chamou (o frame logo acima), para os
         # empréstimos reservados (ver borrows.state_at).
-        callee = (user_frames[i - 1].name() or "").split("::")[-1] if i > 0 else None
-        frames.append({"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
-                       "locals": collect_locals(frame, sal.line, heap, callee)})
+        callee = ownership.function_key(user_frames[i - 1].name()) if i > 0 else None
+        entry = {"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
+                 "locals": collect_locals(frame, sal.line, heap, callee)}
+        label = impl_label(frame.name() or "", entry["locals"])
+        if label:
+            entry["label"] = label
+        frames.append(entry)
     heap.finish([v.get("layout") for f in frames for v in f["locals"]])
     objects = heap.object_list()
     resolve_stack_pointers(frames, objects)
@@ -376,6 +419,21 @@ def snapshot():
     file = frames[0]["file"] if frames else None
     return {"file": file, "line": line, "depth": len(frames), "stdout_len": file_size(STDOUT),
             "frames": frames, "heap": objects}
+
+
+def impl_label(name, local_vars):
+    """Nome legível de um método de impl de trait: "crate::{impl#1}::drop" → "Nome::drop".
+
+    O GDB não diz o tipo do impl; o tipo do `self` diz ("&mut d::Nome" → "Nome").
+    """
+    if "{impl#" not in name:
+        return None
+    self_var = next((v for v in local_vars if v["name"] == "self" and v.get("type")), None)
+    if self_var is None:
+        return None
+    type_name = re.sub(r"^&(mut )?", "", self_var["type"]).split("<")[0].split("::")[-1]
+    method = name.split("::")[-1]
+    return f"{type_name}::{method}" if type_name else None
 
 
 def resolve_stack_pointers(frames, objects):
@@ -454,6 +512,57 @@ def step_into_user_code():
     raise RuntimeError("não consegui voltar ao início de uma linha do usuário")
 
 
+def break_on_user_functions():
+    """Breakpoints em todas as funções do crate do usuário.
+
+    Sem eles, uma closure passada para `.map()` nunca apareceria: quem a chama é a
+    biblioteca padrão, e o traçador sai de lá com `finish`, que roda tudo até
+    voltar. Com um breakpoint na closure, o `finish` para nela. O mesmo vale para
+    um `impl Display` chamado pelo println! e para um `impl Drop`.
+
+    `rbreak` não serve: ele tenta os nomes no formato mangled (`_RNv...`) e o GDB
+    não os acha. Os nomes legíveis vêm de `info functions`, e o endereço de cada
+    um, da tabela de símbolos.
+    """
+    try:
+        out = gdb.execute(f"info functions ^{re.escape(CRATE)}::", to_string=True)
+    except gdb.error:
+        return []
+    created = []
+    for name in re.findall(r"^\d*:?\s*(?:static )?fn (.+?)\(", out, re.M):
+        sym = None
+        for look in (gdb.lookup_static_symbol, gdb.lookup_global_symbol):
+            try:
+                sym = look(name)
+            except (gdb.error, RuntimeError):
+                sym = None
+            if sym is not None:
+                break
+        if sym is None or not sym.is_function or file_key(sym.symtab) is None or is_derived(sym):
+            continue
+        try:
+            addr = after_prologue(int(sym.value().address), sym.symtab)
+            created.append(gdb.Breakpoint(f"*{addr:#x}", internal=True))
+        except (gdb.error, RuntimeError):
+            continue
+    return created
+
+
+def after_prologue(start, symtab):
+    """Endereço depois do prólogo: a segunda entrada da tabela de linhas da função.
+
+    No endereço inicial os argumentos ainda não estão nos seus lugares (aparecem
+    com lixo). O GDB faz a mesma conta num `break função`.
+    """
+    block = gdb.block_for_pc(start)
+    while block is not None and block.function is None:
+        block = block.superblock
+    if block is None:
+        return start
+    pcs = sorted({e.pc for e in symtab.linetable() if block.start <= e.pc < block.end})
+    return pcs[1] if len(pcs) > 1 else start
+
+
 def parse_panic(stderr_text, fallback_line):
     m = re.search(r"panicked at (.+?):(\d+):(\d+):\n(.*?)(?:\nnote:|\nstack backtrace:|\Z)", stderr_text, re.S)
     if not m:
@@ -521,6 +630,7 @@ def main():
     if STDIN:
         redirect = f"< {STDIN} " + redirect
     gdb.execute(f"run {redirect}", to_string=True)
+    user_bps = break_on_user_functions()
     skip_to_body()
 
     started = time.monotonic()
@@ -540,6 +650,9 @@ def main():
             snap["panic"] = True
             steps.append(snap)
             panic_line = snap["line"]
+            for bp in user_bps:  # um Drop do usuário rodaria no desmonte da stack
+                bp.delete()
+            user_bps = []
             gdb.execute("continue", to_string=True)  # deixa a mensagem ser escrita
             with open(STDERR, encoding="utf-8", errors="replace") as fh:
                 panic = parse_panic(fh.read(), panic_line)

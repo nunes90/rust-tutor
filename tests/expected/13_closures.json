@@ -1,0 +1,6937 @@
+{
+ "version": 4,
+ "source": "13_closures.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "2\n15 oi, Ana [2, 4, 6]\n",
+ "steps": [
+  {
+   "file": "13_closures.rs",
+   "line": 7,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 7,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 8,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 8,
+     "locals": [
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 12,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "soma",
+         "mut": false,
+         "line": 8,
+         "field": null,
+         "until": 12
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 3,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
+     "file": "13_closures.rs",
+     "line": 3,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "soma",
+         "mut": false,
+         "line": 8,
+         "field": null,
+         "until": 12
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 9,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#0}",
+     "file": "13_closures.rs",
+     "line": 9,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "i32",
+       "size": 4,
+       "addr": "A5",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "ref",
+        "decl_line": 7
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
+     "file": "13_closures.rs",
+     "line": 3,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "f()",
+         "mut": false,
+         "line": 3,
+         "field": null,
+         "until": 3
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "soma",
+         "mut": false,
+         "line": 8,
+         "field": null,
+         "until": 12
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 11,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#0}",
+     "file": "13_closures.rs",
+     "line": 11,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 8,
+       "type": "i32",
+       "size": 4,
+       "addr": "A5",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "ref",
+        "decl_line": 7
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
+     "file": "13_closures.rs",
+     "line": 3,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "f()",
+         "mut": false,
+         "line": 3,
+         "field": null,
+         "until": 3
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "soma",
+         "mut": false,
+         "line": 8,
+         "field": null,
+         "until": 12
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 4,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
+     "file": "13_closures.rs",
+     "line": 4,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "x",
+       "is_arg": true,
+       "decl_line": 2,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "05 00 00 00",
+       "value": "5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 12,
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "soma",
+         "mut": false,
+         "line": 8,
+         "field": null,
+         "until": 12
+        }
+       ],
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 13,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 13,
+     "locals": [
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 17,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 17,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": true
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#1}",
+     "file": "13_closures.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "mut",
+        "decl_line": 13
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 17,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar()",
+         "mut": true,
+         "line": 17,
+         "field": null,
+         "until": 17
+        }
+       ],
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 16,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#1}",
+     "file": "13_closures.rs",
+     "line": 16,
+     "locals": [
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "mut",
+        "decl_line": 13
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 17,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar()",
+         "mut": true,
+         "line": 17,
+         "field": null,
+         "until": 17
+        }
+       ],
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 18,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 18,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#1}",
+     "file": "13_closures.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "mut",
+        "decl_line": 13
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 18,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar()",
+         "mut": true,
+         "line": 18,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 16,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#1}",
+     "file": "13_closures.rs",
+     "line": 16,
+     "locals": [
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "mut",
+        "decl_line": 13
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 18,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar()",
+         "mut": true,
+         "line": 18,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "incrementar",
+         "mut": true,
+         "line": 14,
+         "field": null,
+         "until": 18
+        }
+       ],
+       "changed": true
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 19,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 19,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 20,
+   "depth": 1,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 20,
+     "locals": [
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 22,
+   "depth": 2,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#2}",
+     "file": "13_closures.rs",
+     "line": 22,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "move",
+        "decl_line": 20
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "saudar()",
+         "mut": false,
+         "line": 25,
+         "field": null,
+         "until": 25
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 1,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 24,
+   "depth": 2,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#2}",
+     "file": "13_closures.rs",
+     "line": 24,
+     "locals": [
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "captured": {
+        "mode": "move",
+        "decl_line": 20
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 25,
+     "locals": [
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "saudar()",
+         "mut": false,
+         "line": 25,
+         "field": null,
+         "until": 25
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 1,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 26,
+   "depth": 2,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#3}",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 26,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A14",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h3",
+           "offset": 0,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 1,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h3",
+     "kind": "heap",
+     "addr": "A15",
+     "type": "i32",
+     "size": 4,
+     "bytes": "01 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 26,
+   "depth": 2,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#3}",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 26,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A14",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 1,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A16",
+     "type": "i32",
+     "size": 4,
+     "bytes": "02 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 26,
+   "depth": 2,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main::{closure#3}",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 26,
+       "type": "*mut i32",
+       "size": 8,
+       "addr": "A14",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h5",
+           "offset": 0,
+           "size": 4
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 1,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 1,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h5",
+     "kind": "heap",
+     "addr": "A17",
+     "type": "i32",
+     "size": 4,
+     "bytes": "03 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 2,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "dobrados",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A18",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h6"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h6",
+     "kind": "heap",
+     "addr": "A19",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "02 00 00 00 04 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "13_closures.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 23,
+   "frames": [
+    {
+     "function": "ex_13_closures::main",
+     "file": "13_closures.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A12",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 07 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "saudar",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "ex_13_closures::main::{closure_env#2}",
+       "size": 24,
+       "addr": "A11",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_13_closures::main::{closure_env#2} {nome: alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "nome.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "nome.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "nome.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "nome",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A9",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "moved",
+        "line": 21,
+        "to": "saudar"
+       },
+       "changed": false
+      },
+      {
+       "name": "incrementar",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "ex_13_closures::main::{closure_env#1}",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#1} {_ref__contador: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__contador",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7",
+           "frame": 0,
+           "var": "contador",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "contador",
+        "mut": true,
+        "field": null,
+        "line": 14,
+        "until": 18,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A6",
+       "bytes": "0f 00 00 00",
+       "value": "15",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "ex_13_closures::main::{closure_env#0}",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_13_closures::main::{closure_env#0} {_ref__base: 0x?}",
+       "layout": {
+        "segments": [
+         {
+          "path": "_ref__base",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A1",
+           "frame": 0,
+           "var": "base",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "base",
+        "mut": false,
+        "field": null,
+        "line": 8,
+        "until": 12,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "base",
+       "is_arg": false,
+       "decl_line": 7,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A10",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A13",
+     "type": "[u8; 7]",
+     "size": 7,
+     "bytes": "6f 69 2c 20 41 6e 61",
+     "collection": "String",
+     "len": 7,
+     "capacity": 8,
+     "text": "oi, Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  }
+ ]
+}

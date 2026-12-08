@@ -226,4 +226,12 @@ Na variável que segura a referência:
                "active": false, "invalidated": true, "changed_at": 24 }
 ```
 
+Numa closure, as variáveis capturadas trazem `captured` (`mode`: `ref`, `mut` ou `move`; `decl_line`: a linha da declaração lá fora):
+
+```jsonc
+"captured": { "mode": "mut", "decl_line": 13 }
+```
+
+Frames de métodos de impl de trait trazem `label` com o tipo do `self` (`"Nome::drop"`), porque `function` vem como `"crate::{impl#1}::drop"`.
+
 `active` false: o último uso já passou; a variável existe, mas não pode mais ser usada. `invalidated`: depois disso, o dono foi emprestado com `&mut`, reatribuído, movido ou liberado (na linha `changed_at`), então o endereço pode não valer mais (um `push` pode ter realocado o buffer). Uma referência invalidada não tem `points_to`; uma só encerrada, sim.

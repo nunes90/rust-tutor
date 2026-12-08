@@ -1,6 +1,6 @@
 <script lang="ts">
   // Aba Debugger: call stack, variáveis do frame escolhido e breakpoints.
-  import { borrowNote, describe, heapById, isGone, isInvalidated, referenceNote, ownershipNote, shortType } from './format';
+  import { borrowNote, captureNote, describe, frameName, heapById, isGone, isInvalidated, referenceNote, ownershipNote, shortType } from './format';
   import type { Step } from './types';
 
   interface Props {
@@ -27,9 +27,7 @@
       .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
   );
 
-  function shortFn(name: string) {
-    return name.split('::').slice(1).join('::') || name;
-  }
+
 </script>
 
 <div class="debugger">
@@ -42,7 +40,7 @@
         {#each frames as f, i (i)}
           <li>
             <button class:selected={i === selectedFrame} onclick={() => onselectframe(i)}>
-              <span class="mono">{shortFn(f.function)}</span>
+              <span class="mono">{frameName(f)}</span>
               <span class="line">{showFiles && f.file ? `${f.file}:${f.line}` : `linha ${f.line}`}</span>
             </button>
           </li>
@@ -52,7 +50,7 @@
   </section>
 
   <section aria-labelledby="h-vars">
-    <h2 id="h-vars">Variáveis {#if frame}<span class="sub">em {shortFn(frame.function)}</span>{/if}</h2>
+    <h2 id="h-vars">Variáveis {#if frame}<span class="sub">em {frameName(frame)}</span>{/if}</h2>
     {#if !frame || frame.locals.length === 0}
       <p class="empty">Nenhuma variável viva neste ponto.</p>
     {:else}
@@ -68,7 +66,8 @@
                 {v.error ? v.error : isGone(v) || isInvalidated(v) ? '—' : describe(v, heap)}
                 {#if ownershipNote(v)}<span class="owner">{ownershipNote(v)}</span>
                 {:else if borrowNote(v)}<span class="owner">{borrowNote(v)}</span>
-                {:else if referenceNote(v)}<span class="owner">{referenceNote(v)}</span>{/if}
+                {:else if referenceNote(v)}<span class="owner">{referenceNote(v)}</span>
+                {:else if captureNote(v)}<span class="owner">{captureNote(v)}</span>{/if}
               </td>
               <td class="mono type">{shortType(v.type)}</td>
               <td class="mono num">{v.size ?? ''}</td>

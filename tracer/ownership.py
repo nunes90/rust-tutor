@@ -111,10 +111,10 @@ def cargo_dump(root, bin_name, target_dir, flags, reader, env=None, timeout=300)
 
 
 def merge(functions, loans):
-    """Junta {função: {"vars"}} e {função: {"loans"}} num só dicionário."""
+    """Junta {função: {"vars"}} e {função: {"loans", "lines", "captures"}} num só dicionário."""
     merged = {fn: dict(data) for fn, data in functions.items()}
     for fn, data in loans.items():
-        merged.setdefault(fn, {"vars": []})["loans"] = data["loans"]
+        merged.setdefault(fn, {"vars": []}).update(data)
     return merged
 
 
@@ -131,6 +131,39 @@ def package_of_bin(root, bin_name, env, timeout):
     raise RuntimeError(f"binário {bin_name} não encontrado")
 
 
+def item_key(item):
+    """Chave de uma função a partir do item do nome do arquivo de dump.
+
+    "main" → "main"; "conta-{impl#0}-depositar" → "depositar";
+    "main-{closure#0}" → "main::{closure#0}" (a closure leva o nome de quem a contém).
+    O traçador calcula a mesma chave a partir do nome do frame (`function_key`).
+    """
+    parts = item.split("-")
+    if parts[-1].startswith("{closure"):
+        return "::".join(parts[-2:])
+    return parts[-1]
+
+
+def function_key(name):
+    """A mesma chave de `item_key`, a partir do nome de um frame no GDB.
+
+    Tira os parâmetros genéricos antes ("crate::aplicar<crate::main::{closure_env#0}>"
+    tem "::" dentro dos <...>): "crate::main::{closure#0}" → "main::{closure#0}".
+    """
+    plain, depth = [], 0
+    for ch in name or "":
+        if ch == "<":
+            depth += 1
+        elif ch == ">":
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            plain.append(ch)
+    parts = "".join(plain).split("::")
+    if parts[-1].startswith("{closure"):
+        return "::".join(parts[-2:])
+    return parts[-1]
+
+
 def read_dump(directory, crate, match):
     """Lê os arquivos `<crate>.<item>.*.ElaborateDrops.after.mir` de um diretório de dump."""
     functions = {}
@@ -138,11 +171,10 @@ def read_dump(directory, crate, match):
         if not name.endswith(".ElaborateDrops.after.mir") or not name.startswith(crate + "."):
             continue
         # "<crate>.<item>.2-2-004.ElaborateDrops.after.mir"
-        # item: "main", "{impl#0}-novo", "conta-{impl#0}-depositar" (módulo conta)
+        # item: "main", "{impl#0}-novo", "conta-{impl#0}-depositar" (módulo conta),
+        # "main-{closure#0}" (closure dentro de main)
         item = name[len(crate) + 1:].split(".")[0]
-        if "{closure" in item:
-            continue  # closures ficam para depois
-        fn = item.split("-")[-1]
+        fn = item_key(item)
         with open(os.path.join(directory, name), encoding="utf-8") as fh:
             functions.setdefault(fn, {"vars": []})["vars"].extend(parse_function(fh.read(), match))
     return functions

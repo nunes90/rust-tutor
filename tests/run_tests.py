@@ -47,6 +47,8 @@ def normalize(trace, stdout):
         s["frames"] = []
         for frame in step["frames"]:
             f = {"function": frame["function"], "file": frame.get("file"), "line": frame["line"], "locals": []}
+            if "label" in frame:
+                f["label"] = frame["label"]
             for var in frame["locals"]:
                 f["locals"].append(normalize_block(var, label))
             s["frames"].append(f)

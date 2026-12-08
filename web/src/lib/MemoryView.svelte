@@ -2,7 +2,7 @@
   // Aba Memória: a stack (frames de main para baixo) à esquerda, o heap à direita, e
   // setas de cada ponteiro até o destino. Clicar num valor mostra os bytes dele.
   import { tick } from 'svelte';
-  import { borrowKind, borrowNote, describe, heapById, isExpired, isGone, isInvalidated, referenceNote, objectRows, ownershipNote, pointedPart, shortType, shortenPath } from './format';
+  import { borrowKind, borrowNote, captureNote, describe, frameName, heapById, isExpired, isGone, isInvalidated, referenceNote, objectRows, ownershipNote, pointedPart, shortType, shortenPath } from './format';
   import type { HeapObject, PointsTo, Segment, Step, Variable } from './types';
 
   interface Props {
@@ -143,7 +143,7 @@
       {#each frames as f, fi (fi + f.function)}
         <div class="frame" class:current={fi === frames.length - 1}>
           <div class="frame-head">
-            <span class="mono">{f.function.split('::').slice(1).join('::') || f.function}</span>
+            <span class="mono">{frameName(f)}</span>
             <span class="where">{showFiles && f.file ? `${f.file}:${f.line}` : `linha ${f.line}`}</span>
           </div>
           {#if f.locals.length === 0}
@@ -168,6 +168,7 @@
               {#if ownershipNote(v)}<span class="note owner">{ownershipNote(v)}</span>
               {:else if borrowNote(v)}<span class="note loan" class:reserved={borrowKind(v) === 'reserved'}>{borrowNote(v)}</span>
               {:else if referenceNote(v)}<span class="note" class:loan={!isExpired(v)}>{referenceNote(v)}</span>
+              {:else if captureNote(v)}<span class="note loan">{captureNote(v)}</span>
               {:else if emptyNote(v)}<span class="note">{emptyNote(v)}</span>{/if}
               <span class="anchors">
                 {#each isGone(v) ? [] : pointerSegments(v) as s (s.offset)}

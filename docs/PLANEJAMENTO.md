@@ -241,7 +241,13 @@ Pronto: o desenho do `IpAddr` que fizemos à mão no chat aparece sozinho no nav
 - [x] Interface: variável movida aparece riscada e sem seta, com "movida para t na linha 10"; o mapa de bytes explica que os bytes continuam na stack, mas o valor tem outro dono
 - [x] Se a análise falhar (rustc sem suporte, por exemplo), o trace segue sem ownership e a interface avisa; `RT_OWNERSHIP=0` desliga
 - [x] Exemplo `10_ownership.rs` e testes no traçador, no servidor e no frontend
-- [ ] Closures (a MIR delas fica de fora por enquanto)
+- [x] Closures (8/12):
+  - a MIR de cada closure entra na análise, com a chave "main::{closure#0}" (o traçador calcula a mesma a partir do nome do frame, tirando os genéricos: `aplicar<main::{closure_env#0}>` tem `::` dentro dos `<...>`)
+  - capturas vêm da declaração de depuração da closure: `(*((*_1).0: &i32))` é por `&`, `&mut` é por `&mut`, `((*_1).0: String)` é por valor; dentro da closure, a variável capturada aparece desde o começo e diz como foi capturada
+  - na função de fora, a closure segura o empréstimo da variável capturada (`contador` emprestada com `&mut` para `incrementar`); chamar a closure empresta a própria closure
+  - as linhas do corpo da closure não contam como linhas executadas da função de fora (o traçador as marca ao saltar por cima)
+- [x] Código do usuário chamado pela biblioteca padrão: breakpoints em todas as funções do crate (pelo endereço depois do prólogo; `rbreak` não acha os nomes do Rust). Assim aparecem a closure do `.map()`, um `impl Display` chamado pelo `println!` e um `impl Drop`
+- [x] Funções geradas por `#[derive]` (clone, eq, fmt de Debug) ficam de fora, como a biblioteca padrão; frames de impl de trait aparecem com o tipo do `self` ("Nome::drop" em vez de "{impl#1}::drop")
 - [x] Empréstimos `&` e `&mut` (8/12), em `tracer/borrows.py`:
   - a MIR da etapa `nll` com `-Zverbose-internals` traz cada empréstimo com a sua região (`| bw0: issued at bb0[4] in '?2`), os pontos de cada região e o ponto de cada comando; juntando, sai a faixa de linhas em que o empréstimo vale, pelo NLL de verdade. Fica numa compilação separada da de move e drop, porque a opção muda a impressão das chamadas
   - quem segura: a variável que recebe a referência, seguindo temporários e resultados que são referências (`&v[0]` passa por `Index::index`); se ela vai direto para uma chamada, a função (`dobrar()`)
@@ -314,4 +320,4 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 ## 8. Próximos passos
 
 1. Fase 7: exemplos por capítulo do livro, algoritmos e estruturas de dados dirigidos por programas Rust.
-2. Closures na análise de ownership e de empréstimos.
+2. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).

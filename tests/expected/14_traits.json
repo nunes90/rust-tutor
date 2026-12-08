@@ -1,0 +1,1240 @@
+{
+ "version": 4,
+ "source": "14_traits.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "Ponto { x: 1, y: 2 } true\n<Ana>\ntchau Ana\n",
+ "steps": [
+  {
+   "file": "14_traits.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 25,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 26,
+     "locals": [
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 27,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 27,
+     "locals": [
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 26,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 28,
+     "locals": [
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 29,
+   "depth": 1,
+   "stdout_len": 26,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 29,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 28,
+       "type": "ex_14_traits::Nome",
+       "size": 24,
+       "addr": "A3",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_14_traits::Nome (alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "__0.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "__0.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "__0.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A4",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 14,
+   "depth": 2,
+   "stdout_len": 26,
+   "frames": [
+    {
+     "function": "ex_14_traits::{impl#0}::fmt",
+     "file": "14_traits.rs",
+     "line": 14,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 13,
+       "type": "*mut ex_14_traits::Nome",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_14_traits::Nome",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "n",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 13,
+       "type": "*mut core::fmt::Formatter",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut core::fmt::Formatter",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7"
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ],
+     "label": "Nome::fmt"
+    },
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 29,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 28,
+       "type": "ex_14_traits::Nome",
+       "size": 24,
+       "addr": "A3",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_14_traits::Nome (alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "__0.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "__0.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "__0.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 29,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A4",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 15,
+   "depth": 2,
+   "stdout_len": 26,
+   "frames": [
+    {
+     "function": "ex_14_traits::{impl#0}::fmt",
+     "file": "14_traits.rs",
+     "line": 15,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 13,
+       "type": "*mut ex_14_traits::Nome",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_14_traits::Nome",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3",
+           "frame": 1,
+           "var": "n",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "f",
+       "is_arg": true,
+       "decl_line": 13,
+       "type": "*mut core::fmt::Formatter",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut core::fmt::Formatter",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A7"
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ],
+     "label": "Nome::fmt"
+    },
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 29,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 28,
+       "type": "ex_14_traits::Nome",
+       "size": 24,
+       "addr": "A3",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "ex_14_traits::Nome (alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?…",
+       "layout": {
+        "segments": [
+         {
+          "path": "__0.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "__0.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "__0.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "borrowed": [
+        {
+         "holder": "temporário",
+         "mut": false,
+         "line": 29,
+         "field": null,
+         "until": 29
+        }
+       ],
+       "changed": false
+      },
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A4",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "41 6e 61",
+     "collection": "String",
+     "len": 3,
+     "capacity": 3,
+     "text": "Ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 30,
+   "depth": 1,
+   "stdout_len": 32,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 30,
+     "locals": [
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 20,
+   "depth": 2,
+   "stdout_len": 32,
+   "frames": [
+    {
+     "function": "ex_14_traits::{impl#1}::drop",
+     "file": "14_traits.rs",
+     "line": 20,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 19,
+       "type": "*mut ex_14_traits::Nome",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_14_traits::Nome",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3"
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ],
+     "label": "Nome::drop"
+    },
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 30,
+     "locals": [
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 21,
+   "depth": 2,
+   "stdout_len": 42,
+   "frames": [
+    {
+     "function": "ex_14_traits::{impl#1}::drop",
+     "file": "14_traits.rs",
+     "line": 21,
+     "locals": [
+      {
+       "name": "self",
+       "is_arg": true,
+       "decl_line": 19,
+       "type": "*mut ex_14_traits::Nome",
+       "size": 8,
+       "addr": "A8",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "0x?",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_14_traits::Nome",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A3"
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ],
+     "label": "Nome::drop"
+    },
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 30,
+     "locals": [
+      {
+       "name": "q",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "p",
+       "is_arg": false,
+       "decl_line": 25,
+       "type": "ex_14_traits::Ponto",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "01 00 00 00 02 00 00 00",
+       "value": "ex_14_traits::Ponto {x: 1, y: 2}",
+       "layout": {
+        "segments": [
+         {
+          "path": "x",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "y",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "14_traits.rs",
+   "line": 30,
+   "depth": 1,
+   "stdout_len": 42,
+   "frames": [
+    {
+     "function": "ex_14_traits::main",
+     "file": "14_traits.rs",
+     "line": 30,
+     "locals": []
+    }
+   ],
+   "heap": []
+  }
+ ]
+}

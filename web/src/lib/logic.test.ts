@@ -5,7 +5,7 @@ import { describe as group, expect, it } from 'vitest';
 import {
   breakpointKey, continueTo, previousLine, reverseContinueTo, stats, stdoutUntil, stepBack, stepInto, stepOut, stepOver,
 } from './navigation';
-import { borrowKind, borrowNote, decodePrimitive, describe, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
+import { borrowKind, borrowNote, captureNote, decodePrimitive, describe, frameName, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
 
 function load(name: string): Trace {
@@ -246,5 +246,39 @@ group('empréstimos', () => {
   it('dentro da função, a variável de quem chamou aparece emprestada para ela', () => {
     expect(borrowNote(numerosAt(14, 'dobrar'))).toBe('emprestada com &mut para dobrar(): bloqueada');
     expect(borrowNote(numerosAt(4, 'maior'))).toBe('emprestada com & para maior(): só leitura');
+  });
+});
+
+group('closures e traits', () => {
+  const t = load('13_closures');
+
+  it('closures aparecem como frames, inclusive as chamadas por .map()', () => {
+    const names = t.steps.map((s) => frameName(s.frames[0]));
+    expect(names).toContain('main::{closure#0}');
+    expect(names.filter((n) => n === 'main::{closure#3}')).toHaveLength(3); // um por elemento
+    expect(names).toContain('aplicar<{closure_env#0}>');
+  });
+
+  it('cada captura diz como foi feita', () => {
+    const capture = (fn: string, name: string) =>
+      t.steps.find((s) => s.frames[0].function.endsWith(fn))!.frames[0].locals.find((v) => v.name === name)!;
+    expect(capture('{closure#0}', 'base').captured?.mode).toBe('ref');
+    expect(capture('{closure#1}', 'contador').captured?.mode).toBe('mut');
+    expect(captureNote(capture('{closure#2}', 'nome'))).toMatch(/^movida para dentro da closure/);
+  });
+
+  it('uma closure que captura com &mut segura o empréstimo enquanto é chamada', () => {
+    const step = t.steps.find((s) => s.frames[0].function.endsWith('{closure#1}'))!;
+    const contador = step.frames[1].locals.find((v) => v.name === 'contador')!;
+    expect(borrowKind(contador)).toBe('mut');
+    expect(contador.borrowed?.[0].holder).toBe('incrementar');
+  });
+
+  it('derive fica de fora; Display e Drop aparecem com o nome do tipo', () => {
+    const traits = load('14_traits');
+    const names = traits.steps.map((s) => frameName(s.frames[0]));
+    expect(names).toContain('Nome::fmt');
+    expect(names).toContain('Nome::drop');
+    expect(names.some((n) => /clone|eq/.test(n))).toBe(false);
   });
 });

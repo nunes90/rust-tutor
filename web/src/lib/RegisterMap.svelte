@@ -20,6 +20,7 @@
   const shared = $derived(loans.filter((b) => !b.mut));
   const reserved = $derived(loans.find((b) => b.reserved));
   const reference = $derived((block as Variable).reference);
+  const captured = $derived((block as Variable).captured);
   const segments = $derived((block.layout?.segments ?? []).filter((s) => s.size > 0));
   const enums = $derived(block.layout?.enums ?? []);
   // Campos onde mora o nicho de algum enum (quando essa variante está ativa, o campo é dado de verdade).
@@ -156,6 +157,19 @@
         Na linha {reference.changed_at}, <span class="mono">{reference.of}</span> mudou (um <span class="mono">&amp;mut</span>, uma
         atribuição, um move ou um drop), então o endereço pode nem valer mais: um <span class="mono">push</span>, por exemplo, pode
         realocar o buffer. Por isso a seta some.
+      {/if}
+    </p>
+  {:else if captured}
+    <p class="owner-note">
+      {#if captured.mode === 'move'}
+        A closure foi criada com <span class="mono">move</span> (ou precisou do valor): <span class="mono">{title}</span>, declarada na linha {captured.decl_line},
+        agora mora dentro da closure. Estes bytes são a cópia que está na closure; a variável de fora aparece como movida.
+      {:else if captured.mode === 'mut'}
+        <span class="mono">{title}</span> é a variável da linha {captured.decl_line}, capturada com <span class="mono">&amp;mut</span>: a closure guarda
+        só um endereço e muda o valor lá fora. Enquanto a closure pode ser chamada, a variável fica emprestada para ela.
+      {:else}
+        <span class="mono">{title}</span> é a variável da linha {captured.decl_line}, capturada com <span class="mono">&amp;</span>: a closure guarda
+        só um endereço e lê o valor lá fora, sem copiar.
       {/if}
     </p>
   {/if}

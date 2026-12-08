@@ -98,6 +98,8 @@ export interface Variable extends Block {
   ownership?: Ownership;
   borrowed?: Loan[];
   reference?: HeldReference;
+  /** Variável de fora capturada por uma closure (só nos frames de closures). */
+  captured?: { mode: 'ref' | 'mut' | 'move'; decl_line: number };
 }
 
 export interface HeapObject extends Block {
@@ -115,6 +117,8 @@ export interface HeapObject extends Block {
 
 export interface Frame {
   function: string;
+  /** Nome legível de um método de impl de trait ("Nome::drop"); `function` traz "{impl#1}::drop". */
+  label?: string;
   /** Arquivo do frame: "main.rs", ou "src/conta.rs" num projeto (versão 4). */
   file?: string | null;
   line: number;

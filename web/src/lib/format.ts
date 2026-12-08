@@ -350,6 +350,20 @@ export function objectRows(obj: HeapObject, heap: Map<string, HeapObject>): Row[
   return heads.map((h) => ({ path: h, label: shortenPath(h), value: readPath(obj, heap, h, true) ?? '…', pointers: withTarget(h) }));
 }
 
+/**
+ * Nome de um frame para a tela: sem o nome do crate e sem caminhos dentro dos genéricos.
+ * "ex::aplicar<ex::main::{closure_env#0}>" → "aplicar<{closure_env#0}>"; com `label`, ele.
+ */
+export function frameName(f: { function: string; label?: string }): string {
+  if (f.label) return f.label;
+  const name = f.function;
+  const open = name.indexOf('<');
+  const head = open < 0 ? name : name.slice(0, open);
+  const generics = open < 0 ? '' : name.slice(open).replace(/\b[a-z_][a-z0-9_]*::/g, '');
+  const parts = head.split('::');
+  return (parts.length > 1 ? parts.slice(1).join('::') : head) + generics;
+}
+
 /** Frase curta sobre o ownership de uma variável; `null` se ela está viva (o normal). */
 export function ownershipNote(v: Variable): string | null {
   const o = v.ownership;
@@ -404,6 +418,15 @@ export function referenceNote(v: Variable): string | null {
   if (r.invalidated) return `empréstimo de ${of} encerrado; ${r.of} mudou na linha ${r.changed_at}`;
   if (!r.active) return `empréstimo de ${of} encerrado: último uso na linha ${r.until}`;
   return `empréstimo ${kind} de ${of} até a linha ${r.until}`;
+}
+
+/** Frase sobre uma variável capturada por uma closure; `null` se não é captura. */
+export function captureNote(v: Variable): string | null {
+  const c = v.captured;
+  if (!c) return null;
+  if (c.mode === 'move') return `movida para dentro da closure (declarada na linha ${c.decl_line})`;
+  if (c.mode === 'mut') return `capturada com &mut: muda a variável da linha ${c.decl_line}`;
+  return `capturada com &: lê a variável da linha ${c.decl_line}`;
 }
 
 /** Referência cujo empréstimo acabou: os bytes ainda apontam, mas ela não pode ser usada. */

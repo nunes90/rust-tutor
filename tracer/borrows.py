@@ -30,6 +30,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ownership import item_key  # noqa: E402
+
 FLAGS = ["-Zdump-mir=nll", "-Zmir-include-spans=on", "-Zverbose-internals"]
 
 POINT_SPAN = re.compile(r"// (?P<point>bb\d+\[\d+\]): .* at (?P<file>[^:]+):(?P<line>\d+):\d+: \d+:\d+\s*$")
@@ -39,7 +42,9 @@ ISSUED = re.compile(r"^\| bw\d+: issued at (?P<point>bb\d+\[\d+\]) in (?P<region
 BORROW = re.compile(r"^\s*(?P<dest>_\d+) = &'\?\d+ (?P<kind>(?:mut |fake \w+ )?)(?P<place>.+?);\s*//")
 POINT_RANGE = re.compile(r"(bb\d+)\[(\d+)(?:\.\.=(\d+))?\]")
 FIELD = re.compile(r"^\((?P<inner>.+)\.(?P<index>\d+): .+\)$")
-CALLEE = re.compile(r"\{([^{}]*)\}\)\(")
+# Captura de uma closure: `debug base => (*((*_1).0: &'?4 i32))` (por &),
+# `(*((*_1).0: &'?4 mut i32))` (por &mut), `((*_1).0: String)` (por valor).
+CAPTURE = re.compile(r"^\s*debug (?P<name>[A-Za-z_][A-Za-z0-9_]*) => (?P<place>\(.*\*_1\).*\));.* at (?P<file>[^:]+):(?P<line>\d+):")
 LOCAL_DECL = re.compile(r"^\s*let (?:mut )?(?P<local>_\d+): (?P<type>.+?);\s*//")
 
 
@@ -70,11 +75,13 @@ def read_dump(directory, crate, match):
         if not name.endswith(".nll.0.mir") or not name.startswith(crate + "."):
             continue
         item = name[len(crate) + 1:].split(".")[0]
-        if "{closure" in item:
-            continue
-        fn = item.split("-")[-1]
+        fn = item_key(item)
         with open(os.path.join(directory, name), encoding="utf-8") as fh:
-            functions.setdefault(fn, {"loans": []})["loans"].extend(parse_function(fh.read(), match))
+            parsed = parse_function(fh.read(), match)
+        entry = functions.setdefault(fn, {"loans": [], "lines": [], "captures": []})
+        entry["loans"].extend(parsed["loans"])
+        entry["lines"] = sorted(set(entry["lines"]) | set(parsed["lines"]))
+        entry["captures"].extend(parsed["captures"])
     return functions
 
 
@@ -101,14 +108,44 @@ def place_root(place):
     return None
 
 
+def extract_callee(rhs):
+    """Nome curto da função chamada: `ConstValue(ZeroSized: ... {std::vec::Vec::<T>::push})(...)` → "push".
+
+    O texto entre as chaves pode ter chaves dentro (`{main::{closure#2} ...}`),
+    então a chave de abertura é achada contando de trás para frente.
+    """
+    end = rhs.find("})(")
+    if end < 0:
+        return None
+    depth = 0
+    for i in range(end, -1, -1):
+        if rhs[i] == "}":
+            depth += 1
+        elif rhs[i] == "{":
+            depth -= 1
+            if depth == 0:
+                name = rhs[i + 1:end]
+                break
+    else:
+        return None
+    while re.search(r"<[^<>]*>", name):
+        name = re.sub(r"<[^<>]*>", "", name)
+    return name.split("::")[-1].strip() or None
+
+
 def parse_function(text, match):
-    """Empréstimos de variáveis do usuário numa função: dono, quem segura, linhas em que vale."""
+    """Empréstimos de variáveis do usuário numa função: dono, quem segura, linhas em que vale.
+
+    Devolve {"loans", "lines" (linhas do usuário com código desta função),
+    "captures" (numa closure: variáveis capturadas e como)}.
+    """
     lines = text.splitlines()
     regions = {}
     issued = {}
     statements = {}  # ponto → (arquivo, linha, texto)
     by_local_use = []  # (ponto, texto) na ordem do arquivo, para seguir temporários
     user_locals = {}
+    captures = []
     types = {}  # local → tipo, para saber se o resultado de uma chamada é uma referência
     for line in lines:
         m = LOCAL_DECL.match(line)
@@ -131,6 +168,17 @@ def parse_function(text, match):
                 user_locals[m.group("local")] = {"name": m.group("name"), "file": key,
                                                  "decl_line": int(m.group("line"))}
             continue
+        m = CAPTURE.match(line)
+        if m and match(m.group("file")) is not None:
+            place = m.group("place")
+            if not place.startswith("(*"):
+                mode = "move"
+            elif re.search(r": &(?:'\?\d+ )?mut ", place):
+                mode = "mut"
+            else:
+                mode = "ref"
+            captures.append({"name": m.group("name"), "decl_line": int(m.group("line")), "mode": mode})
+            continue
         m = POINT_SPAN.search(line)
         if m:
             block, index = POINT_RANGE.match(m.group("point")).groups()[:2]
@@ -150,6 +198,9 @@ def parse_function(text, match):
         if root is None or root[0] not in user_locals:
             continue
         owner = user_locals[root[0]]
+        holder = holder_of(m.group("dest"), user_locals, by_local_use, types)
+        if holder in ("call()", "call_mut()", "call_once()"):
+            holder = owner["name"] + "()"  # chamar uma closure empresta a própria closure
         live = sorted({statements[p][1] for p in regions.get(region, set())
                        if p in statements and statements[p][0] == file_key})
         loans.append({
@@ -159,11 +210,12 @@ def parse_function(text, match):
             "field": root[1] or None,
             "mut": m.group("kind").startswith("mut"),
             "line": line_no,
-            "holder": holder_of(m.group("dest"), user_locals, by_local_use, types),
+            "holder": holder,
             "lines": live,
         })
     loans.sort(key=lambda loan: (loan["line"], loan["owner"]))
-    return loans
+    fn_lines = sorted({line for file, line, _ in statements.values() if file is not None})
+    return {"loans": loans, "lines": fn_lines, "captures": captures}
 
 
 def holder_of(local, user_locals, uses, types, depth=0):
@@ -183,7 +235,7 @@ def holder_of(local, user_locals, uses, types, depth=0):
         if not rhs or not re.fullmatch(r"_\d+", dest.strip()) or not pattern.search(rhs):
             continue
         dest = dest.strip()
-        call = CALLEE.search(rhs)
+        call = extract_callee(rhs)
         if call:
             # A função devolve uma referência ligada ao empréstimo (`&v[0]` passa por
             # Index::index)? Então quem segura é quem recebe o resultado. Um resultado
@@ -194,17 +246,18 @@ def holder_of(local, user_locals, uses, types, depth=0):
                 through = holder_of(dest, user_locals, uses, types, depth + 1)
                 if through != "temporário":
                     return through
-            name = re.sub(r"<[^<>]*>", "", call.group(1))
-            while re.search(r"<[^<>]*>", name):
-                name = re.sub(r"<[^<>]*>", "", name)
-            return name.split("::")[-1].strip() + "()"
+            return call + "()"
         if dest in user_locals:
             return user_locals[dest]["name"]
         return holder_of(dest, user_locals, uses, types, depth + 1)
     return "temporário"
 
 
-def _is_active(loan, executed, current_line):
+def _is_active(loan, executed, current_line, fn_lines=None):
+    # Só contam as linhas com código desta função: ao saltar por cima do corpo de
+    # uma closure, o traçador marca as linhas dela como executadas no frame de fora.
+    if fn_lines:
+        executed = [line for line in executed if line in fn_lines]
     if current_line not in loan["lines"] or loan["line"] not in executed:
         return False
     # Desde a última vez que a linha do empréstimo rodou, a execução não pode ter
@@ -214,7 +267,7 @@ def _is_active(loan, executed, current_line):
     return all(line in region for line in executed[last + 1:])
 
 
-def reference_at(loans, holder, executed, current_line, owner_events=None):
+def reference_at(loans, holder, executed, current_line, owner_events=None, fn_lines=None):
     """O empréstimo que a variável `holder` segura, se ela já recebeu um.
 
     `active` False: o empréstimo acabou (último uso já passou, pelo NLL), mas a
@@ -225,6 +278,8 @@ def reference_at(loans, holder, executed, current_line, owner_events=None):
     `push` pode ter realocado o buffer.
     """
     executed = list(executed)
+    if fn_lines:
+        executed = [line for line in executed if line in fn_lines]
     mine = [loan for loan in loans if loan["holder"] == holder and loan["line"] in executed]
     if not mine:
         return None
@@ -251,7 +306,7 @@ def reference_at(loans, holder, executed, current_line, owner_events=None):
     return result
 
 
-def state_at(loans, executed, current_line, callee=None):
+def state_at(loans, executed, current_line, callee=None, fn_lines=None):
     """Empréstimos ativos de uma variável: emitidos e com a execução ainda na região.
 
     `executed`: linhas que o frame já executou, em ordem.
@@ -266,13 +321,16 @@ def state_at(loans, executed, current_line, callee=None):
     executed = list(executed)
     active = []
     for loan in loans:
-        if not _is_active(loan, executed, current_line):
+        if not _is_active(loan, executed, current_line, fn_lines):
             continue
         entry = {k: loan[k] for k in ("holder", "mut", "line", "field")}
         entry["until"] = max(loan["lines"])
         holder = loan["holder"]
         # Sem frame acima (callee None), a chamada da linha atual ainda não começou.
-        if loan["mut"] and holder.endswith("()") and holder[:-2] != callee:
+        # Chamar uma closure empresta a própria closure (holder "incrementar()"); o
+        # frame de cima, então, é a closure ("main::{closure#1}"), não "incrementar".
+        calling_closure = holder == loan["owner"] + "()" and callee is not None and "{closure" in callee
+        if loan["mut"] and holder.endswith("()") and holder[:-2] != callee and not calling_closure:
             entry["reserved"] = True
         active.append(entry)
     return active
