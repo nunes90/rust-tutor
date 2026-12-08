@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "source": "06_entrada.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,7 +17,8 @@
      "line": 5,
      "locals": []
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 6,
@@ -52,7 +53,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "empty",
+           "capacity": 0
+          }
          },
          {
           "path": "vec.len",
@@ -68,7 +73,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 7,
@@ -103,7 +109,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -118,6 +128,39 @@
        "changed": true
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -136,7 +179,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -177,7 +220,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -192,6 +239,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -210,7 +290,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "00 00 00 00",
        "value": "0",
        "layout": {
@@ -233,7 +313,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -274,7 +354,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -289,6 +373,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -307,7 +424,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "01 00 00 00",
        "value": "1",
        "layout": {
@@ -330,7 +447,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "02 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 2, end: 3, exhausted: false}",
        "layout": {
@@ -373,7 +490,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "00 00 00 00",
        "value": "0",
        "layout": {
@@ -396,7 +513,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -437,7 +554,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -452,6 +573,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -470,7 +624,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "01 00 00 00",
        "value": "1",
        "layout": {
@@ -493,7 +647,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "02 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 2, end: 3, exhausted: false}",
        "layout": {
@@ -536,7 +690,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "01 00 00 00",
        "value": "1",
        "layout": {
@@ -559,7 +713,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -600,7 +754,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -615,6 +773,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -633,7 +824,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "02 00 00 00",
        "value": "2",
        "layout": {
@@ -656,7 +847,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "03 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: false}",
        "layout": {
@@ -699,7 +890,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "01 00 00 00",
        "value": "1",
        "layout": {
@@ -722,7 +913,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -763,7 +954,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -778,6 +973,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -796,7 +1024,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "02 00 00 00",
        "value": "2",
        "layout": {
@@ -819,7 +1047,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "03 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 3, end: 3, exhausted: false}",
        "layout": {
@@ -862,7 +1090,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -885,7 +1113,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -926,7 +1154,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -941,6 +1173,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -959,7 +1224,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -982,7 +1247,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "04 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 4, end: 3, exhausted: false}",
        "layout": {
@@ -1025,7 +1290,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -1048,7 +1313,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -1089,7 +1354,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -1104,6 +1373,39 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -1122,7 +1424,7 @@
        "decl_line": 9,
        "type": "u32",
        "size": 4,
-       "addr": "A4",
+       "addr": "A5",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -1145,7 +1447,7 @@
        "decl_line": 9,
        "type": "core::ops::range::RangeInclusive<u32>",
        "size": 12,
-       "addr": "A5",
+       "addr": "A6",
        "bytes": "04 00 00 00 03 00 00 00 00 ?? ?? ??",
        "value": "core::ops::range::RangeInclusive<u32> {start: 4, end: 3, exhausted: false}",
        "layout": {
@@ -1188,7 +1490,7 @@
        "decl_line": 8,
        "type": "u32",
        "size": 4,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "06 00 00 00",
        "value": "6",
        "layout": {
@@ -1211,7 +1513,7 @@
        "decl_line": 7,
        "type": "u32",
        "size": 4,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "03 00 00 00",
        "value": "3",
        "layout": {
@@ -1252,7 +1554,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "vec.len",
@@ -1268,6 +1574,39 @@
       }
      ]
     }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 2]",
+     "size": 2,
+     "bytes": "33 0a",
+     "collection": "String",
+     "len": 2,
+     "capacity": 8,
+     "text": "3\n",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
    ]
   },
   {
@@ -1280,7 +1619,8 @@
      "line": 13,
      "locals": []
     }
-   ]
+   ],
+   "heap": []
   }
  ]
 }

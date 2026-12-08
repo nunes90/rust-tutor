@@ -153,23 +153,27 @@ Estimativas para 6 a 8 horas por semana. São chutes; revise ao fim de cada fase
 - [x] Limites de passos e de tempo; laço infinito termina com `max_steps`
 - [x] Cada linha aparece uma vez por execução (uma linha pode ter vários pontos de início no código gerado); voltas de laço continuam visíveis
 - [x] Testes: `python3 tests/run_tests.py`, com endereços, ponteiros e bytes sem uso normalizados
-- [x] **Validado no 1.99.1:** os traces esperados, gerados com o 1.97, passaram sem mudança no 1.99.1
+- [x] **Validado no 1.99.1.** Primeira diferença real entre versões: no fim de `for i in 1..=n`, o `RangeInclusive` termina como `start: 3, exhausted: true` no 1.97 e como `start: 4, exhausted: false` no 1.99.1. Os traces esperados seguem o 1.99.1
 - [ ] Investigar: o DWARF declara o discriminante com o tamanho do espaço reservado (8 bytes em `Forma`), não necessariamente com o que o compilador usa de fato
 - [ ] Investigar: escopos do DWARF (em `quadrado`, `r` não aparece; no fim de `main` várias variáveis somem antes do `}`)
 
 Pronto: os testes passam no 1.99.1 e `IpAddr` mostra "variante V4, marcada pelo nicho em `cap`" (o trace já traz `"kind": "niche"` e `"niche_in": "V6.__0.vec.buf.inner.cap.__0"`).
 
-### Fase 2: heap e coleções (3 semanas)
+### Fase 2: heap e coleções (feita em 7/12)
 
-- [ ] Seguir `Box<T>`, `String`, `Vec<T>`, `&T`, `&mut T`, `&str`, `&[T]`
-- [ ] Objetos de heap com id; valores apontam por id
-- [ ] Validar endereços com `info proc mappings` antes de ler
-- [ ] Referências para a stack apontam para a variável
-- [ ] `Rc<T>` com contagem; `RefCell<T>` com estado do empréstimo
-- [ ] Coleções para a fase 7: `VecDeque`, `HashMap` (só os pares, sem a tabela interna no começo), `BinaryHeap`
-- [ ] Estruturas recursivas: `Option<Box<Node>>` (lista ligada e árvore)
+- [x] **Regra geral** (`tracer/heap.py`): todo ponteiro encontrado no valor é seguido, para qualquer tipo. Cobre `Box<T>`, `&T`, `&mut T`, `Rc<T>` (o bloco com os contadores `strong` e `weak`) e estruturas recursivas como `Option<Box<No>>`
+- [x] Regras próprias só para coleções cujo comprimento mora fora do ponteiro: `Vec`, `String`, `VecDeque` (buffer circular, com `head`), fatias (`&[T]`, `&str`) e a tabela do `HashMap`/`HashSet`, cujo ponteiro aponta para o meio do bloco. `BinaryHeap` funciona sozinho: por dentro é um `Vec`
+- [x] Objetos com id estável ao longo do trace (endereço + tipo); os segmentos de ponteiro ganham `points_to`
+- [x] Endereços classificados por `info proc mappings`: heap, stack, estático (literais no binário), nulo ou inválido
+- [x] Referências para a stack apontam para a variável (`frame`, `var`, `offset`)
+- [x] Em buffers com posições vazias (`VecDeque`, `HashMap`), só as ocupadas são seguidas
+- [x] Correção encontrada no caminho: o compilador pode adiantar código de linhas posteriores (um literal guardado antes da primeira linha). Agora o traçador pula até a primeira linha do corpo ao entrar numa função, e uma variável só aparece depois que o frame executou alguma linha
+- [x] Exemplos: `08_colecoes.rs` (`Vec<String>`, `Box`, `Rc`, `&n`, literal, fatia, lista ligada, `VecDeque`) e `09_arvore.rs` (árvore de busca, `RefCell`, `HashMap`)
+- [ ] `RefCell`: mostrar o estado do empréstimo de forma legível (hoje o contador aparece só como campo)
+- [ ] Fatia que começa no meio de um `Vec` (`&v[1..]`) vira um objeto separado, sobreposto ao buffer do `Vec`; o frontend precisa desenhar como parte dele
+- [ ] O trace repete o heap inteiro em cada passo (`09_arvore` tem 34 passos e 250 KB). Mandar só o que mudou, se ficar lento no navegador
 
-Pronto quando: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, ligados às variáveis.
+Pronto: `03_heap.rs` mostra `"oi"`, `[10, 20, 30]` e `42` no heap, ligados às variáveis.
 
 ### Fase 3: servidor local (2 semanas)
 
@@ -250,7 +254,7 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 | Escopos imprecisos no DWARF | Variáveis somem ou sobram | Documentar; a fase 6 traz o estado real |
 | Programas com muitos passos | Trace enorme, navegador lento | Limite de passos; mandar só o que mudou entre passos |
 | GDB é lento por passo | Espera de vários segundos | Medir na fase 1; cache no servidor; se preciso, passos em lote |
-| `HashMap` interno é complexo | Visão confusa | Mostrar só os pares no começo |
+| `HashMap` sorteia a semente do hash | Posições mudam a cada execução | Normal; nos testes, hasher com semente fixa |
 | Fase 6 depende do nightly | Instalação mais chata | Opção separada |
 | Executar código de terceiros | Segurança | Só local até a fase 9 |
 
@@ -262,5 +266,5 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Fase 2: heap e coleções, começando por `03_heap.rs`.
-2. Decidir a tecnologia do frontend antes da fase 4.
+1. Decidir a tecnologia do frontend (seção 3), porque a fase 3 já define o que o servidor devolve.
+2. Fase 3: servidor local.

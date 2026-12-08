@@ -1,0 +1,376 @@
+"""Segue ponteiros a partir das variáveis e monta os objetos fora da stack.
+
+Regra geral, para qualquer tipo: todo ponteiro encontrado no valor é seguido.
+O endereço é classificado pelos mapeamentos de memória do processo:
+
+    heap    [heap] ou memória anônima (alocações grandes vão por mmap)
+    stack   [stack]
+    static  dentro do próprio binário (literais como "oi")
+    null    endereço 0
+    invalid fora de qualquer mapeamento legível (lixo de variável não inicializada)
+
+Só as coleções da biblioteca padrão precisam de uma regra própria, porque o
+ponteiro delas não diz quantos elementos existem: o comprimento mora em outro
+campo. São elas: Vec, String, VecDeque, as fatias (&[T], &str), que o GDB
+representa como `data_ptr` + `length`, e a tabela do HashMap/HashSet
+(hashbrown::raw::RawTable), cujo ponteiro aponta para o meio do bloco.
+
+Em buffers com posições vazias (VecDeque, HashMap), só as posições ocupadas
+são seguidas: as vazias têm lixo, que poderia parecer um ponteiro válido.
+
+Cada objeto recebe um id estável ao longo do trace, pela chave
+(endereço, tipo do elemento). Assim o frontend consegue acompanhar o mesmo
+objeto de um passo para o outro, mesmo que ele cresça.
+"""
+
+import gdb
+
+from layout import describe_layout
+
+MAX_OBJECT_BYTES = 4096
+MAX_OBJECTS = 200
+MAX_DEPTH = 24
+MAX_ARRAY_ELEMS = 64
+
+
+class Registry:
+    """Ids dos objetos, compartilhados entre todos os passos do trace."""
+
+    def __init__(self):
+        self.ids = {}
+
+    def id_for(self, addr, type_name):
+        key = (addr, type_name)
+        if key not in self.ids:
+            self.ids[key] = f"h{len(self.ids) + 1}"
+        return self.ids[key]
+
+
+class Mappings:
+    def __init__(self, binary_path):
+        self.regions = []
+        try:
+            text = gdb.execute("info proc mappings", to_string=True)
+        except gdb.error:
+            return
+        for line in text.splitlines():
+            parts = line.split()
+            if len(parts) < 5 or not parts[0].startswith("0x"):
+                continue
+            start, end = int(parts[0], 16), int(parts[1], 16)
+            perms = parts[4] if len(parts) >= 5 and not parts[4].startswith("0x") else ""
+            objfile = parts[5] if len(parts) >= 6 else ""
+            if objfile == "[heap]" or objfile == "":
+                kind = "heap"
+            elif objfile == "[stack]":
+                kind = "stack"
+            elif binary_path and objfile == binary_path:
+                kind = "static"
+            else:
+                kind = "other"
+            self.regions.append((start, end, perms, kind))
+
+    def classify(self, addr, size=1):
+        if addr == 0:
+            return "null"
+        for start, end, perms, kind in self.regions:
+            if start <= addr < end:
+                if addr + max(size, 1) > end or "r" not in perms:
+                    return "invalid"
+                return kind
+        return "invalid"
+
+
+class HeapStep:
+    """Os objetos alcançáveis num passo."""
+
+    def __init__(self, registry, mappings):
+        self.registry = registry
+        self.mappings = mappings
+        self.objects = {}
+
+    def follow(self, value, base=0):
+        """Segue os ponteiros de `value`; devolve {offset do ponteiro: destino}."""
+        pointers = {}
+        self._walk(value, base, pointers, 0)
+        return pointers
+
+    def object_list(self):
+        return [self.objects[k] for k in sorted(self.objects, key=lambda i: int(i[1:]))]
+
+    # ------------------------------------------------------------ percurso
+
+    def _walk(self, val, base, pointers, depth):
+        if depth > MAX_DEPTH:
+            return
+        t = val.type.strip_typedefs()
+        if t.sizeof == 0:
+            return
+        if t.code == gdb.TYPE_CODE_PTR:
+            self._pointer(val, base, pointers, depth)
+        elif t.code == gdb.TYPE_CODE_ARRAY:
+            elem = t.target().strip_typedefs()
+            n = t.sizeof // elem.sizeof if elem.sizeof else 0
+            for i in range(min(n, MAX_ARRAY_ELEMS)):
+                self._walk(val[i], base + i * elem.sizeof, pointers, depth + 1)
+        elif t.code in (gdb.TYPE_CODE_STRUCT, gdb.TYPE_CODE_UNION):
+            name = t.name or ""
+            fields = [f for f in t.fields() if getattr(f, "bitpos", None) is not None]
+            names = {str(f.name) for f in fields}
+            if any(f.artificial for f in t.fields()):  # enum: só a variante ativa
+                for f in fields:
+                    if not f.artificial and f.type.sizeof > 0:
+                        self._walk(val[f], base + f.bitpos // 8, pointers, depth + 1)
+            elif name.startswith("alloc::vec::Vec<"):
+                self._vec(val, base, pointers, depth)
+            elif name == "alloc::string::String":
+                vec_field = next(f for f in fields if str(f.name) == "vec")
+                self._vec(val[vec_field], base + vec_field.bitpos // 8, pointers, depth, text=True)
+            elif name.startswith("alloc::collections::vec_deque::VecDeque<"):
+                self._vec_deque(val, base, pointers, depth)
+            elif name.startswith("hashbrown::raw::RawTable<"):
+                self._raw_table(val, base, pointers, depth)
+            elif {"data_ptr", "length"} <= names:
+                self._slice(val, t, base, pointers, depth)
+            else:
+                for f in fields:
+                    if f.type.sizeof > 0:
+                        self._walk(val[f], base + f.bitpos // 8, pointers, depth + 1)
+
+    def _pointer(self, ptr, offset, pointers, depth):
+        addr = int(ptr)
+        target = ptr.type.strip_typedefs().target()
+        try:
+            size = target.strip_typedefs().sizeof
+        except gdb.error:
+            size = 0  # tipo sem tamanho conhecido (dyn Trait)
+        region = self.mappings.classify(addr, size)
+        if region in ("null", "invalid", "other") or size == 0:
+            pointers[offset] = {"kind": region if size else "unsized", "addr": hex(addr)}
+        elif region == "stack":
+            pointers[offset] = {"kind": "stack", "addr": hex(addr)}
+        else:
+            oid = self._object(addr, target, 1, region, depth)
+            pointers[offset] = {"kind": region, "id": oid} if oid else {"kind": "invalid", "addr": hex(addr)}
+
+    def _vec(self, vec, base, pointers, depth, text=False):
+        """Vec<T> (e String, que é um Vec<u8>): ponteiro + len + capacidade."""
+        t = vec.type.strip_typedefs()
+        elem = gdb.lookup_type("u8") if text else t.template_argument(0)
+        length = int(_field(vec, "len"))
+        ptr, ptr_off = _first_pointer(vec, 0)
+        cap = _first_int(_find(vec, "cap"))
+        self._buffer(ptr, base + ptr_off, elem, length, cap, pointers, depth,
+                     extra={"collection": "String" if text else "Vec"}, text=text)
+
+    def _vec_deque(self, dq, base, pointers, depth):
+        """VecDeque<T>: buffer circular; mostra a capacidade inteira e onde a fila começa."""
+        elem = dq.type.strip_typedefs().template_argument(0)
+        length = int(_field(dq, "len"))
+        head = _first_int(_field(dq, "head"))
+        ptr, ptr_off = _first_pointer(_field(dq, "buf"), _offset_of(dq, "buf"))
+        cap = _first_int(_find(dq, "cap"))
+        live = [(head + k) % cap for k in range(length)] if cap else []
+        self._buffer(ptr, base + ptr_off, elem, cap if length else 0, cap, pointers, depth,
+                     extra={"collection": "VecDeque", "head": head, "len": length}, live=live)
+
+    def _raw_table(self, table, base, pointers, depth):
+        """Tabela do HashMap/HashSet (hashbrown).
+
+        O bloco alocado tem as posições (buckets) e, logo depois, um byte de
+        controle por posição. O ponteiro `ctrl` aponta para o primeiro byte de
+        controle, então a posição i fica em ctrl - (i + 1) * tamanho. Byte de
+        controle com o bit mais alto apagado = posição ocupada.
+
+        O objeto criado cobre só as posições (do endereço mais baixo para o
+        mais alto); `occupied` lista os índices ocupados nessa ordem.
+        """
+        elem = table.type.strip_typedefs().template_argument(0).strip_typedefs()
+        inner = _field(table, "table")
+        inner_off = _offset_of(table, "table")
+        items = int(_field(inner, "items"))
+        buckets = int(_field(inner, "bucket_mask")) + 1
+        ctrl, ctrl_off = _first_pointer(_field(inner, "ctrl"), inner_off + _offset_of(inner, "ctrl"))
+        ptr_offset = base + ctrl_off
+        if ctrl is None:
+            return
+        if items == 0:
+            pointers[ptr_offset] = {"kind": "empty", "capacity": buckets}
+            return
+        ctrl_addr = int(ctrl)
+        start = ctrl_addr - buckets * elem.sizeof
+        if self.mappings.classify(start, buckets * (elem.sizeof + 1)) != "heap":
+            pointers[ptr_offset] = {"kind": "invalid", "addr": hex(ctrl_addr)}
+            return
+        try:
+            control = bytes(gdb.selected_inferior().read_memory(ctrl_addr, buckets))
+        except gdb.MemoryError:
+            pointers[ptr_offset] = {"kind": "invalid", "addr": hex(ctrl_addr)}
+            return
+        # posição i (contada a partir de ctrl) fica no índice buckets - 1 - i do bloco
+        occupied = sorted(buckets - 1 - i for i, c in enumerate(control) if c & 0x80 == 0)
+        oid = self._object(start, elem, buckets, "heap", depth,
+                           info={"collection": "HashMap", "len": items, "buckets": buckets,
+                                 "occupied": occupied},
+                           live=occupied)
+        pointers[ptr_offset] = {"kind": "heap", "id": oid, "offset": buckets * elem.sizeof} if oid \
+            else {"kind": "invalid", "addr": hex(ctrl_addr)}
+
+    def _slice(self, val, t, base, pointers, depth):
+        """&[T], &str, Box<[T]>: data_ptr + length."""
+        data = next(f for f in t.fields() if str(f.name) == "data_ptr")
+        ptr = val[data]
+        length = int(_field(val, "length"))
+        elem = ptr.type.strip_typedefs().target()
+        is_str = (t.name or "").endswith("str")
+        self._buffer(ptr, base + data.bitpos // 8, elem, length, None, pointers, depth,
+                     extra={"collection": "str" if is_str else "slice"}, text=is_str)
+
+    def _buffer(self, ptr, ptr_offset, elem, count, cap, pointers, depth, extra, text=False, live=None):
+        if ptr is None:
+            return
+        addr = int(ptr)
+        if count == 0:
+            pointers[ptr_offset] = {"kind": "empty", "capacity": cap}
+            return
+        if cap is not None and count > cap:
+            pointers[ptr_offset] = {"kind": "invalid", "addr": hex(addr)}  # lixo: len > capacidade
+            return
+        elem = elem.strip_typedefs()
+        region = self.mappings.classify(addr, elem.sizeof * count)
+        if region not in ("heap", "static", "stack"):
+            pointers[ptr_offset] = {"kind": region, "addr": hex(addr)}
+            return
+        if region == "stack":
+            pointers[ptr_offset] = {"kind": "stack", "addr": hex(addr)}
+            return
+        info = dict(extra)
+        info["len"] = info.get("len", count)
+        if cap is not None:
+            info["capacity"] = cap
+        oid = self._object(addr, elem, count, region, depth, info, text, live)
+        pointers[ptr_offset] = {"kind": region, "id": oid} if oid else {"kind": "invalid", "addr": hex(addr)}
+
+    def _object(self, addr, elem, count, region, depth, info=None, text=False, live=None):
+        """Cria (ou reaproveita) o objeto em `addr` com `count` elementos do tipo `elem`."""
+        elem = elem.strip_typedefs()
+        oid = self.registry.id_for(addr, str(elem))
+        if oid in self.objects:
+            existing = self.objects[oid]
+            # Uma fatia (&v[..]) pode ter sido visitada antes do Vec dono do buffer.
+            # A visão do dono traz mais informação (capacidade), então ela vence.
+            owner_kinds = ("Vec", "String", "VecDeque")
+            if not (info and info.get("collection") in owner_kinds
+                    and existing.get("collection") not in owner_kinds):
+                return oid
+            del self.objects[oid]
+        if len(self.objects) >= MAX_OBJECTS:
+            return None
+        truncated = False
+        if elem.sizeof * count > MAX_OBJECT_BYTES:
+            count = max(1, MAX_OBJECT_BYTES // max(elem.sizeof, 1))
+            truncated = True
+        obj_type = elem if count == 1 and not info else elem.array(count - 1)
+        try:
+            value = gdb.Value(addr).cast(obj_type.pointer()).dereference()
+            raw = bytes(gdb.selected_inferior().read_memory(addr, obj_type.sizeof))
+        except (gdb.error, gdb.MemoryError):
+            return None
+        obj = {"id": oid, "kind": region, "addr": hex(addr), "type": str(obj_type),
+               "size": obj_type.sizeof, "bytes": raw.hex(" ")}
+        if info:
+            obj.update(info)
+        if truncated:
+            obj["truncated"] = True
+        if text:
+            obj["text"] = raw.decode("utf-8", errors="replace")
+        self.objects[oid] = obj  # antes de seguir os ponteiros internos: evita laços
+        try:
+            obj["layout"] = describe_layout(value, obj_type)
+        except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
+            obj["layout_error"] = str(exc)
+            return oid
+        inner = {}
+        if live is None:
+            self._walk(value, 0, inner, depth + 1)
+        else:
+            for i in live:
+                if i < count:
+                    self._walk(value[i], i * elem.sizeof, inner, depth + 1)
+        attach_pointers(obj["layout"], inner)
+        return oid
+
+
+def attach_pointers(layout, pointers):
+    """Coloca `points_to` nos segmentos de ponteiro do layout, casando pelo offset."""
+    if not layout or not pointers:
+        return
+    for seg in layout.get("segments", []):
+        target = pointers.get(seg["offset"])
+        if target is not None and seg.get("pointer"):
+            seg["points_to"] = target
+
+
+# ---------------------------------------------------------------- auxiliares
+
+def _fields(val):
+    t = val.type.strip_typedefs()
+    if t.code not in (gdb.TYPE_CODE_STRUCT, gdb.TYPE_CODE_UNION):
+        return []
+    return [f for f in t.fields() if getattr(f, "bitpos", None) is not None]
+
+
+def _field(val, name):
+    for f in _fields(val):
+        if str(f.name) == name:
+            return val[f]
+    raise gdb.error(f"campo {name} não encontrado em {val.type}")
+
+
+def _offset_of(val, name):
+    for f in _fields(val):
+        if str(f.name) == name:
+            return f.bitpos // 8
+    return 0
+
+
+def _find(val, name, depth=0):
+    """Primeiro campo com esse nome, procurando em profundidade."""
+    if depth > MAX_DEPTH:
+        return None
+    for f in _fields(val):
+        if str(f.name) == name:
+            return val[f]
+    for f in _fields(val):
+        found = _find(val[f], name, depth + 1)
+        if found is not None:
+            return found
+    return None
+
+
+def _first_pointer(val, base, depth=0):
+    """(ponteiro, offset) do primeiro ponteiro dentro de `val`."""
+    t = val.type.strip_typedefs()
+    if t.code == gdb.TYPE_CODE_PTR:
+        return val, base
+    if depth > MAX_DEPTH:
+        return None, base
+    for f in _fields(val):
+        ptr, off = _first_pointer(val[f], base + f.bitpos // 8, depth + 1)
+        if ptr is not None:
+            return ptr, off
+    return None, base
+
+
+def _first_int(val, depth=0):
+    """Primeiro inteiro dentro de `val` (capacidade e índices vêm embrulhados em structs)."""
+    if val is None or depth > MAX_DEPTH:
+        return None
+    t = val.type.strip_typedefs()
+    if t.code == gdb.TYPE_CODE_INT:
+        return int(val)
+    for f in _fields(val):
+        found = _first_int(val[f], depth + 1)
+        if found is not None:
+            return found
+    return None

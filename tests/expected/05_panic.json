@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "source": "05_panic.rs",
  "stop_reason": "panic",
  "exit_code": 101,
@@ -21,7 +21,8 @@
      "line": 9,
      "locals": []
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 10,
@@ -56,7 +57,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "len",
@@ -71,6 +76,45 @@
        "changed": true
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -107,7 +151,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "len",
@@ -122,6 +170,45 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -140,7 +227,7 @@
        "decl_line": 4,
        "type": "&[i32]",
        "size": 16,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
        "value": "&[i32] [1, 2, 3]",
        "layout": {
@@ -151,7 +238,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut i32",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "length",
@@ -171,7 +262,7 @@
        "decl_line": 4,
        "type": "usize",
        "size": 8,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "0a 00 00 00 00 00 00 00",
        "value": "10",
        "layout": {
@@ -218,7 +309,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "len",
@@ -233,6 +328,45 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   },
@@ -252,7 +386,7 @@
        "decl_line": 4,
        "type": "&[i32]",
        "size": 16,
-       "addr": "A2",
+       "addr": "A3",
        "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
        "value": "&[i32] [1, 2, 3]",
        "layout": {
@@ -263,7 +397,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut i32",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "length",
@@ -283,7 +421,7 @@
        "decl_line": 4,
        "type": "usize",
        "size": 8,
-       "addr": "A3",
+       "addr": "A4",
        "bytes": "0a 00 00 00 00 00 00 00",
        "value": "10",
        "layout": {
@@ -330,7 +468,11 @@
           "size": 8,
           "role": "data",
           "type": "*mut u8",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
          },
          {
           "path": "len",
@@ -345,6 +487,45 @@
        "changed": false
       }
      ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
     }
    ]
   }

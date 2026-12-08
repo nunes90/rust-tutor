@@ -17,8 +17,9 @@ Variáveis de ambiente:
     RT_RUSTC      texto de `rustc --version`, gravado no trace
 
 Limitações conhecidas (ver docs/PLANEJAMENTO.md):
-    - não segue ponteiros para o heap (fase 2)
     - não sabe se um valor foi movido (fase 6)
+    - HashMap e outras estruturas com ponteiros para o meio de um bloco
+      aparecem só parcialmente
     - escopos do DWARF são aproximados: variáveis podem sumir antes da hora
 """
 
@@ -31,6 +32,7 @@ import time
 import gdb
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from heap import HeapStep, Mappings, Registry, attach_pointers  # noqa: E402
 from layout import describe_layout  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
@@ -43,10 +45,15 @@ MAX_STEPS = int(os.environ.get("RT_MAX_STEPS", "500"))
 TIMEOUT = float(os.environ.get("RT_TIMEOUT", "20"))
 RUSTC = os.environ.get("RT_RUSTC", "")
 
-TRACE_VERSION = 1
+TRACE_VERSION = 2
 MAX_VALUE_CHARS = 300
 
 state = {"panicked": False}
+registry = Registry()
+# Frames do usuário vivos e as linhas que cada um já executou: [(gdb.Frame, set())].
+# gdb.Frame compara pela identidade do frame, então o mesmo frame é reconhecido
+# de um passo para o outro.
+frame_history = []
 panic_bp = None
 
 
@@ -55,6 +62,15 @@ panic_bp = None
 def is_user_frame(frame):
     sal = frame.find_sal()
     return sal.symtab is not None and os.path.basename(sal.symtab.filename) == SOURCE
+
+
+def count_user_frames():
+    n = 0
+    frame = gdb.newest_frame()
+    while frame is not None:
+        n += is_user_frame(frame)
+        frame = frame.older()
+    return n
 
 
 def process_alive():
@@ -82,13 +98,69 @@ def on_stop(event):
 
 # ---------------------------------------------------------------- variáveis
 
-def collect_locals(frame, current_line):
+def executed_lines(frame):
+    for f, lines in frame_history:
+        if f == frame:
+            return lines
+    return set()
+
+
+def update_frame_history(user_frames):
+    """Mantém só os frames ainda vivos; frames novos começam sem linhas executadas."""
+    global frame_history
+    kept = []
+    for f in user_frames:
+        kept.append((f, executed_lines(f)))
+    frame_history = kept
+
+
+def first_body_line(frame):
+    """Primeira linha do corpo da função (depois da linha do `fn`), pela tabela de linhas."""
+    try:
+        fn = frame.function()
+        block = frame.block()
+        while block.function is None:
+            block = block.superblock
+        table = frame.find_sal().symtab.linetable()
+    except (RuntimeError, AttributeError):
+        return None
+    lines = [e.line for e in table if block.start <= e.pc < block.end and e.line > fn.line]
+    return min(lines) if lines else None
+
+
+def skip_to_body():
+    """Ao entrar numa função, avança sem registrar até a primeira linha do corpo.
+
+    O compilador pode adiantar código de linhas posteriores (por exemplo, guardar
+    um literal antes da primeira linha). Sem isso, o primeiro passo apareceria
+    numa linha fora de ordem.
+    """
+    frame = gdb.newest_frame()
+    target = first_body_line(frame)
+    if target is None:
+        return
+    for _ in range(50):
+        if not process_alive() or state["panicked"]:
+            return
+        current = gdb.newest_frame()
+        if current != frame or current.find_sal().line == target:
+            return
+        gdb.execute("step", to_string=True)
+        while process_alive() and not state["panicked"] and not is_user_frame(gdb.newest_frame()):
+            gdb.execute("finish", to_string=True)
+
+
+def collect_locals(frame, current_line, heap):
     """Variáveis visíveis na linha atual, da mais interna para a mais externa.
 
-    Sobe pelos blocos léxicos até o bloco da função. Uma variável só entra se
-    foi declarada antes da linha atual (evita mostrar lixo de um `let` futuro).
-    Com sombreamento, vale a declaração do bloco mais interno.
+    Sobe pelos blocos léxicos até o bloco da função. Com sombreamento, vale a
+    declaração do bloco mais interno. Uma variável local só entra se:
+      - foi declarada antes da linha atual (não mostra um `let` futuro), e
+      - o frame já executou alguma linha (no começo da função, a memória das
+        variáveis ainda tem lixo).
+    Argumentos entram sempre: já têm valor quando a função começa.
     """
+    started = bool(executed_lines(frame))
     seen = set()
     result = []
     try:
@@ -99,17 +171,17 @@ def collect_locals(frame, current_line):
         for sym in block:
             if not (sym.is_variable or sym.is_argument) or sym.name in seen:
                 continue
-            if not sym.is_argument and sym.line >= current_line:
+            if not sym.is_argument and (sym.line >= current_line or not started):
                 continue
             seen.add(sym.name)
-            result.append(describe_var(frame, sym))
+            result.append(describe_var(frame, sym, heap))
         if block.function is not None:
             break
         block = block.superblock
     return result
 
 
-def describe_var(frame, sym):
+def describe_var(frame, sym, heap):
     entry = {"name": sym.name, "is_arg": bool(sym.is_argument), "decl_line": sym.line}
     try:
         val = frame.read_var(sym)
@@ -128,21 +200,58 @@ def describe_var(frame, sym):
         entry["layout"] = describe_layout(val, sym.type)
     except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
         entry["layout_error"] = str(exc)
+        return entry
+    try:
+        attach_pointers(entry["layout"], heap.follow(val))
+    except (gdb.error, gdb.MemoryError, RuntimeError, StopIteration) as exc:
+        entry["heap_error"] = str(exc)
     return entry
 
 
 def snapshot():
     """Estado atual: frames do usuário, do mais recente ao mais antigo."""
-    frames = []
+    heap = HeapStep(registry, Mappings(gdb.current_progspace().filename))
+    user_frames = []
     frame = gdb.newest_frame()
     while frame is not None:
         if is_user_frame(frame):
-            sal = frame.find_sal()
-            frames.append({"function": frame.name(), "line": sal.line,
-                           "locals": collect_locals(frame, sal.line)})
+            user_frames.append(frame)
         frame = frame.older()
+    update_frame_history(user_frames)
+    frames = []
+    for frame in user_frames:
+        sal = frame.find_sal()
+        frames.append({"function": frame.name(), "line": sal.line,
+                       "locals": collect_locals(frame, sal.line, heap)})
+    objects = heap.object_list()
+    resolve_stack_pointers(frames, objects)
     line = frames[0]["line"] if frames else None
-    return {"line": line, "depth": len(frames), "stdout_len": file_size(STDOUT), "frames": frames}
+    return {"line": line, "depth": len(frames), "stdout_len": file_size(STDOUT),
+            "frames": frames, "heap": objects}
+
+
+def resolve_stack_pointers(frames, objects):
+    """Troca o endereço de um ponteiro para a stack pela variável que ele aponta.
+
+    `frame` conta a partir do frame mais recente (0), como em `frames`.
+    """
+    spans = []
+    for fi, frame in enumerate(frames):
+        for var in frame["locals"]:
+            if "addr" in var and var.get("size"):
+                start = int(var["addr"], 16)
+                spans.append((start, start + var["size"], fi, var["name"]))
+    layouts = [v.get("layout") for f in frames for v in f["locals"]] + [o.get("layout") for o in objects]
+    for layout in layouts:
+        for seg in (layout or {}).get("segments", []):
+            target = seg.get("points_to")
+            if not target or target.get("kind") != "stack":
+                continue
+            addr = int(target["addr"], 16)
+            for start, end, fi, name in spans:
+                if start <= addr < end:
+                    target.update({"frame": fi, "var": name, "offset": addr - start})
+                    break
 
 
 def mark_changes(steps):
@@ -226,6 +335,7 @@ def main():
     if STDIN:
         redirect = f"< {STDIN} " + redirect
     gdb.execute(f"run {redirect}", to_string=True)
+    skip_to_body()
 
     started = time.monotonic()
     steps = []
@@ -252,8 +362,13 @@ def main():
             stop_reason = "left_user_code"
             break
         steps.append(snapshot())
+        if frame_history:
+            frame_history[0][1].add(steps[-1]["line"])
+        depth_before = steps[-1]["depth"]
         try:
             step_into_user_code()
+            if process_alive() and not state["panicked"] and count_user_frames() > depth_before:
+                skip_to_body()
         except gdb.error as exc:
             stop_reason = "exited" if not process_alive() else f"gdb_error: {exc}"
             break

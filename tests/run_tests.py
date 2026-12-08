@@ -6,7 +6,8 @@
     python3 tests/run_tests.py 04_layout  # só os exemplos cujo nome contém o texto
 
 Antes de comparar, o trace é normalizado para não depender da máquina:
-    - endereços viram rótulos na ordem em que aparecem (A1, A2, ...);
+    - endereços (da stack, do heap e nos destinos de ponteiros) viram rótulos na
+      ordem em que aparecem (A1, A2, ...);
     - bytes de ponteiros, de padding e sem uso viram "??" (mudam a cada execução);
     - endereços dentro de textos viram 0x?;
     - a versão do rustc e o texto completo dos erros de compilação saem.
@@ -47,17 +48,27 @@ def normalize(trace, stdout):
         for frame in step["frames"]:
             f = {"function": frame["function"], "line": frame["line"], "locals": []}
             for var in frame["locals"]:
-                v = dict(var)
-                if "addr" in v:
-                    v["addr"] = label(v["addr"])
-                if "value" in v:
-                    v["value"] = re.sub(r"0x[0-9a-f]+", "0x?", v["value"])
-                if "bytes" in v:
-                    v["bytes"] = mask_bytes(v["bytes"], v.get("layout"))
-                f["locals"].append(v)
+                f["locals"].append(normalize_block(var, label))
             s["frames"].append(f)
+        s["heap"] = [normalize_block(obj, label) for obj in step.get("heap", [])]
         out["steps"].append(s)
     return out
+
+
+def normalize_block(block, label):
+    """Normaliza uma variável ou um objeto do heap (os dois têm addr, bytes e layout)."""
+    b = json.loads(json.dumps(block))
+    if "addr" in b:
+        b["addr"] = label(b["addr"])
+    if "value" in b:
+        b["value"] = re.sub(r"0x[0-9a-f]+", "0x?", b["value"])
+    if "bytes" in b:
+        b["bytes"] = mask_bytes(b["bytes"], b.get("layout"))
+    for seg in (b.get("layout") or {}).get("segments", []):
+        target = seg.get("points_to")
+        if target and "addr" in target:
+            target["addr"] = label(target["addr"])
+    return b
 
 
 def mask_bytes(text, layout):

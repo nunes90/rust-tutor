@@ -1,8 +1,8 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`.
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 2: a 1 mais o heap.
 
-## Versão 1 (fase 1)
+## Versão 1 (fase 1): stack e layout
 
 ```jsonc
 {
@@ -117,10 +117,46 @@ Em `variants`, cada variante lista seus campos achatados como `[caminho, offset,
 }
 ```
 
-## Planejado para a versão 2 (fase 2)
+## Versão 2 (fase 2): heap e ponteiros
 
-- Por passo, `heap`: objetos `{ "id": "h1", "addr": "...", "size": 3, "bytes": "...", "type": "str" }`.
-- Por segmento que é ponteiro, `points_to`: id de um objeto do heap ou caminho de uma variável da stack.
-- Rótulos estáveis de endereço já são usados nos testes (`A1`, `A2`); avaliar se valem no trace.
+Cada passo ganha `heap`, e os segmentos de ponteiro ganham `points_to`.
+
+### Objeto
+
+```jsonc
+{
+  "id": "h1",                         // estável no trace inteiro (endereço + tipo)
+  "kind": "heap",                     // heap | static (literal dentro do binário)
+  "addr": "0x5555555acd60",
+  "type": "[u8; 3]",
+  "size": 3,
+  "bytes": "3a 3a 31",
+  "layout": { "segments": [...], "enums": [...] },   // mesmo formato das variáveis
+  // só em coleções:
+  "collection": "String",             // Vec | String | VecDeque | HashMap | slice | str
+  "len": 3,
+  "capacity": 3,                      // Vec, String, VecDeque
+  "text": "::1",                      // String e str
+  "head": 7,                          // VecDeque: onde a fila começa no buffer circular
+  "buckets": 4, "occupied": [1],      // HashMap: posições do bloco e quais estão ocupadas
+  "truncated": true                   // objeto maior que 4096 bytes, cortado
+}
+```
+
+Um objeto aparece num passo só se for alcançável a partir das variáveis daquele passo. Quando um `Vec` é liberado, o objeto some no passo seguinte.
+
+### Destino de um ponteiro (`points_to`)
+
+```jsonc
+{ "kind": "heap", "id": "h1" }                         // ou "static"
+{ "kind": "heap", "id": "h7", "offset": 96 }           // aponta para dentro do objeto (HashMap)
+{ "kind": "stack", "addr": "0x7fff...", "frame": 0, "var": "n", "offset": 0 }
+{ "kind": "empty", "capacity": 0 }                     // Vec, String ou HashMap vazio
+{ "kind": "null", "addr": "0x0" }
+{ "kind": "invalid", "addr": "0x..." }                 // fora de memória legível (lixo)
+{ "kind": "unsized", "addr": "0x..." }                 // dyn Trait: tamanho desconhecido
+```
+
+Em `stack`, `frame` conta a partir do frame mais recente (0), como em `frames`.
 
 A fase 6 acrescenta `state` por variável: `live | moved | dropped`.

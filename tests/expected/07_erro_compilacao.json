@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "source": "07_erro_compilacao.rs",
  "stop_reason": "compile_error",
  "exit_code": null,

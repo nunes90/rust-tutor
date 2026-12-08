@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "source": "04_layout.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,7 +17,8 @@
      "line": 29,
      "locals": []
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 30,
@@ -73,7 +74,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 31,
@@ -165,7 +167,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 32,
@@ -325,7 +328,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 33,
@@ -589,7 +593,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 34,
@@ -876,7 +881,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 35,
@@ -904,7 +910,14 @@
           "size": 8,
           "role": "data",
           "type": "*mut i32",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A5",
+           "frame": 0,
+           "var": "n",
+           "offset": 0
+          }
          }
         ],
         "enums": [
@@ -1209,7 +1222,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 36,
@@ -1275,7 +1289,14 @@
           "size": 8,
           "role": "data",
           "type": "*mut i32",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A5",
+           "frame": 0,
+           "var": "n",
+           "offset": 0
+          }
          }
         ],
         "enums": [
@@ -1580,7 +1601,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 37,
@@ -1683,7 +1705,14 @@
           "size": 8,
           "role": "data",
           "type": "*mut i32",
-          "pointer": true
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A5",
+           "frame": 0,
+           "var": "n",
+           "offset": 0
+          }
          }
         ],
         "enums": [
@@ -1988,7 +2017,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   },
   {
    "line": 38,
@@ -2148,7 +2178,8 @@
       }
      ]
     }
-   ]
+   ],
+   "heap": []
   }
  ]
 }
