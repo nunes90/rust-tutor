@@ -30,6 +30,8 @@ cargo run -- serve --open --project ~/Projects/meu-projeto   # já abre um proje
 
 Na interface, "Arquivo" é o editor (com "Abrir .rs", arrastar um arquivo e "Baixar"); "Projeto Cargo" abre uma pasta com `Cargo.toml`. Os arquivos do projeto aparecem em abas, somente leitura: edite no seu editor e clique em Recarregar. O build vai para `~/.cache/rust-tutor/`, sem tocar no `target/` do projeto. Compilar roda o `build.rs` do projeto, como um `cargo build`: abra só projetos em que você confia.
 
+Em "Ferramentas" ficam uma calculadora de bits, um testador de regex (com o crate `regex` de verdade), o gráfico das classes Big-O e um analisador que estima a complexidade de cada função do código do editor.
+
 Desenvolvendo o frontend, com recarga automática (o servidor precisa estar rodando):
 
 ```sh

@@ -91,6 +91,68 @@ As respostas têm o mesmo formato de `/api/trace` e `/api/run`. O trace tem `pro
 
 Compilar roda o `build.rs` e as macros procedurais do projeto, como um `cargo build`. O único arquivo que pode aparecer na pasta do projeto é o `Cargo.lock`, se ele faltar.
 
+## `POST /api/regex`
+
+Pedido:
+
+```json
+{
+  "pattern": "(?P<ano>\\d{4})-(?P<mes>\\d{2})",
+  "text": "2026-12",
+  "flags": { "case_insensitive": false, "multi_line": false, "dot_matches_new_line": false, "ignore_whitespace": false, "swap_greed": false },
+  "replacement": "$mes/$ano"
+}
+```
+
+`flags` e `replacement` são opcionais. O padrão roda com o crate `regex` (a mesma sintaxe e o mesmo comportamento de um programa Rust). Todas as posições estão em unidades UTF-16, as do JavaScript.
+
+Resposta com `"status": "ok"`: `groups` (índice e nome de cada grupo), `matches` (até 1000, cada um com `start`, `end`, `text` e `captures`, um por grupo, `null` se o grupo não participou), `truncated`, `replaced` (o texto com `replace_all`, se veio `replacement`) e `explanation` (a estrutura do padrão, uma linha por nó com `depth`, `text` e o trecho `start`/`end`).
+
+Padrão inválido: `"status": "error"`, com `message` e, quando o parser sabe, o trecho `start`/`end` do erro. Padrão acima de 4 KB ou texto acima de 64 KB: `413`.
+
+## `POST /api/complexity`
+
+Pedido: `{ "code": "fn main() { ... }" }`
+
+O código é lido com o `syn` e não é executado nem compilado; basta a sintaxe estar correta. Resposta:
+
+```json
+{
+  "ok": true,
+  "error": null,
+  "functions": [
+    {
+      "name": "bolha",                    // métodos: "Tipo::metodo"
+      "line": 2, "end_line": 11,
+      "time": "O(n²)", "time_class": "n2",
+      "space": "O(1)", "space_class": "1",
+      "n_meaning": "n = tamanho de v",    // null quando não dá para dizer ou é tudo O(1)
+      "reasons": [
+        {
+          "line": 5,
+          "code": "for j in 0..n - 1 - i",
+          "text": "laço sobre `0..n - 1 - i`: n voltas, dentro de outro laço: O(n²) no total",
+          "kind": "time",                 // "time" ou "space"
+          "cost": "O(n²)",                // o que esta linha soma ao total, com os laços de fora
+          "dominant": true                // esta linha decide o resultado
+        }
+      ]
+    }
+  ]
+}
+```
+
+`time_class` e `space_class` são as classes da ferramenta Big-O (`1`, `log`, `n`, `nlogn`, `n2`, `n3`, `2n`, `fact`). Sintaxe inválida: `"ok": false` e `error` com `message`, `line` e `column`.
+
+As regras, resumidas (o detalhe está no começo de `server/src/complexity.rs`):
+
+- `for` sobre uma faixa ou coleção: n voltas; faixa de constantes (`0..10`, `0..TAM`): O(1). `while`/`loop` que divide ou dobra uma variável (`n /= 2`, `lo = meio + 1` com `meio = (lo + hi) / 2`): log n; os outros: n. Laços aninhados multiplicam.
+- Biblioteca padrão pelo tipo da coleção, que vem das declarações, dos parâmetros e dos campos de structs: `sort` n log n, `binary_search` log n, `contains` n numa `Vec` e 1 num `HashSet`, `insert` num `BTreeMap` log n, `Vec::insert` n, etc.
+- Cadeias de iterador (`v.iter().map(..).sum()`): n passos, vezes o custo das closures.
+- Funções do próprio código: o custo de quem é chamado entra no de quem chama.
+- Recursão: chamadas a si mesma num caminho (`if`/`match` pegam o maior ramo) e como o argumento encolhe. Uma com `n - 1`: n; duas ou mais: 2ⁿ; com `n / 2`: teorema mestre (busca binária log n, merge sort n log n); com `n - 1` dentro de um laço: n!; descer por um filho da árvore: n no pior caso; visitar todos os filhos: n.
+- Espaço extra: `vec![0; n]`, `collect`, cópias (`clone`, `to_vec`), `push` dentro de laços e a pilha da recursão. Não conta a entrada.
+
 ## Erros
 
 Status diferente de 200, com `{ "error": "mensagem" }`:
@@ -98,7 +160,7 @@ Status diferente de 200, com `{ "error": "mensagem" }`:
 | Status | Quando |
 |---|---|
 | 400 | pasta que não é um projeto Cargo, caminho relativo, binário inválido |
-| 413 | código ou entrada maiores que 64 KB |
+| 413 | código ou entrada maiores que 64 KB (no regex, padrão maior que 4 KB) |
 | 504 | a compilação ou o traçador passaram do tempo limite |
 | 500 | falha do servidor (por exemplo, o GDB não gravou o trace) |
 

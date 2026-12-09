@@ -39,6 +39,16 @@
   --fs-2: 1.125rem;
   --radius-control: 4px;
   color-scheme: light;
+
+  /* Paleta categórica validada (uma cor fixa por classe de complexidade). */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
 }
 
 :root[data-theme='dark'] {
@@ -48,6 +58,14 @@
   --ink-soft: #a3afbb;
   --rule: #4c5a68;
   --rule-soft: #2b3642;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
   --oxide: #4cc3be;
   --oxide-soft: #163b3b;
   --current: #3d3416;

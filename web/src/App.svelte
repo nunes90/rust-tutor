@@ -9,6 +9,7 @@
   import ArrayView from './lib/ArrayView.svelte';
   import { findArrays } from './lib/arrays';
   import StructureView from './lib/StructureView.svelte';
+  import ToolsView, { type Tool } from './lib/tools/ToolsView.svelte';
   import { learnSchema } from './lib/structures';
   import {
     fetchExamples, fetchHealth, fetchProjectRun, fetchProjectTrace, fetchRun, fetchTrace, openProject,
@@ -43,6 +44,16 @@
   let mode = $state<'trace' | 'run'>('trace');
   let runResult = $state<RunResponse | null>(null);
   let fontSize = $state(14);
+
+  /** Área do app: o código (passo a passo e execução) ou as ferramentas. */
+  let area = $state<'codigo' | 'ferramentas'>('codigo');
+  let tool = $state<Tool>('bits');
+  const TOOLS: { id: Tool; label: string }[] = [
+    { id: 'bits', label: 'Bits' },
+    { id: 'regex', label: 'Regex' },
+    { id: 'bigo', label: 'Big-O' },
+    { id: 'complexidade', label: 'Complexidade' },
+  ];
 
   /** De onde vem o código: um arquivo no editor ou um projeto Cargo no disco. */
   let source = $state<'file' | 'project'>('file');
@@ -425,6 +436,7 @@
   });
 
   function onkeydown(e: KeyboardEvent) {
+    if (area === 'ferramentas') return; // os atalhos são do passo a passo
     const target = e.target as HTMLElement;
     // Ctrl+Enter fora do editor (dentro dele, o próprio editor trata).
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !target.closest('.cm-editor')) {
@@ -477,6 +489,17 @@
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <span class="name">rust-tutor</span>
     </div>
+    <div class="modes area" role="radiogroup" aria-label="Área">
+      <button role="radio" aria-checked={area === 'codigo'} class:on={area === 'codigo'} onclick={() => (area = 'codigo')}>Código</button>
+      <button role="radio" aria-checked={area === 'ferramentas'} class:on={area === 'ferramentas'} onclick={() => (area = 'ferramentas')}>Ferramentas</button>
+    </div>
+    {#if area === 'ferramentas'}
+      <div class="tool-tabs" role="tablist" aria-label="Ferramenta">
+        {#each TOOLS as t (t.id)}
+          <button role="tab" aria-selected={tool === t.id} class:active={tool === t.id} onclick={() => (tool = t.id)}>{t.label}</button>
+        {/each}
+      </div>
+    {:else}
     <div class="modes" role="radiogroup" aria-label="Origem do código">
       <button role="radio" aria-checked={!inProject} class:on={!inProject} onclick={() => setSource('file')}>Arquivo</button>
       <button role="radio" aria-checked={inProject} class:on={inProject} onclick={() => setSource('project')}>Projeto Cargo</button>
@@ -539,6 +562,7 @@
     {#if trace && mode === 'trace'}
       <p class="version mono">{trace.rustc.split(' (')[0]}</p>
     {/if}
+    {/if}
     <div class="font" role="group" aria-label="Tamanho da fonte do editor">
       <button class="btn icon-btn" onclick={() => (fontSize = Math.max(11, fontSize - 1))} aria-label="Diminuir fonte">A−</button>
       <button class="btn icon-btn" onclick={() => (fontSize = Math.min(22, fontSize + 1))} aria-label="Aumentar fonte">A+</button>
@@ -553,6 +577,19 @@
     </button>
   </header>
 
+  {#if area === 'ferramentas'}
+    <ToolsView
+      {tool}
+      code={editorCode}
+      {fontSize}
+      readonly={inProject}
+      onchange={(c) => {
+        if (inProject) return;
+        code = c;
+        if (trace || runResult) stale = true;
+      }}
+    />
+  {:else}
   {#if hasSteps && mode === 'trace'}
     <div class="bar">
       <Controls
@@ -743,6 +780,7 @@
       {/if}
     </div>
   </main>
+  {/if}
 </div>
 
 <style>
@@ -750,6 +788,23 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+  }
+  .tool-tabs {
+    display: flex;
+    gap: 0.15rem;
+  }
+  .tool-tabs button {
+    height: 2rem;
+    padding: 0 0.85rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .tool-tabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
   }
   .top {
     display: flex;

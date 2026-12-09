@@ -6,6 +6,8 @@
 //! | `GET /api/examples` | exemplos de `examples/`, com código, entrada e capítulo do livro |
 //! | `POST /api/trace` | `{ code, stdin }` → trace (ver docs/formato-do-trace.md) |
 //! | `POST /api/run` | `{ code, stdin }` → saída da execução, sem trace |
+//! | `POST /api/regex` | `{ pattern, text, flags, replacement }` → correspondências, grupos, explicação |
+//! | `POST /api/complexity` | `{ code }` → tempo e espaço estimados de cada função, com as linhas |
 //! | `POST /api/project/open` | `{ path }` → binários e arquivos de um projeto Cargo |
 //! | `POST /api/project/trace` | `{ path, bin, stdin }` → trace do binário |
 //! | `POST /api/project/run` | `{ path, bin, stdin }` → saída da execução |
@@ -74,6 +76,8 @@ pub fn router(state: AppState) -> Router {
         .route("/api/examples", get(examples))
         .route("/api/trace", post(trace))
         .route("/api/run", post(run))
+        .route("/api/regex", post(regex))
+        .route("/api/complexity", post(complexity))
         .route("/api/project/open", post(project_open))
         .route("/api/project/trace", post(project_trace))
         .route("/api/project/run", post(project_run))
@@ -420,4 +424,50 @@ async fn project_run(
         }
     };
     Ok(Json(value))
+}
+
+// ------------------------------------------------------------------ regex
+
+/// Tamanho máximo do padrão (o texto usa o limite do código).
+const MAX_PATTERN_BYTES: usize = 4 * 1024;
+
+async fn regex(
+    State(state): State<AppState>,
+    Json(req): Json<crate::regex_tool::RegexRequest>,
+) -> Result<Json<crate::regex_tool::RegexResponse>, ApiError> {
+    if req.pattern.len() > MAX_PATTERN_BYTES
+        || req.text.len() > state.pipeline().config.limits.max_code_bytes
+    {
+        return Err(ApiError(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            "o padrão ou o texto passou do limite".into(),
+        ));
+    }
+    let response = tokio::task::spawn_blocking(move || crate::regex_tool::run(&req))
+        .await
+        .map_err(|e| ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    Ok(Json(response))
+}
+
+// ------------------------------------------------------------------ complexidade
+
+#[derive(Deserialize)]
+struct ComplexityRequest {
+    code: String,
+}
+
+async fn complexity(
+    State(state): State<AppState>,
+    Json(req): Json<ComplexityRequest>,
+) -> Result<Json<crate::complexity::ComplexityResponse>, ApiError> {
+    if req.code.len() > state.pipeline().config.limits.max_code_bytes {
+        return Err(ApiError(
+            StatusCode::PAYLOAD_TOO_LARGE,
+            "o código passou do limite".into(),
+        ));
+    }
+    let response = tokio::task::spawn_blocking(move || crate::complexity::analyze(&req.code))
+        .await
+        .map_err(|e| ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    Ok(Json(response))
 }

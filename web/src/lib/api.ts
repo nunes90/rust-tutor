@@ -58,3 +58,82 @@ export function fetchProjectTrace(root: string, bin: string, stdin: string): Pro
 export function fetchProjectRun(root: string, bin: string, stdin: string): Promise<RunResponse> {
   return post<RunResponse>('/api/project/run', { path: root, bin, stdin });
 }
+
+export interface RegexFlags {
+  case_insensitive: boolean;
+  multi_line: boolean;
+  dot_matches_new_line: boolean;
+  ignore_whitespace: boolean;
+  swap_greed: boolean;
+}
+
+export interface RegexCapture {
+  start: number;
+  end: number;
+  text: string;
+}
+
+export interface RegexMatch extends RegexCapture {
+  /** Um por grupo; o 0 é a correspondência inteira; null se o grupo não participou. */
+  captures: (RegexCapture | null)[];
+}
+
+export type RegexResult =
+  | {
+      status: 'ok';
+      groups: { index: number; name: string | null }[];
+      matches: RegexMatch[];
+      truncated: boolean;
+      replaced: string | null;
+      explanation: { depth: number; text: string; start: number; end: number }[];
+    }
+  | { status: 'error'; message: string; start: number | null; end: number | null };
+
+/** Roda o padrão com o crate regex no servidor. Posições em unidades UTF-16. */
+export function fetchRegex(
+  body: { pattern: string; text: string; flags: RegexFlags; replacement: string | null },
+  signal?: AbortSignal,
+): Promise<RegexResult> {
+  return request<RegexResult>('/api/regex', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    signal,
+  });
+}
+
+export interface ComplexityReason {
+  line: number;
+  code: string;
+  text: string;
+  kind: 'time' | 'space';
+  cost: string;
+  dominant: boolean;
+}
+
+export interface ComplexityFunction {
+  name: string;
+  line: number;
+  end_line: number;
+  time: string;
+  time_class: string;
+  space: string;
+  space_class: string;
+  n_meaning: string | null;
+  reasons: ComplexityReason[];
+}
+
+export interface ComplexityResult {
+  ok: boolean;
+  error: { message: string; line: number; column: number } | null;
+  functions: ComplexityFunction[];
+}
+
+export function fetchComplexity(code: string, signal?: AbortSignal): Promise<ComplexityResult> {
+  return request<ComplexityResult>('/api/complexity', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ code }),
+    signal,
+  });
+}

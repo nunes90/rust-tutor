@@ -549,3 +549,68 @@ async fn trace_mostra_emprestimos_ate_o_ultimo_uso() {
     assert!(numeros_at(23).get("borrowed").is_none());
     assert_eq!(numeros_at(26)["borrowed"][0]["mut"], true);
 }
+
+#[tokio::test]
+async fn regex_com_o_crate_de_verdade() {
+    let (status, _, r) = send(
+        &app().await,
+        "POST",
+        "/api/regex",
+        Some(json!({
+            "pattern": r"(?P<n>\d+)",
+            "text": "ação 12 e 345",
+            "flags": { "case_insensitive": false },
+            "replacement": "<$n>",
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{r}");
+    assert_eq!(r["status"], "ok");
+    assert_eq!(r["matches"].as_array().unwrap().len(), 2);
+    assert_eq!(r["matches"][0]["start"], 5); // UTF-16: "ação " tem 5 unidades
+    assert_eq!(r["replaced"], "ação <12> e <345>");
+    let (_, _, e) = send(
+        &app().await,
+        "POST",
+        "/api/regex",
+        Some(json!({ "pattern": "a(?<=b)", "text": "" })),
+    )
+    .await;
+    assert_eq!(e["status"], "error");
+    assert!(e["message"].as_str().unwrap().contains("look-around"));
+}
+
+#[tokio::test]
+async fn complexidade_por_funcao() {
+    let code = "fn bolha(v: &mut [i32]) {\n    for i in 0..v.len() {\n        for j in 0..v.len() - 1 - i {\n            if v[j] > v[j + 1] { v.swap(j, j + 1); }\n        }\n    }\n}\n\nfn main() {\n    let mut v = vec![3, 1, 2];\n    bolha(&mut v);\n}\n";
+    let (status, _, r) = send(
+        &app().await,
+        "POST",
+        "/api/complexity",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{r}");
+    assert_eq!(r["ok"], true);
+    let bolha = &r["functions"][0];
+    assert_eq!(bolha["name"], "bolha");
+    assert_eq!(bolha["time"], "O(n²)");
+    assert_eq!(bolha["time_class"], "n2");
+    assert_eq!(bolha["space"], "O(1)");
+    let dominante = bolha["reasons"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["dominant"] == true)
+        .unwrap();
+    assert_eq!(dominante["line"], 3);
+    let (_, _, e) = send(
+        &app().await,
+        "POST",
+        "/api/complexity",
+        Some(json!({ "code": "fn main( {" })),
+    )
+    .await;
+    assert_eq!(e["ok"], false);
+    assert_eq!(e["error"]["line"], 1);
+}

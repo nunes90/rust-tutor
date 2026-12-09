@@ -293,12 +293,14 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 - [ ] Pilha e fila com `Vec` e `VecDeque` já aparecem na aba Array; `HashMap` e `BinaryHeap` como estruturas próprias ficam para depois
 - [ ] Botões de operação (inserir, remover, buscar) que editam o programa e rodam de novo
 
-### Fase 8: ferramentas (2 semanas)
+### Fase 8: ferramentas (feita em 9/12)
 
-- [ ] Bits: escolher o tipo (`u8` a `i128`), ver a representação em binário, AND, OR, XOR, NOT, deslocamentos, overflow e as variantes `wrapping_*`, `checked_*`, `saturating_*`
-- [ ] Gráfico Big-O
-- [ ] Regex com a sintaxe do crate `regex` (compilado para WebAssembly ou via servidor)
-- [ ] Analisador de complexidade por heurística (laços aninhados, recursão); opcional
+A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
+
+- [x] Bits: escolher o tipo (`u8` a `i128`), ver a representação em binário, AND, OR, XOR, NOT, deslocamentos, overflow e as variantes `wrapping_*`, `checked_*`, `saturating_*`. Conferido contra 12.870 casos gerados por um programa Rust (`tests/tools/gen_bits.rs`)
+- [x] Gráfico Big-O: as oito classes, escala linear ou logarítmica, valores no ponto do mouse, tabela com o tempo estimado para um n escolhido e exemplos em Rust. n! entre os inteiros segue a função gama (sem degraus)
+- [x] Regex com a sintaxe do crate `regex`, via servidor (`POST /api/regex`): correspondências, grupos nomeados, substituição, explicação do padrão a partir da árvore do `regex-syntax` e o erro marcado no padrão
+- [x] Analisador de complexidade (`POST /api/complexity`), com o `syn`: tempo e espaço extra de cada função, por laços, recursão (teorema mestre, 2ⁿ, n!) e o custo da biblioteca padrão pelo tipo da coleção. Cada parte aponta a linha; passar o mouse destaca a linha no editor
 
 ### Fase 9: compartilhar e publicar (2 a 3 semanas)
 
@@ -330,5 +332,6 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 
 ## 8. Próximos passos
 
-1. Fase 7: exemplos por capítulo do livro, algoritmos e estruturas de dados dirigidos por programas Rust.
-2. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).
+1. Fase 7, o que falta: os algoritmos (com a árvore de chamadas da recursão) e a tabela de complexidade, que pode usar o analisador da fase 8.
+2. Fase 9: compartilhar e publicar.
+3. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).
