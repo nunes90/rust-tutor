@@ -165,7 +165,7 @@ async fn health(State(state): State<AppState>) -> Json<Value> {
         "rustc": p.rustc_version,
         "gdb": p.gdb_version,
         "edition": EDITION,
-        "trace_version": 4,
+        "trace_version": 5,
         "project": state.0.initial_project.as_ref().map(|p| p.to_string_lossy()),
     }))
 }

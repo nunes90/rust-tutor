@@ -8,6 +8,7 @@
   import RegexTool from './RegexTool.svelte';
   import BigOTool from './BigOTool.svelte';
   import ComplexityTool from './ComplexityTool.svelte';
+  import type { Example } from '../types';
 
   interface Props {
     tool: Tool;
@@ -16,8 +17,10 @@
     fontSize: number;
     readonly: boolean;
     onchange: (code: string) => void;
+    examples: Example[];
+    onopenexample: (name: string) => void;
   }
-  let { tool, code, fontSize, readonly, onchange }: Props = $props();
+  let { tool, code, fontSize, readonly, onchange, examples, onopenexample }: Props = $props();
 </script>
 
 <div class="tools">
@@ -28,7 +31,7 @@
   {:else if tool === 'bigo'}
     <BigOTool />
   {:else if tool === 'complexidade'}
-    <ComplexityTool {code} {fontSize} {readonly} {onchange} />
+    <ComplexityTool {code} {fontSize} {readonly} {onchange} {examples} {onopenexample} />
   {/if}
 </div>
 

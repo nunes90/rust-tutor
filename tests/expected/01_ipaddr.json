@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "01_ipaddr.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_01_ipaddr::main",
      "file": "01_ipaddr.rs",
      "line": 11,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_01_ipaddr::main",
      "file": "01_ipaddr.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "_home",
@@ -161,6 +163,7 @@
      "function": "ex_01_ipaddr::main",
      "file": "01_ipaddr.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "_loopback",
@@ -427,6 +430,7 @@
      "function": "ex_01_ipaddr::main",
      "file": "01_ipaddr.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "_home",
@@ -546,5 +550,6 @@
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {}
 }

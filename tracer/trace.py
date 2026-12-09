@@ -46,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from heap import HeapStep, Mappings, Registry, attach_pointers  # noqa: E402
 from layout import describe_layout  # noqa: E402
 import borrows  # noqa: E402
+import values  # noqa: E402
 import ownership  # noqa: E402
 
 CRATE = os.environ["RT_CRATE"]
@@ -65,15 +66,23 @@ RUSTC = os.environ.get("RT_RUSTC", "")
 EDITION = os.environ.get("RT_EDITION", "2024")
 OWNERSHIP_ON = os.environ.get("RT_OWNERSHIP", "1") != "0"
 
-TRACE_VERSION = 4
+TRACE_VERSION = 5
 MAX_VALUE_CHARS = 300
 
-state = {"panicked": False, "signal": None}
+state = {"panicked": False, "signal": None, "entered": False}
 registry = Registry()
 # Frames do usuário vivos e as linhas que cada um já executou, em ordem: [(gdb.Frame, [])].
 # gdb.Frame compara pela identidade do frame, então o mesmo frame é reconhecido
 # de um passo para o outro.
 frame_history = []
+# Chamadas vivas, do frame mais recente ao mais antigo: [(gdb.Frame, id)]. O id
+# distingue duas chamadas que ocupam o mesmo lugar na stack (fib(n - 1) e depois
+# fib(n - 2)): o gdb.Frame das duas é igual, mas a segunda passou pelo primeiro
+# endereço da função (EntryCatcher, que marca state["entered"]).
+live_calls = []
+next_call_id = [1]
+# Valor devolvido por cada chamada que já terminou: {id: texto}.
+returns = {}
 # Eventos de ownership por função, vindos da MIR (ou vazio, se a análise falhar).
 ownership_info = {}
 panic_bp = None
@@ -191,6 +200,71 @@ def on_stop(event):
 def stopped():
     """O programa terminou, entrou em pânico ou recebeu um sinal (SIGABRT, SIGSEGV...)."""
     return not process_alive() or state["panicked"] or state["signal"] is not None
+
+
+# ---------------------------------------------------------------- chamadas
+
+class EntryCatcher(gdb.Breakpoint):
+    """No primeiro endereço de uma função do usuário: marca que uma chamada começou.
+
+    Só uma instrução `call` chega ali (o resto da função nunca volta ao começo
+    do prólogo), então passar por ele é sempre uma chamada nova. Não para o
+    programa: o passo segue como se o breakpoint não existisse.
+    """
+
+    def stop(self):
+        state["entered"] = True
+        return False
+
+
+class ReturnCatcher(gdb.FinishBreakpoint):
+    """Guarda o valor devolvido por uma chamada, sem parar o programa."""
+
+    def __init__(self, frame, call_id):
+        super().__init__(frame, internal=True)
+        self.call_id = call_id
+
+    def stop(self):
+        try:
+            value = self.return_value
+        except (gdb.error, RuntimeError):
+            value = None
+        returns[self.call_id] = values.describe(value) if value is not None else None
+        return False
+
+    def out_of_scope(self):
+        pass
+
+
+def assign_call_ids(user_frames):
+    """Id de cada frame do usuário, do mais recente ao mais antigo."""
+    global live_calls
+    entered = state["entered"]
+    state["entered"] = False
+    ids = []
+    kept = []
+    old = list(live_calls)
+    for i, frame in enumerate(user_frames):
+        found = None
+        for f, cid in old:
+            if f == frame:
+                found = cid
+                break
+        if found is not None and i == 0 and entered and len(user_frames) <= len(old):
+            # mesmo lugar da stack, chamada nova (ver live_calls)
+            found = None
+        if found is None:
+            found = next_call_id[0]
+            next_call_id[0] += 1
+            try:
+                if frame.older() is not None:
+                    ReturnCatcher(frame, found)
+            except (gdb.error, ValueError, RuntimeError):
+                pass
+        ids.append(found)
+        kept.append((frame, found))
+    live_calls = kept
+    return ids
 
 
 # ---------------------------------------------------------------- variáveis
@@ -400,6 +474,7 @@ def snapshot():
             user_frames.append(frame)
         frame = frame.older()
     update_frame_history(user_frames)
+    call_ids = assign_call_ids(user_frames)
     frames = []
     for i, frame in enumerate(user_frames):
         sal = frame.find_sal()
@@ -407,7 +482,7 @@ def snapshot():
         # empréstimos reservados (ver borrows.state_at).
         callee = ownership.function_key(user_frames[i - 1].name()) if i > 0 else None
         entry = {"function": frame.name(), "file": file_key(sal.symtab), "line": sal.line,
-                 "locals": collect_locals(frame, sal.line, heap, callee)}
+                 "call": call_ids[i], "locals": collect_locals(frame, sal.line, heap, callee)}
         label = impl_label(frame.name() or "", entry["locals"])
         if label:
             entry["label"] = label
@@ -541,8 +616,10 @@ def break_on_user_functions():
         if sym is None or not sym.is_function or file_key(sym.symtab) is None or is_derived(sym):
             continue
         try:
-            addr = after_prologue(int(sym.value().address), sym.symtab)
+            start = int(sym.value().address)
+            addr = after_prologue(start, sym.symtab)
             created.append(gdb.Breakpoint(f"*{addr:#x}", internal=True))
+            created.append(EntryCatcher(f"*{start:#x}", internal=True))
         except (gdb.error, RuntimeError):
             continue
     return created
@@ -698,6 +775,7 @@ def main():
         "compile_errors": [],
         "ownership": ownership_status,
         "steps": steps,
+        "returns": {str(k): v for k, v in sorted(returns.items())},
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(trace, fh, ensure_ascii=False, indent=1)

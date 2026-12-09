@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "02_funcoes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 9,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -74,6 +76,7 @@
      "function": "ex_02_funcoes::quadrado",
      "file": "02_funcoes.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "x",
@@ -107,6 +110,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -149,6 +153,7 @@
      "function": "ex_02_funcoes::quadrado",
      "file": "02_funcoes.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "x",
@@ -182,6 +187,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -224,6 +230,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "b",
@@ -292,6 +299,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "c",
@@ -386,6 +394,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "b",
@@ -454,6 +463,7 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 16,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -522,10 +532,14 @@
      "function": "ex_02_funcoes::main",
      "file": "02_funcoes.rs",
      "line": 17,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "9"
+ }
 }

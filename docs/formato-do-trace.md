@@ -1,6 +1,6 @@
 # Formato do trace
 
-O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 4: a 3 mais o arquivo de cada passo, para projetos Cargo com vários arquivos, e os empréstimos (campos novos e opcionais, sem mudar os antigos).
+O `trace.json` é o contrato entre o traçador e o frontend. Qualquer mudança incompatível sobe o campo `version`. A versão atual é a 5: a 4 mais o número de cada chamada e os valores de retorno (campos novos, sem mudar os antigos).
 
 ## Versão 1 (fase 1): stack e layout
 
@@ -236,3 +236,22 @@ Numa closure, as variáveis capturadas trazem `captured` (`mode`: `ref`, `mut` o
 Frames de métodos de impl de trait trazem `label` com o tipo do `self` (`"Nome::drop"`), porque `function` vem como `"crate::{impl#1}::drop"`.
 
 `active` false: o último uso já passou; a variável existe, mas não pode mais ser usada. `invalidated`: depois disso, o dono foi emprestado com `&mut`, reatribuído, movido ou liberado (na linha `changed_at`), então o endereço pode não valer mais (um `push` pode ter realocado o buffer). Uma referência invalidada não tem `points_to`; uma só encerrada, sim.
+
+## Versão 5 (fase 7): chamadas e retornos
+
+Cada frame traz `call`, o número da chamada (1 é o `main`, e os seguintes seguem a ordem em que as chamadas começam). Ele distingue duas chamadas que ocupam o mesmo lugar da stack, como `fib(n - 1)` e depois `fib(n - 2)`: a segunda passa pelo breakpoint de entrada da função e ganha um número novo.
+
+```jsonc
+"frames": [
+  { "function": "ex_26_recursao::fib", "line": 13, "call": 10, "locals": [ ... ] },
+  { "function": "ex_26_recursao::fib", "line": 16, "call": 9, "locals": [ ... ] }
+]
+```
+
+No topo, `returns` guarda o valor que cada chamada devolveu, pelo número (capturado com um `FinishBreakpoint` no fim de cada chamada). `null`: a função devolve `()` ou o valor não pôde ser lido. Chamadas que não terminaram (o `main`, um pânico) não aparecem.
+
+```jsonc
+"returns": { "2": "24", "7": "Some(4)", "9": "\"oi, Ana\"", "12": "Ok(360)" }
+```
+
+O texto segue o `{:?}` do Rust (`tracer/values.py`): `String` entre aspas, `Vec` como `[1, 2, 3]` (até 8 itens), enums como `Some(4)`, structs como `Ponto { x: 1, y: 2 }`, `Box` transparente; até 160 caracteres.

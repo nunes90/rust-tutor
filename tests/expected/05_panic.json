@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "05_panic.rs",
  "stop_reason": "panic",
  "exit_code": 101,
@@ -21,6 +21,7 @@
      "function": "ex_05_panic::main",
      "file": "05_panic.rs",
      "line": 9,
+     "call": 1,
      "locals": []
     }
    ],
@@ -36,6 +37,7 @@
      "function": "ex_05_panic::main",
      "file": "05_panic.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -135,6 +137,7 @@
      "function": "ex_05_panic::main",
      "file": "05_panic.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -234,6 +237,7 @@
      "function": "ex_05_panic::pegar",
      "file": "05_panic.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "v",
@@ -305,6 +309,7 @@
      "function": "ex_05_panic::main",
      "file": "05_panic.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -414,6 +419,7 @@
      "function": "ex_05_panic::pegar",
      "file": "05_panic.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "v",
@@ -485,6 +491,7 @@
      "function": "ex_05_panic::main",
      "file": "05_panic.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -583,5 +590,6 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {}
 }

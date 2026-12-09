@@ -46,7 +46,8 @@ def normalize(trace, stdout):
         s = {k: step.get(k) for k in ("file", "line", "depth", "stdout_len", "panic") if k in step}
         s["frames"] = []
         for frame in step["frames"]:
-            f = {"function": frame["function"], "file": frame.get("file"), "line": frame["line"], "locals": []}
+            f = {"function": frame["function"], "file": frame.get("file"), "line": frame["line"],
+                 "call": frame.get("call"), "locals": []}
             if "label" in frame:
                 f["label"] = frame["label"]
             for var in frame["locals"]:
@@ -54,6 +55,8 @@ def normalize(trace, stdout):
             s["frames"].append(f)
         s["heap"] = [normalize_block(obj, label) for obj in step.get("heap", [])]
         out["steps"].append(s)
+    out["returns"] = {k: (re.sub(r"0x[0-9a-f]+", "0x?", v) if isinstance(v, str) else v)
+                      for k, v in (trace.get("returns") or {}).items()}
     return out
 
 

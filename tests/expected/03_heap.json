@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "03_heap.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 4,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 5,
+     "call": 1,
      "locals": [
       {
        "name": "s",
@@ -125,6 +127,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 6,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -300,6 +303,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 7,
+     "call": 1,
      "locals": [
       {
        "name": "b",
@@ -528,6 +532,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "t",
@@ -799,6 +804,7 @@
      "function": "ex_03_heap::main",
      "file": "03_heap.rs",
      "line": 9,
+     "call": 1,
      "locals": [
       {
        "name": "b",
@@ -984,5 +990,6 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {}
 }

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "13_closures.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 7,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "base",
@@ -74,6 +76,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -168,6 +171,7 @@
      "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
      "file": "13_closures.rs",
      "line": 3,
+     "call": 2,
      "locals": [
       {
        "name": "f",
@@ -235,6 +239,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -329,6 +334,7 @@
      "function": "ex_13_closures::main::{closure#0}",
      "file": "13_closures.rs",
      "line": 9,
+     "call": 3,
      "locals": [
       {
        "name": "x",
@@ -389,6 +395,7 @@
      "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
      "file": "13_closures.rs",
      "line": 3,
+     "call": 2,
      "locals": [
       {
        "name": "f",
@@ -465,6 +472,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -559,6 +567,7 @@
      "function": "ex_13_closures::main::{closure#0}",
      "file": "13_closures.rs",
      "line": 11,
+     "call": 3,
      "locals": [
       {
        "name": "x",
@@ -619,6 +628,7 @@
      "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
      "file": "13_closures.rs",
      "line": 3,
+     "call": 2,
      "locals": [
       {
        "name": "f",
@@ -695,6 +705,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -789,6 +800,7 @@
      "function": "ex_13_closures::aplicar<ex_13_closures::main::{closure_env#0}>",
      "file": "13_closures.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "f",
@@ -856,6 +868,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -950,6 +963,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -1061,6 +1075,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "contador",
@@ -1198,6 +1213,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -1387,6 +1403,7 @@
      "function": "ex_13_closures::main::{closure#1}",
      "file": "13_closures.rs",
      "line": 15,
+     "call": 4,
      "locals": [
       {
        "name": "contador",
@@ -1421,6 +1438,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -1619,6 +1637,7 @@
      "function": "ex_13_closures::main::{closure#1}",
      "file": "13_closures.rs",
      "line": 16,
+     "call": 4,
      "locals": [
       {
        "name": "contador",
@@ -1653,6 +1672,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -1851,6 +1871,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -2040,6 +2061,7 @@
      "function": "ex_13_closures::main::{closure#1}",
      "file": "13_closures.rs",
      "line": 15,
+     "call": 5,
      "locals": [
       {
        "name": "contador",
@@ -2074,6 +2096,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -2272,6 +2295,7 @@
      "function": "ex_13_closures::main::{closure#1}",
      "file": "13_closures.rs",
      "line": 16,
+     "call": 5,
      "locals": [
       {
        "name": "contador",
@@ -2306,6 +2330,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -2504,6 +2529,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 19,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -2684,6 +2710,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 20,
+     "call": 1,
      "locals": [
       {
        "name": "incrementar",
@@ -2864,6 +2891,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 21,
+     "call": 1,
      "locals": [
       {
        "name": "nome",
@@ -3128,6 +3156,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 25,
+     "call": 1,
      "locals": [
       {
        "name": "saudar",
@@ -3435,6 +3464,7 @@
      "function": "ex_13_closures::main::{closure#2}",
      "file": "13_closures.rs",
      "line": 22,
+     "call": 6,
      "locals": [
       {
        "name": "nome",
@@ -3488,6 +3518,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 25,
+     "call": 1,
      "locals": [
       {
        "name": "saudar",
@@ -3804,6 +3835,7 @@
      "function": "ex_13_closures::main::{closure#2}",
      "file": "13_closures.rs",
      "line": 24,
+     "call": 6,
      "locals": [
       {
        "name": "nome",
@@ -3857,6 +3889,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 25,
+     "call": 1,
      "locals": [
       {
        "name": "saudar",
@@ -4173,6 +4206,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -4591,6 +4625,7 @@
      "function": "ex_13_closures::main::{closure#3}",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 7,
      "locals": [
       {
        "name": "n",
@@ -4631,6 +4666,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -5069,6 +5105,7 @@
      "function": "ex_13_closures::main::{closure#3}",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 8,
      "locals": [
       {
        "name": "n",
@@ -5109,6 +5146,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -5547,6 +5585,7 @@
      "function": "ex_13_closures::main::{closure#3}",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 9,
      "locals": [
       {
        "name": "n",
@@ -5587,6 +5626,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -6025,6 +6065,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "dobrados",
@@ -6525,6 +6566,7 @@
      "function": "ex_13_closures::main",
      "file": "13_closures.rs",
      "line": 28,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -6933,5 +6975,15 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {
+  "2": "15",
+  "3": "15",
+  "4": null,
+  "5": null,
+  "6": "\"oi, Ana\"",
+  "7": "2",
+  "8": "4",
+  "9": "6"
+ }
 }

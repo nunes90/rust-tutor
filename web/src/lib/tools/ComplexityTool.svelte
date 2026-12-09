@@ -2,7 +2,8 @@
   // Analisador de complexidade: o servidor lê o código com o `syn` e estima o
   // tempo e o espaço de cada função, com as linhas que justificam cada parte.
   import Editor from '../Editor.svelte';
-  import type { CompileError } from '../types';
+  import type { CompileError, Example } from '../types';
+  import { ALGORITHMS, sameEstimate } from './algorithms';
   import { fetchComplexity, type ComplexityFunction, type ComplexityResult } from '../api';
   import { CLASSES } from './bigo';
   import { inlineCode } from './complexity';
@@ -13,8 +14,30 @@
     /** Arquivo de projeto: o código vem do disco, não dá para editar aqui. */
     readonly: boolean;
     onchange: (code: string) => void;
+    /** Exemplos da galeria, para a tabela de algoritmos. */
+    examples: Example[];
+    /** Abre um exemplo da galeria no editor. */
+    onopenexample: (name: string) => void;
   }
-  let { code, fontSize, readonly, onchange }: Props = $props();
+  let { code, fontSize, readonly, onchange, examples, onopenexample }: Props = $props();
+
+  /** O que o analisador estima para cada função da tabela ("exemplo:função"). */
+  let estimates = $state<Map<string, { time: string; space: string }>>(new Map());
+  $effect(() => {
+    const wanted = [...new Set(ALGORITHMS.map((a) => a.example))];
+    const controller = new AbortController();
+    Promise.all(
+      wanted.map(async (name) => {
+        const ex = examples.find((e) => e.name === name);
+        if (!ex) return [];
+        const r = await fetchComplexity(ex.code, controller.signal);
+        return r.functions.map((f) => [`${name}:${f.name}`, { time: f.time, space: f.space }] as const);
+      }),
+    )
+      .then((lists) => (estimates = new Map(lists.flat())))
+      .catch(() => {});
+    return () => controller.abort();
+  });
 
   let result = $state<ComplexityResult | null>(null);
   let failure = $state<string | null>(null);
@@ -188,6 +211,54 @@
       {/if}
     </div>
   </div>
+
+  <section class="algos" aria-labelledby="algos-title">
+    <h2 id="algos-title">Algoritmos da galeria</h2>
+    <p class="soft">
+      O custo conhecido de cada algoritmo, no melhor, no médio e no pior caso, ao lado do que o analisador estima lendo o
+      código do exemplo. O analisador olha o pior caso e usa uma variável só.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Algoritmo</th>
+            <th scope="col">Melhor</th>
+            <th scope="col">Médio</th>
+            <th scope="col">Pior</th>
+            <th scope="col">Espaço extra</th>
+            <th scope="col">Analisador</th>
+            <th scope="col"><span class="visually-hidden">Exemplo</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {#each ALGORITHMS as a (a.example + a.fn)}
+            {@const est = estimates.get(`${a.example}:${a.fn}`)}
+            <tr>
+              <th scope="row">
+                <span class="algo">{a.name}</span>
+                <code class="algo-fn">{a.fn}</code>
+                {#if a.note}<span class="note">{a.note}</span>{/if}
+              </th>
+              <td class="mono">{a.best}</td>
+              <td class="mono">{a.average}</td>
+              <td class="mono strong">{a.worst}</td>
+              <td class="mono">{a.space}</td>
+              <td class="mono">
+                {#if est}
+                  {est.time}
+                  {#if sameEstimate(a.worst, est.time)}<span class="agree">{a.worst.includes('m') ? 'confere, com n = m' : 'confere com o pior caso'}</span>{:else}<span class="differ">difere</span>{/if}
+                {:else}
+                  <span class="soft">—</span>
+                {/if}
+              </td>
+              <td><button class="btn" onclick={() => onopenexample(a.example)} disabled={!examples.some((e) => e.name === a.example)}>Abrir no editor</button></td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  </section>
 </section>
 
 <style>
@@ -420,6 +491,78 @@
   .reason:hover .decides,
   .reason.on .decides {
     color: inherit;
+  }
+  .algos {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .algos h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .algos > p {
+    margin: 0;
+    max-width: 80ch;
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--fs-1);
+  }
+  thead th {
+    text-align: left;
+    font-weight: 400;
+    font-size: var(--fs-0);
+    color: var(--ink-soft);
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  tbody th,
+  tbody td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+    text-align: left;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  .algo {
+    font-weight: 700;
+    display: block;
+  }
+  .algo-fn {
+    display: block;
+    font-size: var(--fs-0);
+    color: var(--ink-soft);
+  }
+  .note {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--fs-0);
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+  .mono {
+    font-family: var(--font-code);
+    white-space: nowrap;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .agree,
+  .differ {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .differ {
+    color: var(--danger);
   }
   .caveat {
     margin: 0.5rem 0 0;

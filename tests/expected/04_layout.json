@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "04_layout.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 29,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -94,6 +96,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "t",
@@ -195,6 +198,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -367,6 +371,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -646,6 +651,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "n",
@@ -951,6 +957,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 35,
+     "call": 1,
      "locals": [
       {
        "name": "r",
@@ -1321,6 +1328,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 36,
+     "call": 1,
      "locals": [
       {
        "name": "d",
@@ -1732,6 +1740,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 37,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -2183,6 +2192,7 @@
      "function": "ex_04_layout::main",
      "file": "04_layout.rs",
      "line": 38,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -2345,5 +2355,6 @@
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {}
 }

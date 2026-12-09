@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "06_entrada.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 5,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 6,
+     "call": 1,
      "locals": [
       {
        "name": "linha",
@@ -93,6 +95,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 7,
+     "call": 1,
      "locals": [
       {
        "name": "linha",
@@ -186,6 +189,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "n",
@@ -305,6 +309,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 9,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -450,6 +455,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -667,6 +673,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -884,6 +891,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1101,6 +1109,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1318,6 +1327,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1535,6 +1545,7 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1752,10 +1763,12 @@
      "function": "ex_06_entrada::main",
      "file": "06_entrada.rs",
      "line": 13,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {}
 }

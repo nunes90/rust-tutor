@@ -419,7 +419,7 @@ impl Pipeline {
     /// dizem o arquivo de cada um).
     pub fn compile_error_trace(&self, errors: &[CompileError], project: Option<&str>) -> Value {
         serde_json::json!({
-            "version": 4,
+            "version": 5,
             "source": if project.is_some() { None } else { Some(SOURCE) },
             "project": project.map(|bin| serde_json::json!({ "bin": bin })),
             "rustc": self.rustc_version,

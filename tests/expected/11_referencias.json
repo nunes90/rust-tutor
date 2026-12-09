@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "11_referencias.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 14,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -152,6 +154,7 @@
      "function": "ex_11_referencias::Ponto::mover",
      "file": "11_referencias.rs",
      "line": 9,
+     "call": 2,
      "locals": [
       {
        "name": "self",
@@ -218,6 +221,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -347,6 +351,7 @@
      "function": "ex_11_referencias::Ponto::mover",
      "file": "11_referencias.rs",
      "line": 10,
+     "call": 2,
      "locals": [
       {
        "name": "self",
@@ -413,6 +418,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -542,6 +548,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 16,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -662,6 +669,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "segundo",
@@ -833,6 +841,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "y",
@@ -1037,6 +1046,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 19,
+     "call": 1,
      "locals": [
       {
        "name": "caixa",
@@ -1301,6 +1311,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 20,
+     "call": 1,
      "locals": [
       {
        "name": "campo",
@@ -1598,6 +1609,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 21,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -1921,6 +1933,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 22,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -2340,6 +2353,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 21,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -2670,6 +2684,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 22,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -3089,6 +3104,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 21,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -3419,6 +3435,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 22,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -3838,6 +3855,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 21,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -4168,6 +4186,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 24,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -4491,6 +4510,7 @@
      "function": "ex_11_referencias::main",
      "file": "11_referencias.rs",
      "line": 25,
+     "call": 1,
      "locals": [
       {
        "name": "y",
@@ -4676,5 +4696,8 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {
+  "2": null
+ }
 }

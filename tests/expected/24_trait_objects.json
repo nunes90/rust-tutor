@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "24_trait_objects.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 27,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 28,
+     "call": 1,
      "locals": [
       {
        "name": "formas",
@@ -204,6 +206,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 29,
+     "call": 1,
      "locals": [
       {
        "name": "total",
@@ -402,6 +405,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -698,6 +702,7 @@
      "function": "ex_24_trait_objects::{impl#0}::area",
      "file": "24_trait_objects.rs",
      "line": 16,
+     "call": 2,
      "locals": [
       {
        "name": "self",
@@ -739,6 +744,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -1035,6 +1041,7 @@
      "function": "ex_24_trait_objects::{impl#0}::area",
      "file": "24_trait_objects.rs",
      "line": 17,
+     "call": 2,
      "locals": [
       {
        "name": "self",
@@ -1076,6 +1083,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -1372,6 +1380,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -1668,6 +1677,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 29,
+     "call": 1,
      "locals": [
       {
        "name": "total",
@@ -1875,6 +1885,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -2171,6 +2182,7 @@
      "function": "ex_24_trait_objects::{impl#1}::area",
      "file": "24_trait_objects.rs",
      "line": 22,
+     "call": 3,
      "locals": [
       {
        "name": "self",
@@ -2212,6 +2224,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -2508,6 +2521,7 @@
      "function": "ex_24_trait_objects::{impl#1}::area",
      "file": "24_trait_objects.rs",
      "line": 23,
+     "call": 3,
      "locals": [
       {
        "name": "self",
@@ -2549,6 +2563,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -2845,6 +2860,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "f",
@@ -3141,6 +3157,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 29,
+     "call": 1,
      "locals": [
       {
        "name": "total",
@@ -3348,6 +3365,7 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "total",
@@ -3546,10 +3564,15 @@
      "function": "ex_24_trait_objects::main",
      "file": "24_trait_objects.rs",
      "line": 33,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "4.0",
+  "3": "3.14"
+ }
 }

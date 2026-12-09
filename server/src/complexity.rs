@@ -307,6 +307,8 @@ struct Summary {
 enum Shrink {
     /// `n / 2`: divide a entrada (com o divisor).
     Half(u32),
+    /// `&mut v[..p]` e `&mut v[p + 1..]`: duas partes num ponto qualquer (um pivô).
+    Split,
     /// `n - 1`, `&v[1..]`, `i + 1`: tira um.
     Dec,
     /// Outra coisa (um filho da árvore, um vizinho do grafo).
@@ -1014,6 +1016,7 @@ impl<'a> Analyzer<'a> {
                 .map(|a| shrink_of(a, &halves))
                 .fold(Shrink::Other, |acc, s| match (acc, s) {
                     (Shrink::Half(d), _) | (_, Shrink::Half(d)) => Shrink::Half(d),
+                    (Shrink::Split, _) | (_, Shrink::Split) => Shrink::Split,
                     (Shrink::Dec, _) | (_, Shrink::Dec) => Shrink::Dec,
                     _ => Shrink::Other,
                 });
@@ -1386,6 +1389,7 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
         .map(|c| c.shrink)
         .fold(Shrink::Other, |acc, s| match (acc, s) {
             (Shrink::Half(d), _) | (_, Shrink::Half(d)) => Shrink::Half(d),
+            (Shrink::Split, _) | (_, Shrink::Split) => Shrink::Split,
             (Shrink::Dec, _) | (_, Shrink::Dec) => Shrink::Dec,
             _ => Shrink::Other,
         });
@@ -1431,6 +1435,18 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
                 time.label()
             );
             (time, space, text)
+        }
+        Shrink::Split => {
+            // T(n) = T(k) + T(n - k - 1) + f(n): o pior caso é o pivô na ponta
+            let time = f.times(Cost::N);
+            let average = if a >= 2 { f.times(Cost::LOG) } else { f };
+            let text = format!(
+                "recursão: {calls} a si mesma com as partes de um corte num ponto qualquer (um pivô). No pior caso (pivô sempre na ponta), n níveis × {} = {}; em média, {}. A pilha chega a n níveis no pior caso",
+                f.label(),
+                time.label(),
+                average.label()
+            );
+            (time, own_space.times(Cost::N), text)
         }
         Shrink::Dec if state.self_call_in_loop => {
             let rest = Cost {
@@ -1655,6 +1671,7 @@ fn shrink_of(e: &Expr, halves: &HashSet<String>) -> Shrink {
         halves: &'h HashSet<String>,
         half: Option<u32>,
         dec: bool,
+        split: bool,
     }
     impl<'ast> Visit<'ast> for Find<'_> {
         fn visit_expr_binary(&mut self, b: &'ast syn::ExprBinary) {
@@ -1691,6 +1708,11 @@ fn shrink_of(e: &Expr, halves: &HashSet<String>) -> Shrink {
             {
                 self.dec = true;
             }
+            // &mut v[..p], &mut v[p..]: corta num ponto que não é a metade (um pivô)
+            let bare = |e: &Expr| matches!(e, Expr::Path(p) if p.path.segments.len() == 1);
+            if r.start.as_deref().is_some_and(bare) || r.end.as_deref().is_some_and(bare) {
+                self.split = true;
+            }
             syn::visit::visit_expr_range(self, r);
         }
         fn visit_expr_method_call(&mut self, mc: &'ast ExprMethodCall) {
@@ -1705,11 +1727,13 @@ fn shrink_of(e: &Expr, halves: &HashSet<String>) -> Shrink {
         halves,
         half: None,
         dec: false,
+        split: false,
     };
     f.visit_expr(e);
-    match (f.half, f.dec) {
-        (Some(d), _) => Shrink::Half(d),
-        (None, true) => Shrink::Dec,
+    match (f.half, f.split, f.dec) {
+        (Some(d), _, _) => Shrink::Half(d),
+        (None, true, _) => Shrink::Split,
+        (None, false, true) => Shrink::Dec,
         _ => Shrink::Other,
     }
 }
@@ -2031,6 +2055,37 @@ mod tests {
             ("O(log n)".into(), "O(log n)".into())
         );
         assert_eq!(time_of(code, "permuta").0, "O(n!)");
+    }
+
+    #[test]
+    fn quick_sort_pelo_pior_caso() {
+        let code = r#"
+            fn quick_sort(v: &mut [i32]) {
+                if v.len() <= 1 { return; }
+                let p = particao(v);
+                quick_sort(&mut v[..p]);
+                quick_sort(&mut v[p + 1..]);
+            }
+            fn particao(v: &mut [i32]) -> usize {
+                let pivo = v[v.len() - 1];
+                let mut i = 0;
+                for j in 0..v.len() - 1 { if v[j] < pivo { v.swap(i, j); i += 1; } }
+                let ultimo = v.len() - 1;
+                v.swap(i, ultimo);
+                i
+            }
+            fn soma(v: &[i32]) -> i32 { if v.is_empty() { 0 } else { v[0] + soma(&v[1..]) } }
+        "#;
+        assert_eq!(time_of(code, "quick_sort"), ("O(n²)".into(), "O(n)".into()));
+        let r = analyze(code);
+        let q = r.functions.iter().find(|f| f.name == "quick_sort").unwrap();
+        let rec = q
+            .reasons
+            .iter()
+            .find(|r| r.text.contains("pivô"))
+            .expect("razão da recursão");
+        assert!(rec.text.contains("em média, O(n log n)"), "{}", rec.text);
+        assert_eq!(time_of(code, "soma").0, "O(n)");
     }
 
     #[test]

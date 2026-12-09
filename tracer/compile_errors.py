@@ -34,7 +34,7 @@ def main(diag_path, source, out, rustc):
                 "rendered": d.get("rendered"),
             })
     trace = {
-        "version": 4,
+        "version": 5,
         "source": os.path.basename(source),
         "rustc": rustc,
         "stop_reason": "compile_error",

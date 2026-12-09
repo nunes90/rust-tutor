@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "21_erros.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -77,6 +79,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -123,6 +126,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 3,
+     "call": 3,
      "locals": [
       {
        "name": "texto",
@@ -168,6 +172,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -213,6 +218,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -259,6 +265,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 4,
+     "call": 3,
      "locals": [
       {
        "name": "numero",
@@ -330,6 +337,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -375,6 +383,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -421,6 +430,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 7,
+     "call": 3,
      "locals": [
       {
        "name": "numero",
@@ -492,6 +502,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -537,6 +548,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -583,6 +595,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 8,
+     "call": 3,
      "locals": [
       {
        "name": "texto",
@@ -628,6 +641,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -673,6 +687,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -719,6 +734,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 12,
+     "call": 2,
      "locals": [
       {
        "name": "anos",
@@ -790,6 +806,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -836,6 +853,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 13,
+     "call": 2,
      "locals": [
       {
        "name": "texto",
@@ -881,6 +899,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 16,
+     "call": 1,
      "locals": []
     }
    ],
@@ -927,6 +946,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -1020,6 +1040,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -1065,6 +1086,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -1217,6 +1239,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 3,
+     "call": 5,
      "locals": [
       {
        "name": "texto",
@@ -1262,6 +1285,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -1307,6 +1331,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -1459,12 +1484,14 @@
      "function": "ex_21_erros::ler_idade::{closure#0}",
      "file": "21_erros.rs",
      "line": 3,
+     "call": 6,
      "locals": []
     },
     {
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 3,
+     "call": 5,
      "locals": [
       {
        "name": "texto",
@@ -1519,6 +1546,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -1564,6 +1592,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -1716,6 +1745,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 3,
+     "call": 5,
      "locals": [
       {
        "name": "texto",
@@ -1770,6 +1800,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -1815,6 +1846,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -1967,6 +1999,7 @@
      "function": "ex_21_erros::ler_idade",
      "file": "21_erros.rs",
      "line": 8,
+     "call": 5,
      "locals": [
       {
        "name": "texto",
@@ -2012,6 +2045,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 11,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -2057,6 +2091,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -2209,6 +2244,7 @@
      "function": "ex_21_erros::idade_em_meses",
      "file": "21_erros.rs",
      "line": 13,
+     "call": 4,
      "locals": [
       {
        "name": "texto",
@@ -2254,6 +2290,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -2406,6 +2443,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "ruim",
@@ -2789,6 +2827,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 20,
+     "call": 1,
      "locals": [
       {
        "name": "ruim",
@@ -3181,6 +3220,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 22,
+     "call": 1,
      "locals": [
       {
        "name": "ruim",
@@ -3564,6 +3604,7 @@
      "function": "ex_21_erros::main",
      "file": "21_erros.rs",
      "line": 23,
+     "call": 1,
      "locals": [
       {
        "name": "boa",
@@ -3647,5 +3688,12 @@
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "Ok(360)",
+  "3": "Ok(30)",
+  "4": "Err(\"'trinta' não é um número\")",
+  "5": "Err(\"'trinta' não é um número\")",
+  "6": "\"'trinta' não é um número\""
+ }
 }

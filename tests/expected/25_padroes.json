@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "25_padroes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 25,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -109,6 +111,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -287,6 +290,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 8,
+     "call": 2,
      "locals": [
       {
        "name": "p",
@@ -328,6 +332,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -506,6 +511,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 9,
+     "call": 2,
      "locals": [
       {
        "name": "p",
@@ -547,6 +553,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -725,6 +732,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 15,
+     "call": 2,
      "locals": [
       {
        "name": "p",
@@ -766,6 +774,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -944,6 +953,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 28,
+     "call": 1,
      "locals": [
       {
        "name": "nome",
@@ -1219,6 +1229,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -1305,6 +1316,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -1483,6 +1495,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 8,
+     "call": 3,
      "locals": [
       {
        "name": "p",
@@ -1524,6 +1537,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -1702,6 +1716,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 10,
+     "call": 3,
      "locals": [
       {
        "name": "p",
@@ -1743,6 +1758,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -1921,6 +1937,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 11,
+     "call": 3,
      "locals": [
       {
        "name": "p",
@@ -1962,6 +1979,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -2140,6 +2158,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 15,
+     "call": 3,
      "locals": [
       {
        "name": "p",
@@ -2181,6 +2200,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -2359,6 +2379,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 28,
+     "call": 1,
      "locals": [
       {
        "name": "nome",
@@ -2697,6 +2718,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -2783,6 +2805,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -2961,6 +2984,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 8,
+     "call": 4,
      "locals": [
       {
        "name": "p",
@@ -3002,6 +3026,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -3180,6 +3205,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 12,
+     "call": 4,
      "locals": [
       {
        "name": "p",
@@ -3221,6 +3247,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -3399,6 +3426,7 @@
      "function": "ex_25_padroes::classificar",
      "file": "25_padroes.rs",
      "line": 15,
+     "call": 4,
      "locals": [
       {
        "name": "p",
@@ -3440,6 +3468,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 27,
+     "call": 1,
      "locals": [
       {
        "name": "p",
@@ -3618,6 +3647,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 28,
+     "call": 1,
      "locals": [
       {
        "name": "nome",
@@ -3942,6 +3972,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 26,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -4028,6 +4059,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 30,
+     "call": 1,
      "locals": [
       {
        "name": "pontos",
@@ -4105,6 +4137,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -4324,6 +4357,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "dobro",
@@ -4569,6 +4603,7 @@
      "function": "ex_25_padroes::faixa",
      "file": "25_padroes.rs",
      "line": 19,
+     "call": 5,
      "locals": [
       {
        "name": "n",
@@ -4602,6 +4637,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "dobro",
@@ -4883,6 +4919,7 @@
      "function": "ex_25_padroes::faixa",
      "file": "25_padroes.rs",
      "line": 20,
+     "call": 5,
      "locals": [
       {
        "name": "n",
@@ -4916,6 +4953,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "dobro",
@@ -5197,6 +5235,7 @@
      "function": "ex_25_padroes::faixa",
      "file": "25_padroes.rs",
      "line": 22,
+     "call": 5,
      "locals": [
       {
        "name": "n",
@@ -5230,6 +5269,7 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "dobro",
@@ -5511,10 +5551,17 @@
      "function": "ex_25_padroes::main",
      "file": "25_padroes.rs",
      "line": 35,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "\"origem\"",
+  "3": "\"eixo x negativo\"",
+  "4": "\"perto do eixo\"",
+  "5": "\"vários dígitos: 42\""
+ }
 }

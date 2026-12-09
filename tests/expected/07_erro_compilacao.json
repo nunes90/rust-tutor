@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "07_erro_compilacao.rs",
  "stop_reason": "compile_error",
  "exit_code": null,
@@ -15,5 +15,6 @@
   }
  ],
  "stdout": "",
- "steps": []
+ "steps": [],
+ "returns": {}
 }

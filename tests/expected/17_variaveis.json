@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "17_variaveis.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 3,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 7,
+     "call": 1,
      "locals": [
       {
        "name": "contador",
@@ -100,6 +102,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 4,
+     "call": 1,
      "locals": [
       {
        "name": "x",
@@ -142,6 +145,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 5,
+     "call": 1,
      "locals": [
       {
        "name": "x",
@@ -184,6 +188,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 6,
+     "call": 1,
      "locals": [
       {
        "name": "contador",
@@ -252,6 +257,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "espacos",
@@ -396,6 +402,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 9,
+     "call": 1,
      "locals": [
       {
        "name": "espacos",
@@ -490,6 +497,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "ponto",
@@ -624,6 +632,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "a",
@@ -836,6 +845,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "notas",
@@ -1088,6 +1098,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1366,6 +1377,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1644,6 +1656,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -1922,6 +1935,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -2200,6 +2214,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -2478,6 +2493,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -2756,6 +2772,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -3034,6 +3051,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -3312,6 +3330,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -3590,6 +3609,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -3868,6 +3888,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -4146,6 +4167,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "i",
@@ -4424,6 +4446,7 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 19,
+     "call": 1,
      "locals": [
       {
        "name": "soma",
@@ -4728,10 +4751,12 @@
      "function": "ex_17_variaveis::main",
      "file": "17_variaveis.rs",
      "line": 20,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {}
 }

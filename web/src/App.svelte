@@ -9,6 +9,10 @@
   import ArrayView from './lib/ArrayView.svelte';
   import { findArrays } from './lib/arrays';
   import StructureView from './lib/StructureView.svelte';
+  import CallTreeView from './lib/CallTreeView.svelte';
+  import MatrixView from './lib/MatrixView.svelte';
+  import { findMatrices } from './lib/matrix';
+  import { buildCallTree, hasCallTree } from './lib/calls';
   import ToolsView, { type Tool } from './lib/tools/ToolsView.svelte';
   import { learnSchema } from './lib/structures';
   import {
@@ -33,7 +37,7 @@
   let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
-  let tab = $state<'memoria' | 'debugger' | 'array' | 'estruturas'>('memoria');
+  let tab = $state<'memoria' | 'debugger' | 'array' | 'tabela' | 'estruturas' | 'chamadas'>('memoria');
   let selectedFrame = $state(0);
   let selected = $state<string | null>(null);
   let loading = $state(false);
@@ -135,9 +139,17 @@
     schema.edges.size > 0 && steps.some((s) => s.heap.some((o) => schema.edges.has(o.type ?? ''))),
   );
 
+  /** Árvore de chamadas (aba Chamadas), do trace inteiro. */
+  const callTree = $derived(buildCallTree(steps, trace?.returns));
+  const hasCalls = $derived(hasCallTree(callTree));
+  /** Algum passo tem um Vec<Vec<T>> ou [[T; N]; M]: aba Tabela. */
+  const hasMatrix = $derived(steps.some((s) => findMatrices(s).length > 0));
+
   // Um trace novo sem arrays (ou sem estruturas): a aba some, então volta para Memória.
   $effect(() => {
-    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures)) tab = 'memoria';
+    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures) || (tab === 'chamadas' && !hasCalls) || (tab === 'tabela' && !hasMatrix)) {
+      tab = 'memoria';
+    }
   });
 
   /** Código de uma linha (a visão de array procura comparações entre elementos). */
@@ -588,6 +600,11 @@
         code = c;
         if (trace || runResult) stale = true;
       }}
+      {examples}
+      onopenexample={(name) => {
+        source = 'file';
+        pickExample(name);
+      }}
     />
   {:else}
   {#if hasSteps && mode === 'trace'}
@@ -744,8 +761,14 @@
           {#if hasArrays}
             <button role="tab" aria-selected={tab === 'array'} class:active={tab === 'array'} onclick={() => (tab = 'array')}>Array</button>
           {/if}
+          {#if hasMatrix}
+            <button role="tab" aria-selected={tab === 'tabela'} class:active={tab === 'tabela'} onclick={() => (tab = 'tabela')}>Tabela</button>
+          {/if}
           {#if hasStructures}
             <button role="tab" aria-selected={tab === 'estruturas'} class:active={tab === 'estruturas'} onclick={() => (tab = 'estruturas')}>Estruturas</button>
+          {/if}
+          {#if hasCalls}
+            <button role="tab" aria-selected={tab === 'chamadas'} class:active={tab === 'chamadas'} onclick={() => (tab = 'chamadas')}>Chamadas</button>
           {/if}
         </div>
 
@@ -756,6 +779,10 @@
             <ArrayView {steps} {index} {lineText} />
           {:else if tab === 'estruturas' && hasStructures}
             <StructureView {steps} {index} {schema} />
+          {:else if tab === 'tabela' && hasMatrix}
+            <MatrixView {steps} {index} {lineText} />
+          {:else if tab === 'chamadas' && hasCalls}
+            <CallTreeView tree={callTree} {steps} {index} onseek={go} />
           {:else}
             <DebuggerView
               {step}

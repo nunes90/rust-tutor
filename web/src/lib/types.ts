@@ -124,6 +124,8 @@ export interface Frame {
   /** Arquivo do frame: "main.rs", ou "src/conta.rs" num projeto (versão 4). */
   file?: string | null;
   line: number;
+  /** Número da chamada (versão 5): distingue fib(n - 1) de fib(n - 2) no mesmo nível. */
+  call?: number;
   locals: Variable[];
 }
 
@@ -168,6 +170,8 @@ export interface Trace {
   warnings?: CompileError[];
   ownership?: { available: boolean; reason?: string; borrows?: boolean; borrows_reason?: string };
   steps: Step[];
+  /** Valor devolvido por chamada que terminou (versão 5); null para `()`. */
+  returns?: Record<string, string | null>;
   stdout: string;
   stderr: string;
   output_truncated?: boolean;

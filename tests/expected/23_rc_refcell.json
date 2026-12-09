@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "23_rc_refcell.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 6,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 7,
+     "call": 1,
      "locals": [
       {
        "name": "saldo",
@@ -129,6 +131,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "conta_a",
@@ -259,6 +262,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 9,
+     "call": 1,
      "locals": [
       {
        "name": "conta_b",
@@ -422,6 +426,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "conta_b",
@@ -585,6 +590,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "valor",
@@ -813,6 +819,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "conta_b",
@@ -985,6 +992,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "conta_b",
@@ -1148,6 +1156,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "conta_b",
@@ -1307,6 +1316,7 @@
      "function": "ex_23_rc_refcell::main",
      "file": "23_rc_refcell.rs",
      "line": 16,
+     "call": 1,
      "locals": [
       {
        "name": "conta_a",
@@ -1423,5 +1433,6 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {}
 }

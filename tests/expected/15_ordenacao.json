@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "15_ordenacao.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 30,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -152,6 +154,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 3,
+     "call": 2,
      "locals": [
       {
        "name": "v",
@@ -197,6 +200,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -326,6 +330,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -397,6 +402,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -526,6 +532,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -656,6 +663,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -785,6 +793,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -941,6 +950,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -1070,6 +1080,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -1226,6 +1237,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -1355,6 +1367,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -1485,6 +1498,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -1614,6 +1628,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -1770,6 +1785,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -1899,6 +1915,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -2029,6 +2046,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -2158,6 +2176,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -2314,6 +2333,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -2443,6 +2463,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -2599,6 +2620,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -2728,6 +2750,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -2858,6 +2881,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -2987,6 +3011,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -3143,6 +3168,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -3272,6 +3298,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -3402,6 +3429,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -3531,6 +3559,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -3687,6 +3716,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -3816,6 +3846,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -3972,6 +4003,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -4101,6 +4133,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -4231,6 +4264,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -4360,6 +4394,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -4431,6 +4466,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -4560,6 +4596,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -4690,6 +4727,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -4819,6 +4857,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -4975,6 +5014,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -5104,6 +5144,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -5234,6 +5275,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -5363,6 +5405,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -5519,6 +5562,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -5648,6 +5692,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -5804,6 +5849,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -5933,6 +5979,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -6063,6 +6110,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -6192,6 +6240,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -6348,6 +6397,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -6477,6 +6527,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -6607,6 +6658,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -6736,6 +6788,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -6892,6 +6945,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -7021,6 +7075,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -7177,6 +7232,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -7306,6 +7362,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -7436,6 +7493,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -7565,6 +7623,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -7636,6 +7695,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -7765,6 +7825,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -7895,6 +7956,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -8024,6 +8086,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -8180,6 +8243,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -8309,6 +8373,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -8465,6 +8530,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -8594,6 +8660,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -8724,6 +8791,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -8853,6 +8921,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -9009,6 +9078,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -9138,6 +9208,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -9268,6 +9339,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -9397,6 +9469,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -9553,6 +9626,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -9682,6 +9756,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -9838,6 +9913,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -9967,6 +10043,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -10097,6 +10174,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -10226,6 +10304,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -10297,6 +10376,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -10426,6 +10506,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -10556,6 +10637,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -10685,6 +10767,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -10841,6 +10924,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -10970,6 +11054,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -11100,6 +11185,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -11229,6 +11315,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -11385,6 +11472,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -11514,6 +11602,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -11644,6 +11733,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -11773,6 +11863,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -11844,6 +11935,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -11973,6 +12065,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -12103,6 +12196,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -12232,6 +12326,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 6,
+     "call": 2,
      "locals": [
       {
        "name": "j",
@@ -12388,6 +12483,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -12517,6 +12613,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -12647,6 +12744,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -12776,6 +12874,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -12847,6 +12946,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -12976,6 +13076,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 5,
+     "call": 2,
      "locals": [
       {
        "name": "i",
@@ -13106,6 +13207,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -13235,6 +13337,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 4,
+     "call": 2,
      "locals": [
       {
        "name": "n",
@@ -13306,6 +13409,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -13435,6 +13539,7 @@
      "function": "ex_15_ordenacao::bolha",
      "file": "15_ordenacao.rs",
      "line": 11,
+     "call": 2,
      "locals": [
       {
        "name": "v",
@@ -13480,6 +13585,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 31,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -13609,6 +13715,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -13729,6 +13836,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 14,
+     "call": 3,
      "locals": [
       {
        "name": "v",
@@ -13800,6 +13908,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -13929,6 +14038,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 15,
+     "call": 3,
      "locals": [
       {
        "name": "lo",
@@ -14026,6 +14136,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -14155,6 +14266,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 16,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -14278,6 +14390,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -14407,6 +14520,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 17,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -14530,6 +14644,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -14659,6 +14774,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 18,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -14808,6 +14924,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -14937,6 +15054,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 20,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -15086,6 +15204,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -15215,6 +15334,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 21,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -15364,6 +15484,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -15493,6 +15614,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 20,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -15642,6 +15764,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -15771,6 +15894,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 16,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -15894,6 +16018,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -16023,6 +16148,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 17,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -16146,6 +16272,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -16275,6 +16402,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 18,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -16424,6 +16552,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -16553,6 +16682,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 20,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -16702,6 +16832,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -16831,6 +16962,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 23,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -16980,6 +17112,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -17109,6 +17242,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 20,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -17258,6 +17392,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -17387,6 +17522,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 16,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -17510,6 +17646,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -17639,6 +17776,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 17,
+     "call": 3,
      "locals": [
       {
        "name": "hi",
@@ -17762,6 +17900,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -17891,6 +18030,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 18,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -18040,6 +18180,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -18169,6 +18310,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 19,
+     "call": 3,
      "locals": [
       {
        "name": "meio",
@@ -18318,6 +18460,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -18447,6 +18590,7 @@
      "function": "ex_15_ordenacao::busca_binaria",
      "file": "15_ordenacao.rs",
      "line": 27,
+     "call": 3,
      "locals": [
       {
        "name": "v",
@@ -18518,6 +18662,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "numeros",
@@ -18647,6 +18792,7 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "posicao",
@@ -18821,10 +18967,15 @@
      "function": "ex_15_ordenacao::main",
      "file": "15_ordenacao.rs",
      "line": 34,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": null,
+  "3": "Some(4)"
+ }
 }

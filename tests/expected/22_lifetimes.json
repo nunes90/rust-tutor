@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "22_lifetimes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 11,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 12,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -335,6 +337,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "primeira",
@@ -694,6 +697,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 16,
+     "call": 1,
      "locals": [
       {
        "name": "resultado",
@@ -1117,6 +1121,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "outra",
@@ -1637,6 +1642,7 @@
      "function": "ex_22_lifetimes::maior",
      "file": "22_lifetimes.rs",
      "line": 7,
+     "call": 2,
      "locals": [
       {
        "name": "a",
@@ -1720,6 +1726,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "outra",
@@ -2249,6 +2256,7 @@
      "function": "ex_22_lifetimes::maior",
      "file": "22_lifetimes.rs",
      "line": 8,
+     "call": 2,
      "locals": [
       {
        "name": "a",
@@ -2332,6 +2340,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "outra",
@@ -2861,6 +2870,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 18,
+     "call": 1,
      "locals": [
       {
        "name": "resultado",
@@ -3284,6 +3294,7 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 19,
+     "call": 1,
      "locals": [
       {
        "name": "resultado",
@@ -3707,10 +3718,14 @@
      "function": "ex_22_lifetimes::main",
      "file": "22_lifetimes.rs",
      "line": 20,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "\"Era uma vez\""
+ }
 }

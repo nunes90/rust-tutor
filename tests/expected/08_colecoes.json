@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "08_colecoes.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 6,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 7,
+     "call": 1,
      "locals": [
       {
        "name": "v",
@@ -217,6 +219,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 8,
+     "call": 1,
      "locals": [
       {
        "name": "b",
@@ -455,6 +458,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 9,
+     "call": 1,
      "locals": [
       {
        "name": "r",
@@ -766,6 +770,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 10,
+     "call": 1,
      "locals": [
       {
        "name": "r2",
@@ -1110,6 +1115,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 11,
+     "call": 1,
      "locals": [
       {
        "name": "n",
@@ -1480,6 +1486,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 13,
+     "call": 1,
      "locals": [
       {
        "name": "lit",
@@ -1961,6 +1968,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 14,
+     "call": 1,
      "locals": [
       {
        "name": "fatia",
@@ -2489,6 +2497,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 15,
+     "call": 1,
      "locals": [
       {
        "name": "lista",
@@ -3128,6 +3137,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 16,
+     "call": 1,
      "locals": [
       {
        "name": "dq",
@@ -3892,6 +3902,7 @@
      "function": "ex_08_colecoes::main",
      "file": "08_colecoes.rs",
      "line": 17,
+     "call": 1,
      "locals": [
       {
        "name": "lista",
@@ -4521,5 +4532,6 @@
     }
    ]
   }
- ]
+ ],
+ "returns": {}
 }

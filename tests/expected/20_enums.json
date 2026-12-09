@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "source": "20_enums.rs",
  "stop_reason": "exited",
  "exit_code": 0,
@@ -17,6 +17,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 26,
+     "call": 1,
      "locals": []
     }
    ],
@@ -32,6 +33,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 32,
+     "call": 1,
      "locals": [
       {
        "name": "mensagens",
@@ -440,6 +442,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -946,6 +949,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 10,
+     "call": 2,
      "locals": [
       {
        "name": "m",
@@ -987,6 +991,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -1493,6 +1498,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 12,
+     "call": 2,
      "locals": [
       {
        "name": "m",
@@ -1534,6 +1540,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -2040,6 +2047,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 16,
+     "call": 2,
      "locals": [
       {
        "name": "m",
@@ -2081,6 +2089,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -2587,6 +2596,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -3253,6 +3263,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 35,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -3759,6 +3770,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -4265,6 +4277,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 10,
+     "call": 3,
      "locals": [
       {
        "name": "m",
@@ -4306,6 +4319,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -4812,6 +4826,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 13,
+     "call": 3,
      "locals": [
       {
        "name": "m",
@@ -4853,6 +4868,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -5359,6 +5375,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 16,
+     "call": 3,
      "locals": [
       {
        "name": "m",
@@ -5400,6 +5417,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -5906,6 +5924,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -6551,6 +6570,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 35,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -7057,6 +7077,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -7563,6 +7584,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 10,
+     "call": 4,
      "locals": [
       {
        "name": "m",
@@ -7604,6 +7626,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -8110,6 +8133,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 14,
+     "call": 4,
      "locals": [
       {
        "name": "m",
@@ -8151,6 +8175,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -8657,6 +8682,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 16,
+     "call": 4,
      "locals": [
       {
        "name": "m",
@@ -8698,6 +8724,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -9204,6 +9231,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -9863,6 +9891,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 35,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -10369,6 +10398,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -10872,6 +10902,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 10,
+     "call": 5,
      "locals": [
       {
        "name": "m",
@@ -10913,6 +10944,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -11416,6 +11448,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 11,
+     "call": 5,
      "locals": [
       {
        "name": "m",
@@ -11457,6 +11490,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -11960,6 +11994,7 @@
      "function": "ex_20_enums::descrever",
      "file": "20_enums.rs",
      "line": 16,
+     "call": 5,
      "locals": [
       {
        "name": "m",
@@ -12001,6 +12036,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 33,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -12504,6 +12540,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 34,
+     "call": 1,
      "locals": [
       {
        "name": "texto",
@@ -13097,6 +13134,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 35,
+     "call": 1,
      "locals": [
       {
        "name": "m",
@@ -13600,6 +13638,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 36,
+     "call": 1,
      "locals": [
       {
        "name": "mensagens",
@@ -14008,6 +14047,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 19,
+     "call": 6,
      "locals": [
       {
        "name": "x",
@@ -14069,6 +14109,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 36,
+     "call": 1,
      "locals": [
       {
        "name": "mensagens",
@@ -14477,6 +14518,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 21,
+     "call": 6,
      "locals": [
       {
        "name": "x",
@@ -14538,6 +14580,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 36,
+     "call": 1,
      "locals": [
       {
        "name": "mensagens",
@@ -14946,6 +14989,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 23,
+     "call": 6,
      "locals": [
       {
        "name": "x",
@@ -15007,6 +15051,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 36,
+     "call": 1,
      "locals": [
       {
        "name": "mensagens",
@@ -15415,6 +15460,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 37,
+     "call": 1,
      "locals": [
       {
        "name": "seis",
@@ -15877,6 +15923,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 19,
+     "call": 7,
      "locals": [
       {
        "name": "x",
@@ -15937,6 +15984,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 37,
+     "call": 1,
      "locals": [
       {
        "name": "seis",
@@ -16399,6 +16447,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 20,
+     "call": 7,
      "locals": [
       {
        "name": "x",
@@ -16459,6 +16508,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 37,
+     "call": 1,
      "locals": [
       {
        "name": "seis",
@@ -16921,6 +16971,7 @@
      "function": "ex_20_enums::mais_um",
      "file": "20_enums.rs",
      "line": 23,
+     "call": 7,
      "locals": [
       {
        "name": "x",
@@ -16981,6 +17032,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 37,
+     "call": 1,
      "locals": [
       {
        "name": "seis",
@@ -17443,6 +17495,7 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 38,
+     "call": 1,
      "locals": [
       {
        "name": "nada",
@@ -17958,10 +18011,19 @@
      "function": "ex_20_enums::main",
      "file": "20_enums.rs",
      "line": 39,
+     "call": 1,
      "locals": []
     }
    ],
    "heap": []
   }
- ]
+ ],
+ "returns": {
+  "2": "\"mover para 3,4\"",
+  "3": "\"escrever oi\"",
+  "4": "\"cor 255 128 0\"",
+  "5": "\"sair\"",
+  "6": "Some(0)",
+  "7": "None"
+ }
 }

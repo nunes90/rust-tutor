@@ -16,7 +16,7 @@ Por padrão o servidor só aceita conexões da própria máquina. Com `--host 0.
 ## `GET /api/health`
 
 ```json
-{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 4, "project": null }
+{ "rustc": "rustc 1.99.1 (...)", "gdb": "GNU gdb ...", "edition": "2024", "trace_version": 5, "project": null }
 ```
 
 `project` é a pasta passada em `serve --project`, ou `null`.
@@ -150,7 +150,7 @@ As regras, resumidas (o detalhe está no começo de `server/src/complexity.rs`):
 - Biblioteca padrão pelo tipo da coleção, que vem das declarações, dos parâmetros e dos campos de structs: `sort` n log n, `binary_search` log n, `contains` n numa `Vec` e 1 num `HashSet`, `insert` num `BTreeMap` log n, `Vec::insert` n, etc.
 - Cadeias de iterador (`v.iter().map(..).sum()`): n passos, vezes o custo das closures.
 - Funções do próprio código: o custo de quem é chamado entra no de quem chama.
-- Recursão: chamadas a si mesma num caminho (`if`/`match` pegam o maior ramo) e como o argumento encolhe. Uma com `n - 1`: n; duas ou mais: 2ⁿ; com `n / 2`: teorema mestre (busca binária log n, merge sort n log n); com `n - 1` dentro de um laço: n!; descer por um filho da árvore: n no pior caso; visitar todos os filhos: n.
+- Recursão: chamadas a si mesma num caminho (`if`/`match` pegam o maior ramo) e como o argumento encolhe. Uma com `n - 1`: n; duas ou mais: 2ⁿ; com `n / 2`: teorema mestre (busca binária log n, merge sort n log n); com as partes de um corte num pivô (`&mut v[..p]`, `&mut v[p + 1..]`): pior caso n níveis (quick sort n²), com a média no texto; com `n - 1` dentro de um laço: n!; descer por um filho da árvore: n no pior caso; visitar todos os filhos: n.
 - Espaço extra: `vec![0; n]`, `collect`, cópias (`clone`, `to_vec`), `push` dentro de laços e a pilha da recursão. Não conta a entrada.
 
 ## Erros

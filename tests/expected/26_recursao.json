@@ -1,0 +1,6242 @@
+{
+ "version": 5,
+ "source": "26_recursao.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "4! = 24, fib(4) = 3\n",
+ "steps": [
+  {
+   "file": "26_recursao.rs",
+   "line": 20,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 8,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 8,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 8,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 8,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 6,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 6,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "00 00 00 00 00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 6,
+   "depth": 6,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 6,
+     "call": 6,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "00 00 00 00 00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 6,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 6,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "00 00 00 00 00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 10,
+   "depth": 6,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 10,
+     "call": 6,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A5",
+       "bytes": "00 00 00 00 00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 10,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 10,
+     "call": 5,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 10,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 10,
+     "call": 4,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "02 00 00 00 00 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 10,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 10,
+     "call": 3,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A2",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 8,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 5,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 5,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 10,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fatorial",
+     "file": "26_recursao.rs",
+     "line": 10,
+     "call": 2,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 4,
+       "type": "u64",
+       "size": 8,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 20,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 16,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 16,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 16,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 10,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 14,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 14,
+     "call": 10,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 10,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 11,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 14,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 14,
+     "call": 11,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 5,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 11,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 9,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 12,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 14,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 14,
+     "call": 12,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 12,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 8,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 16,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 14,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 14,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 14,
+     "call": 14,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 14,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 13,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 13,
+     "call": 15,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 14,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 14,
+     "call": 15,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 4,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 15,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A9",
+       "bytes": "00 00 00 00",
+       "value": "0",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 3,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 13,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "02 00 00 00",
+       "value": "2",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 16,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 17,
+   "depth": 2,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::fib",
+     "file": "26_recursao.rs",
+     "line": 17,
+     "call": 7,
+     "locals": [
+      {
+       "name": "n",
+       "is_arg": true,
+       "decl_line": 12,
+       "type": "u32",
+       "size": 4,
+       "addr": "A7",
+       "bytes": "04 00 00 00",
+       "value": "4",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    },
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 22,
+     "call": 1,
+     "locals": [
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 21,
+       "type": "u32",
+       "size": 4,
+       "addr": "A11",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "u32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "f",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "u64",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "18 00 00 00 00 00 00 00",
+       "value": "24",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "u64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "26_recursao.rs",
+   "line": 23,
+   "depth": 1,
+   "stdout_len": 20,
+   "frames": [
+    {
+     "function": "ex_26_recursao::main",
+     "file": "26_recursao.rs",
+     "line": 23,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  }
+ ],
+ "returns": {
+  "2": "24",
+  "3": "6",
+  "4": "2",
+  "5": "1",
+  "6": "1",
+  "7": "3",
+  "8": "2",
+  "9": "1",
+  "10": "1",
+  "11": "0",
+  "12": "1",
+  "13": "1",
+  "14": "1",
+  "15": "0"
+ }
+}
