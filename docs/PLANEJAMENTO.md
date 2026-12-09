@@ -295,6 +295,7 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
   - nós novos no passo e campos que mudaram ficam em destaque. Exemplo `16_estruturas.rs` (lista e árvore de busca)
 - [ ] Pilha e fila com `Vec` e `VecDeque` já aparecem na aba Array; `HashMap` e `BinaryHeap` como estruturas próprias ficam para depois
 - [ ] Botões de operação (inserir, remover, buscar) que editam o programa e rodam de novo
+- [x] **O último `let` de um bloco** (9/12): o LLVM descartava a variável, porque o escopo dela não tinha nenhuma instrução (`let _loopback = ...;` logo antes do `}` nunca aparecia). `tracer/instrument.py` põe `::core::hint::black_box(());` antes do `}` desses blocos, na mesma linha; se a cópia não compilar, vale o original. Projetos Cargo ainda não passam por isso (os arquivos são do usuário)
 
 ### Fase 8: ferramentas (feita em 9/12)
 

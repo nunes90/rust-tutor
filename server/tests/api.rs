@@ -614,3 +614,37 @@ async fn complexidade_por_funcao() {
     assert_eq!(e["ok"], false);
     assert_eq!(e["error"]["line"], 1);
 }
+
+#[tokio::test]
+async fn o_ultimo_let_do_bloco_aparece() {
+    // Sem a preparação do código, `b` nunca apareceria: o escopo dele não tem
+    // nenhuma instrução e o LLVM descarta a variável.
+    let code = "fn main() {\n    let a = 1;\n    let b = 2;\n}\n";
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    let last = t["steps"].as_array().unwrap().last().unwrap().clone();
+    let names: Vec<&str> = last["frames"][0]["locals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["b", "a"]);
+    // numa const fn também funciona; se a cópia preparada não compilasse, valeria o original
+    let code = "const fn um() -> i32 {\n    let x = 1;\n    x\n}\nconst fn nada() {\n    let y = 2;\n}\nfn main() {\n    nada();\n    let z = um();\n    println!(\"{z}\");\n}\n";
+    let (_, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/trace",
+        Some(json!({ "code": code })),
+    )
+    .await;
+    assert_eq!(t["stop_reason"], "exited", "{t}");
+    assert!(t["compile_errors"].as_array().unwrap().is_empty());
+}

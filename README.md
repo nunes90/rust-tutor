@@ -54,6 +54,7 @@ Traçador direto, sem o servidor:
 ```sh
 scripts/run.sh examples/01_ipaddr.rs            # gera build/01_ipaddr.trace.json
 python3 tests/run_tests.py                      # testes do traçador
+python3 tests/test_instrument.py                # testes da preparação do código (último let visível)
 python3 tests/run_tests.py --update             # regrava os traces esperados
 ```
 

@@ -116,11 +116,62 @@ impl Pipeline {
         })
     }
 
+    /// Compila o código. O traçador recebe uma versão preparada por
+    /// `tracer/instrument.py` (o último `let` de cada bloco fica visível ao GDB,
+    /// com as mesmas linhas); se ela não compilar, vale o código original, que
+    /// também dá as mensagens de erro.
     pub async fn compile(&self, code: &str) -> Result<Compiled, PipelineError> {
         let dir = tempfile::Builder::new().prefix("rust-tutor-").tempdir()?;
-        tokio::fs::write(dir.path().join(SOURCE), code).await?;
+        let source = dir.path().join(SOURCE);
+        tokio::fs::write(&source, code).await?;
         let bin = dir.path().join(CRATE);
 
+        if self.instrument(&source).await {
+            match self.rustc(dir.path()).await? {
+                (true, diagnostics) => {
+                    return Ok(Compiled::Ok(Job {
+                        cwd: dir.path().to_path_buf(),
+                        dir,
+                        bin,
+                        kind: JobKind::Single,
+                        warnings: diagnostics,
+                    }));
+                }
+                (false, _) => tokio::fs::write(&source, code).await?,
+            }
+        }
+        let (ok, diagnostics) = self.rustc(dir.path()).await?;
+        if !ok {
+            return Ok(Compiled::Failed(diagnostics));
+        }
+        Ok(Compiled::Ok(Job {
+            cwd: dir.path().to_path_buf(),
+            dir,
+            bin,
+            kind: JobKind::Single,
+            warnings: diagnostics,
+        }))
+    }
+
+    /// Prepara `source` no lugar; `false` se o script falhou (o original fica).
+    async fn instrument(&self, source: &Path) -> bool {
+        let status = Command::new("python3")
+            .arg(self.config.root.join("tracer").join("instrument.py"))
+            .arg(source)
+            .arg(source)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
+            .status();
+        matches!(
+            tokio::time::timeout(std::time::Duration::from_secs(10), status).await,
+            Ok(Ok(s)) if s.success()
+        )
+    }
+
+    /// Roda o rustc em `dir` sobre `main.rs`: (compilou?, diagnósticos).
+    async fn rustc(&self, dir: &Path) -> Result<(bool, Vec<CompileError>), PipelineError> {
         let mut cmd = rustc_command(&self.config);
         cmd.args([
             "-g",
@@ -132,7 +183,7 @@ impl Pipeline {
             CRATE,
         ])
         .args(["--error-format=json", SOURCE, "-o", CRATE])
-        .current_dir(dir.path())
+        .current_dir(dir)
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
@@ -142,18 +193,8 @@ impl Pipeline {
             tokio::time::timeout(self.config.limits.compile_timeout, child.wait_with_output())
                 .await
                 .map_err(|_| PipelineError::Timeout("a compilação"))??;
-
         let diagnostics = diagnostics::parse(&String::from_utf8_lossy(&output.stderr));
-        if !output.status.success() {
-            return Ok(Compiled::Failed(diagnostics));
-        }
-        Ok(Compiled::Ok(Job {
-            cwd: dir.path().to_path_buf(),
-            dir,
-            bin,
-            kind: JobKind::Single,
-            warnings: diagnostics,
-        }))
+        Ok((output.status.success(), diagnostics))
     }
 
     /// Compila o binário `bin` do projeto Cargo em `root` (a raiz do workspace).

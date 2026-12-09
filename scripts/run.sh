@@ -30,15 +30,28 @@ mkdir -p "$build"
 out="$build/$name.trace.json"
 rustc_version="$(cd "$root" && rustc --version)"
 
-if ! (cd "$root" && rustc -g -C opt-level=0 --edition 2024 --crate-name "$crate" --error-format=json \
-        "$src" -o "$build/$crate" 2> "$build/$name.diagnostics.json"); then
-    python3 "$root/tracer/compile_errors.py" "$build/$name.diagnostics.json" "$src" "$out" "$rustc_version"
-    echo "não compilou: erros em $out" >&2
-    exit 1
+compile() {
+    (cd "$root" && rustc -g -C opt-level=0 --edition 2024 --crate-name "$crate" --error-format=json \
+        "$1" -o "$build/$crate" 2> "$build/$name.diagnostics.json")
+}
+
+# O traçador roda sobre uma cópia preparada (tracer/instrument.py: o último `let`
+# de cada bloco fica visível), com o mesmo nome de arquivo e as mesmas linhas. Se
+# a cópia não compilar, vale o original, que também dá as mensagens de erro.
+mkdir -p "$build/instr"
+traced="$build/instr/$(basename "$src")"
+python3 "$root/tracer/instrument.py" "$src" "$traced"
+if ! compile "$traced"; then
+    traced="$src"
+    if ! compile "$src"; then
+        python3 "$root/tracer/compile_errors.py" "$build/$name.diagnostics.json" "$src" "$out" "$rustc_version"
+        echo "não compilou: erros em $out" >&2
+        exit 1
+    fi
 fi
 
 RT_CRATE="$crate" \
-RT_SOURCE="$src" \
+RT_SOURCE="$traced" \
 RT_OUT="$out" \
 RT_STDOUT="$build/$name.stdout" \
 RT_STDERR="$build/$name.stderr" \
