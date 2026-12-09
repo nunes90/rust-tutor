@@ -31122,48 +31122,7 @@
      "file": "32_backtracking.rs",
      "line": 21,
      "call": 1,
-     "locals": [
-      {
-       "name": "itens",
-       "is_arg": false,
-       "decl_line": 18,
-       "type": "[i32; 3]",
-       "size": 12,
-       "addr": "A1",
-       "bytes": "01 00 00 00 02 00 00 00 03 00 00 00",
-       "value": "[1, 2, 3]",
-       "layout": {
-        "segments": [
-         {
-          "path": "[0]",
-          "offset": 0,
-          "size": 4,
-          "role": "data",
-          "type": "i32"
-         },
-         {
-          "path": "[1]",
-          "offset": 4,
-          "size": 4,
-          "role": "data",
-          "type": "i32"
-         },
-         {
-          "path": "[2]",
-          "offset": 8,
-          "size": 4,
-          "role": "data",
-          "type": "i32"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
+     "locals": []
     }
    ],
    "heap": []

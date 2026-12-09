@@ -42048,7 +42048,34 @@
      "file": "30_prog_dinamica.rs",
      "line": 22,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "tamanho",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "usize",
+       "size": 8,
+       "addr": "A18",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
    "heap": []

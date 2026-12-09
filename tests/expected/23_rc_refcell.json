@@ -822,6 +822,62 @@
      "call": 1,
      "locals": [
       {
+       "name": "valor",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "core::cell::RefMut<i32>",
+       "size": 16,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::cell::RefMut<i32> {value: core::ptr::non_null::NonNull<i32> {pointer: 0x?}, borrow: core::cell::BorrowRefMut {borrow: 0x?}, marker: core::marker::PhantomData<&mut i32>}",
+       "layout": {
+        "segments": [
+         {
+          "path": "value.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 24,
+           "size": 4
+          }
+         },
+         {
+          "path": "borrow.borrow",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut core::cell::Cell<isize>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 16,
+           "size": 8
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "conta_b",
+        "mut": false,
+        "field": null,
+        "line": 11,
+        "until": 13,
+        "active": true,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
        "name": "conta_b",
        "is_arg": false,
        "decl_line": 8,
@@ -1318,6 +1374,39 @@
      "line": 16,
      "call": 1,
      "locals": [
+      {
+       "name": "conta_b",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global>",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "alloc::rc::Rc<core::cell::RefCell<i32>, alloc::alloc::Global> {ptr: core::ptr::non_null::NonNull<alloc::rc::RcInner<core::cell::RefCell<i32>>> {pointer: 0x?}, phantom: core::marker::PhantomData<alloc::rc::RcInner<core::cell::RefCell<i32>>>, alloc: alloc::alloc::Global}",
+       "layout": {
+        "segments": [
+         {
+          "path": "ptr.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut alloc::rc::RcInner<core::cell::RefCell<i32>>",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1",
+           "offset": 0,
+           "size": 32
+          }
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
       {
        "name": "conta_a",
        "is_arg": false,

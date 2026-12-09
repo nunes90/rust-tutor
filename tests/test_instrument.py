@@ -10,7 +10,7 @@ from instrument import CALL, instrument  # noqa: E402
 CASES = [
     # (entrada, quantas chamadas entram)
     ("fn main() {\n    let a = 1;\n    let b = 2;\n}\n", 1),
-    ("fn main() {\n    let a = 1;\n    println!(\"{a}\");\n}\n", 0),
+    ("fn main() {\n    let a = 1;\n    println!(\"{a}\");\n}\n", 1),
     ("fn f() -> i32 {\n    let a = 1;\n    a\n}\n", 0),
     ("fn main() {\n    for i in 0..3 {\n        let x = i;\n    }\n}\n", 1),
     ("fn main() {\n    for i in 0..3 {\n        let x = i;\n    }\n    let y = 2;\n}\n", 2),
@@ -19,11 +19,16 @@ CASES = [
     ("fn main() {\n    let s = \"}; let x = 1;\";\n}\n", 1),
     ("fn main() {\n    let s = r#\"{ let\"# ;\n    // let z = 1; }\n}\n", 1),
     ("fn f<'a>(x: &'a str) {\n    let c = 'x';\n    let d = '\\'';\n}\n", 1),
-    ("fn main() {\n    let v = vec![0; 3];\n    match v.len() { 3 => {}, _ => {} }\n}\n", 0),
+    ("fn main() {\n    let v = vec![0; 3];\n    match v.len() { 3 => {}, _ => {} }\n}\n", 0),  # termina num match
     ("fn main() {\n    #[allow(unused)]\n    let a = 1;\n}\n", 1),
     ("fn main() {\n    let x = if true { 1 } else { 2 };\n}\n", 1),
     ("fn main() {\n    let Some(a) = Some(1) else { return; };\n}\n", 1),
     ("mod m { use std::fmt; }\ntrait T { fn f(); }\n", 0),
+    # um bloco com variáveis que termina noutra instrução também recebe
+    ("fn main() {\n    let v = vec![1];\n    println!(\"{v:?}\");\n}\n", 1),
+    ("fn main() {\n    let v = vec![1];\n    for x in &v {\n        println!(\"{x}\");\n    }\n}\n", 1),
+    ("fn f() -> i32 {\n    let v = 1;\n    if v > 0 { 1 } else { 2 }\n}\n", 0),
+    ("fn main() {\n    println!(\"oi\");\n}\n", 0),
 ]
 
 

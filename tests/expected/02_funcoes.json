@@ -386,6 +386,101 @@
   },
   {
    "file": "02_funcoes.rs",
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 3,
+   "frames": [
+    {
+     "function": "ex_02_funcoes::main",
+     "file": "02_funcoes.rs",
+     "line": 14,
+     "call": 1,
+     "locals": [
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "i32",
+       "size": 4,
+       "addr": "A4",
+       "bytes": "0c 00 00 00",
+       "value": "12",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 10,
+       "type": "i32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "09 00 00 00",
+       "value": "9",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "i32",
+       "size": 4,
+       "addr": "A1",
+       "bytes": "03 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "02_funcoes.rs",
    "line": 15,
    "depth": 1,
    "stdout_len": 3,
@@ -533,7 +628,60 @@
      "file": "02_funcoes.rs",
      "line": 17,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 15,
+       "type": "i32",
+       "size": 4,
+       "addr": "A5",
+       "bytes": "1e 00 00 00",
+       "value": "30",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 10,
+       "type": "i32",
+       "size": 4,
+       "addr": "A3",
+       "bytes": "09 00 00 00",
+       "value": "9",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
    "heap": []

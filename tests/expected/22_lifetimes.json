@@ -2873,6 +2873,51 @@
      "call": 1,
      "locals": [
       {
+       "name": "outra",
+       "is_arg": false,
+       "decl_line": 16,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A6",
+       "bytes": "05 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "resultado",
        "is_arg": false,
        "decl_line": 14,
@@ -3274,6 +3319,58 @@
        {
         "path": "[31]",
         "offset": 31,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A7",
+     "type": "[u8; 5]",
+     "size": 5,
+     "bytes": "63 75 72 74 61",
+     "collection": "String",
+     "len": 5,
+     "capacity": 5,
+     "text": "curta",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
         "size": 1,
         "role": "data",
         "type": "u8"
@@ -3719,10 +3816,409 @@
      "file": "22_lifetimes.rs",
      "line": 20,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "resultado",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "usize",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "0b 00 00 00 00 00 00 00",
+       "value": "11",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "trecho",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "ex_22_lifetimes::Trecho",
+       "size": 16,
+       "addr": "A5",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 0b 00 00 00 00 00 00 00",
+       "value": "ex_22_lifetimes::Trecho {parte: \"Era uma vez\"}",
+       "layout": {
+        "segments": [
+         {
+          "path": "parte.data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "parte.length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "primeira",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "&str",
+       "size": 16,
+       "addr": "A3",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 0b 00 00 00 00 00 00 00",
+       "value": "\"Era uma vez\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "texto",
+        "mut": false,
+        "field": null,
+        "line": 12,
+        "until": 19,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "texto",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "20 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 20 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 32]",
+     "size": 32,
+     "bytes": "45 72 61 20 75 6d 61 20 76 65 7a 2e 20 4d 75 69 74 6f 20 74 65 6d 70 6f 20 61 74 72 c3 a1 73 2e",
+     "collection": "String",
+     "len": 32,
+     "capacity": 32,
+     "text": "Era uma vez. Muito tempo atrás.",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[7]",
+        "offset": 7,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[8]",
+        "offset": 8,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[9]",
+        "offset": 9,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[10]",
+        "offset": 10,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[11]",
+        "offset": 11,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[12]",
+        "offset": 12,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[13]",
+        "offset": 13,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[14]",
+        "offset": 14,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[15]",
+        "offset": 15,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[16]",
+        "offset": 16,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[17]",
+        "offset": 17,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[18]",
+        "offset": 18,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[19]",
+        "offset": 19,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[20]",
+        "offset": 20,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[21]",
+        "offset": 21,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[22]",
+        "offset": 22,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[23]",
+        "offset": 23,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[24]",
+        "offset": 24,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[25]",
+        "offset": 25,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[26]",
+        "offset": 26,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[27]",
+        "offset": 27,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[28]",
+        "offset": 28,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[29]",
+        "offset": 29,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[30]",
+        "offset": 30,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[31]",
+        "offset": 31,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

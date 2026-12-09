@@ -75908,6 +75908,159 @@
      "call": 1,
      "locals": [
       {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 53,
+       "type": "core::option::Option<usize>",
+       "size": 16,
+       "addr": "A21",
+       "bytes": "01 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00",
+       "value": "core::option::Option<usize>::Some(5)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 8,
+          "role": "tag",
+          "type": "u64"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<usize>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             8,
+             8
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 52,
+       "type": "core::option::Option<usize>",
+       "size": 16,
+       "addr": "A10",
+       "bytes": "01 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00",
+       "value": "core::option::Option<usize>::Some(5)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 8,
+          "role": "tag",
+          "type": "u64"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<usize>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             8,
+             8
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "padrao",
+       "is_arg": false,
+       "decl_line": 51,
+       "type": "alloc::vec::Vec<char, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A3",
+       "bytes": "08 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<char, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<char, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "texto",
        "is_arg": false,
        "decl_line": 50,
@@ -76034,6 +76187,57 @@
        {
         "path": "[9]",
         "offset": 36,
+        "size": 4,
+        "role": "data",
+        "type": "char"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A4",
+     "type": "[char; 5]",
+     "size": 20,
+     "bytes": "41 00 00 00 42 00 00 00 41 00 00 00 42 00 00 00 43 00 00 00",
+     "collection": "Vec",
+     "len": 5,
+     "capacity": 8,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "char"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "char"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "char"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "char"
+       },
+       {
+        "path": "[4]",
+        "offset": 16,
         "size": 4,
         "role": "data",
         "type": "char"

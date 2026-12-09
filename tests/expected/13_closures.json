@@ -6569,6 +6569,51 @@
      "call": 1,
      "locals": [
       {
+       "name": "dobrados",
+       "is_arg": false,
+       "decl_line": 26,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A18",
+       "bytes": "03 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h6"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "texto",
        "is_arg": false,
        "decl_line": 25,
@@ -6968,6 +7013,43 @@
         "size": 1,
         "role": "data",
         "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h6",
+     "kind": "heap",
+     "addr": "A19",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "02 00 00 00 04 00 00 00 06 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 3,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
        }
       ],
       "enums": []

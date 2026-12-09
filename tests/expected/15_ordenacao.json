@@ -13542,6 +13542,32 @@
      "call": 2,
      "locals": [
       {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 3,
+       "type": "usize",
+       "size": 8,
+       "addr": "A4",
+       "bytes": "06 00 00 00 00 00 00 00",
+       "value": "6",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "v",
        "is_arg": true,
        "decl_line": 2,
@@ -18968,10 +18994,169 @@
      "file": "15_ordenacao.rs",
      "line": 34,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "posicao",
+       "is_arg": false,
+       "decl_line": 32,
+       "type": "core::option::Option<usize>",
+       "size": 16,
+       "addr": "A12",
+       "bytes": "01 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00",
+       "value": "core::option::Option<usize>::Some(4)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 8,
+          "role": "tag",
+          "type": "u64"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<usize>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             8,
+             8
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 30,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 6]",
+     "size": 24,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00 05 00 00 00 08 00 00 00 09 00 00 00",
+     "collection": "Vec",
+     "len": 6,
+     "capacity": 6,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[4]",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[5]",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

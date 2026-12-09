@@ -11,6 +11,8 @@
   import StructureView from './lib/StructureView.svelte';
   import CallTreeView from './lib/CallTreeView.svelte';
   import MatrixView from './lib/MatrixView.svelte';
+  import OperationsBar from './lib/OperationsBar.svelte';
+  import { applyOperation, parseOperations } from './lib/operations';
   import { findMatrices } from './lib/matrix';
   import { buildCallTree, hasCallTree } from './lib/calls';
   import ToolsView, { type Tool } from './lib/tools/ToolsView.svelte';
@@ -242,6 +244,7 @@
     fileName = `${name}.rs`;
     code = ex.code;
     stdin = ex.stdin;
+    opHistory = [];
     clearResults();
   }
 
@@ -415,6 +418,31 @@
     } finally {
       loading = false;
     }
+  }
+
+  /** Operações declaradas no código (// rust-tutor: operacao ...), fora de projetos. */
+  const opSpec = $derived(inProject ? null : parseOperations(code));
+  /** Código antes de cada operação aplicada, para o Desfazer. */
+  let opHistory = $state<string[]>([]);
+
+  async function runOperation(opIndex: number, value: string) {
+    if (!opSpec || loading) return;
+    const op = opSpec.operations[opIndex];
+    const applied = applyOperation(code, opSpec, op, value);
+    opHistory = [...opHistory, code];
+    code = applied.code;
+    await visualize();
+    // vai ao primeiro passo da chamada acrescentada
+    const k = steps.findIndex((s) => s.frames[s.frames.length - 1]?.line === applied.line);
+    if (k >= 0) go(k);
+  }
+
+  async function undoOperation() {
+    if (!opHistory.length || loading) return;
+    code = opHistory[opHistory.length - 1];
+    opHistory = opHistory.slice(0, -1);
+    await visualize();
+    go(steps.length - 1);
   }
 
   function go(i: number) {
@@ -754,6 +782,10 @@
           <span><strong>{st.stackBytes}</strong> bytes na stack</span>
           <span><strong>{st.heapObjects}</strong> {st.heapObjects === 1 ? 'objeto' : 'objetos'} no heap, <strong>{st.heapBytes}</strong> bytes</span>
         </div>
+
+        {#if opSpec}
+          <OperationsBar spec={opSpec} busy={loading} canUndo={opHistory.length > 0} onapply={runOperation} onundo={undoOperation} />
+        {/if}
 
         <div class="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'memoria'} class:active={tab === 'memoria'} onclick={() => (tab = 'memoria')}>Memória</button>

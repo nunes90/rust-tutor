@@ -229,6 +229,11 @@ class ReturnCatcher(gdb.FinishBreakpoint):
             value = self.return_value
         except (gdb.error, RuntimeError):
             value = None
+        if value is not None:
+            try:
+                value = values.fix_scalar_pair(value)
+            except (gdb.error, RuntimeError, ValueError, TypeError):
+                pass
         returns[self.call_id] = values.describe(value) if value is not None else None
         return False
 

@@ -4752,7 +4752,296 @@
      "file": "17_variaveis.rs",
      "line": 20,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "i32",
+       "size": 4,
+       "addr": "A13",
+       "bytes": "1a 00 00 00",
+       "value": "26",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "i",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "usize",
+       "size": 8,
+       "addr": "A12",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "notas",
+       "is_arg": false,
+       "decl_line": 11,
+       "type": "[i32; 3]",
+       "size": 12,
+       "addr": "A11",
+       "bytes": "07 00 00 00 09 00 00 00 0a 00 00 00",
+       "value": "[7, 9, 10]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0]",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1]",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2]",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 10,
+       "type": "i32",
+       "size": 4,
+       "addr": "A8",
+       "bytes": "fd ff ff ff",
+       "value": "-3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "b",
+       "is_arg": false,
+       "decl_line": 10,
+       "type": "f64",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "00 00 00 00 00 00 04 40",
+       "value": "2.5",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "c",
+       "is_arg": false,
+       "decl_line": 10,
+       "type": "char",
+       "size": 4,
+       "addr": "A10",
+       "bytes": "52 00 00 00",
+       "value": "82 'R'",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "char"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "ponto",
+       "is_arg": false,
+       "decl_line": 9,
+       "type": "(i32, f64, char)",
+       "size": 16,
+       "addr": "A7",
+       "bytes": "00 00 00 00 00 00 04 40 fd ff ff ff 52 00 00 00",
+       "value": "(-3, 2.5, 82 'R')",
+       "layout": {
+        "segments": [
+         {
+          "path": "__1",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         },
+         {
+          "path": "__0",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "__2",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "char"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "espacos",
+       "is_arg": false,
+       "decl_line": 8,
+       "type": "usize",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "03 00 00 00 00 00 00 00",
+       "value": "3",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "contador",
+       "is_arg": false,
+       "decl_line": 5,
+       "type": "u8",
+       "size": 1,
+       "addr": "A1",
+       "bytes": "fd",
+       "value": "253",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 1,
+          "role": "data",
+          "type": "u8"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "x",
+       "is_arg": false,
+       "decl_line": 4,
+       "type": "i32",
+       "size": 4,
+       "addr": "A2",
+       "bytes": "0a 00 00 00",
+       "value": "10",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
    "heap": []

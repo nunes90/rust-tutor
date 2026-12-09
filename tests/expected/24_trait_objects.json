@@ -3565,10 +3565,193 @@
      "file": "24_trait_objects.rs",
      "line": 33,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "total",
+       "is_arg": false,
+       "decl_line": 28,
+       "type": "f64",
+       "size": 8,
+       "addr": "A7",
+       "bytes": "90 c2 f5 28 5c 8f 1c 40",
+       "value": "7.1400000000000006",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "f64"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "formas",
+       "is_arg": false,
+       "decl_line": 27,
+       "type": "alloc::vec::Vec<alloc::boxed::Box<dyn ex_24_trait_objects::Forma, alloc::alloc::Global>, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "02 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<alloc::boxed::Box<dyn ex_24_trait_objects::Forma, alloc::alloc::Global>, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<alloc::boxed::Box<dyn ex_24_trait_objects::Forma, alloc::alloc::Global>, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: c…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[alloc::boxed::Box<dyn ex_24_trait_objects::Forma, alloc::alloc::Global>; 2]",
+     "size": 32,
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 2,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].pointer",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "*mut dyn ex_24_trait_objects::Forma",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h2",
+         "offset": 0,
+         "size": 8
+        }
+       },
+       {
+        "path": "[0].vtable",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "*mut [usize; 4]",
+        "pointer": true,
+        "points_to": {
+         "kind": "vtable",
+         "addr": "A3",
+         "type": "ex_24_trait_objects::Quadrado"
+        }
+       },
+       {
+        "path": "[1].pointer",
+        "offset": 16,
+        "size": 8,
+        "role": "data",
+        "type": "*mut dyn ex_24_trait_objects::Forma",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h3",
+         "offset": 0,
+         "size": 8
+        }
+       },
+       {
+        "path": "[1].vtable",
+        "offset": 24,
+        "size": 8,
+        "role": "data",
+        "type": "*mut [usize; 4]",
+        "pointer": true,
+        "points_to": {
+         "kind": "vtable",
+         "addr": "A4",
+         "type": "ex_24_trait_objects::Circulo"
+        }
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "ex_24_trait_objects::Quadrado",
+     "size": 8,
+     "bytes": "00 00 00 00 00 00 00 40",
+     "layout": {
+      "segments": [
+       {
+        "path": "lado",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "f64"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h3",
+     "kind": "heap",
+     "addr": "A6",
+     "type": "ex_24_trait_objects::Circulo",
+     "size": 8,
+     "bytes": "00 00 00 00 00 00 f0 3f",
+     "layout": {
+      "segments": [
+       {
+        "path": "raio",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "f64"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

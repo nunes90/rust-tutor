@@ -147,6 +147,56 @@ def _struct_body(val, fields, depth):
     return " { " + ", ".join(parts) + " }"
 
 
+_SCALARS = (gdb.TYPE_CODE_INT, gdb.TYPE_CODE_BOOL, gdb.TYPE_CODE_CHAR, gdb.TYPE_CODE_PTR,
+            gdb.TYPE_CODE_ENUM, gdb.TYPE_CODE_FLT)
+
+
+def _slots(t, base, out, depth=0):
+    """Os pedaços escalares de um tipo: {(offset, tamanho, código)}."""
+    t = t.strip_typedefs()
+    if t.sizeof == 0 or depth > 12:
+        return
+    if t.code in _SCALARS:
+        out.add((base, t.sizeof, t.code))
+        return
+    if t.code in (gdb.TYPE_CODE_STRUCT, gdb.TYPE_CODE_UNION):
+        for f in t.fields():
+            if getattr(f, "bitpos", None) is None:
+                continue
+            _slots(f.type, base + f.bitpos // 8, out, depth + 1)
+        return
+    out.add((base, t.sizeof, None))  # array ou outra coisa: não é um par
+
+
+def fix_scalar_pair(value):
+    """Corrige o valor de retorno de um "par de escalares" do ABI do Rust.
+
+    Um tipo com exatamente dois pedaços escalares (Option<i32>: a tag e o
+    número; uma struct com dois u32) volta em dois registradores, RAX e RDX, um
+    pedaço em cada. O GDB segue o ABI do C, que junta os dois em RAX, e lê lixo
+    no segundo (Option<i32>::Some(20) aparecia como Some(0)). Aqui o valor é
+    remontado a partir dos dois registradores. Ponteiro e tamanho (&str, &[T])
+    também são um par: o resultado é o mesmo que o GDB já dava.
+    """
+    t = value.type.strip_typedefs()
+    if t.sizeof > 16 or t.code not in (gdb.TYPE_CODE_STRUCT, gdb.TYPE_CODE_UNION):
+        return value
+    slots = set()
+    _slots(t, 0, slots)
+    places = sorted({(off, size) for off, size, _ in slots})
+    codes = {code for _, _, code in slots}
+    if len(places) != 2 or None in codes or gdb.TYPE_CODE_FLT in codes:
+        return value
+    if any(size > 8 for _, size in places):
+        return value
+    frame = gdb.newest_frame()
+    regs = [int(frame.read_register("rax")) & (2**64 - 1), int(frame.read_register("rdx")) & (2**64 - 1)]
+    buf = bytearray(t.sizeof)
+    for (off, size), reg in zip(places, regs):
+        buf[off:off + size] = (reg & ((1 << (8 * size)) - 1)).to_bytes(size, "little")
+    return gdb.Value(bytes(buf), value.type)
+
+
 def describe(val):
     """Texto do valor, cortado em MAX_CHARS; o texto do GDB se algo falhar."""
     try:

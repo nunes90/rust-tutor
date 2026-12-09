@@ -294,8 +294,9 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
   - raízes: as variáveis que apontam para um nó; numa recursão, só a ocorrência mais recente de cada nome. Uma variável que aponta para um campo `None` (o `no` de `inserir(&mut n.esq)`) fica em cima do ∅: é ali que o próximo nó vai entrar
   - nós novos no passo e campos que mudaram ficam em destaque. Exemplo `16_estruturas.rs` (lista e árvore de busca)
 - [ ] Pilha e fila com `Vec` e `VecDeque` já aparecem na aba Array; `HashMap` e `BinaryHeap` como estruturas próprias ficam para depois
-- [ ] Botões de operação (inserir, remover, buscar) que editam o programa e rodam de novo
-- [x] **O último `let` de um bloco** (9/12): o LLVM descartava a variável, porque o escopo dela não tinha nenhuma instrução (`let _loopback = ...;` logo antes do `}` nunca aparecia). `tracer/instrument.py` põe `::core::hint::black_box(());` antes do `}` desses blocos, na mesma linha; se a cópia não compilar, vale o original. Projetos Cargo ainda não passam por isso (os arquivos são do usuário)
+- [x] **Botões de operação** (9/12): o programa declara as operações em comentários (`// rust-tutor: operacao Inserir = inserir(&mut raiz, {valor});`) e onde elas entram (`// rust-tutor: operacoes`). Acima das abas aparecem a operação, o valor e "Aplicar e rodar": o app acrescenta a chamada antes do marcador, roda de novo e vai ao passo dela; "Desfazer" volta o código. Genérico: vale para qualquer programa com os comentários (`web/src/lib/operations.ts`). Exemplo `36_operacoes.rs` (árvore de busca com inserir, buscar e remover o menor)
+- [x] **As variáveis de um bloco até o `}`** (9/12): o código dos drops, no `}`, fica fora do escopo das variáveis, então no último passo a variável mais recente já tinha sumido; e um `let` logo antes do `}` nem existia nas informações de depuração (o LLVM descarta o escopo vazio junto com a variável: `let _loopback = ...; }`). `tracer/instrument.py` põe `::core::hint::black_box(());` antes do `}` dos blocos que declaram variáveis e terminam numa instrução com `;` ou num laço, na mesma linha; se a cópia não compilar, vale o original. Projetos Cargo ainda não passam por isso (os arquivos são do usuário)
+- [x] Valores de retorno de pares de escalares (`Option<i32>`, uma struct com dois `u32`): o ABI do Rust devolve um pedaço em RAX e outro em RDX, e o GDB lia os dois de RAX (`Some(20)` aparecia como `Some(0)`). `values.fix_scalar_pair` remonta o valor
 
 ### Fase 8: ferramentas (feita em 9/12)
 
@@ -336,6 +337,6 @@ A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
 
 ## 8. Próximos passos
 
-1. Fase 7, o que falta: botões de operação nas estruturas (inserir, remover, buscar), que editam o programa e rodam de novo.
+1. Fase 7 fechada, menos threads e async (o traçador segue uma thread só) e `HashMap`/`BinaryHeap` como estruturas próprias.
 2. Fase 9: compartilhar e publicar.
 3. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).

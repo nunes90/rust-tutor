@@ -11568,6 +11568,59 @@
      "call": 1,
      "locals": [
       {
+       "name": "notas",
+       "is_arg": false,
+       "decl_line": 36,
+       "type": "std::collections::hash::map::HashMap<&str, i32, core::hash::BuildHasherDefault<std::hash::random::DefaultHasher>, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A14",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00",
+       "value": "std::collections::hash::map::HashMap<&str, i32, core::hash::BuildHasherDefault<std::hash::random::DefaultHasher>, alloc::alloc::Global> {base: hashbrown::map::HashMap<&str, i32, core::hash::BuildHasherDefault<std::hash::random::DefaultHasher>, alloc::alloc::Global> {hash_builder: core::hash::BuildHa…",
+       "layout": {
+        "segments": [
+         {
+          "path": "base.table.table.ctrl.pointer",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h7",
+           "offset": 96
+          }
+         },
+         {
+          "path": "base.table.table.bucket_mask",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "base.table.table.growth_left",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "base.table.table.items",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "contador",
        "is_arg": false,
        "decl_line": 32,
@@ -11955,6 +12008,175 @@
         "size": 4,
         "role": "data",
         "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h7",
+     "kind": "heap",
+     "addr": "A15",
+     "type": "[(&str, i32); 4]",
+     "size": 96,
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00 09 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+     "collection": "HashMap",
+     "len": 1,
+     "buckets": 4,
+     "occupied": [
+      1
+     ],
+     "layout": {
+      "segments": [
+       {
+        "path": "[0].__0.data_ptr",
+        "offset": 0,
+        "size": 8,
+        "role": "unused",
+        "type": "*mut u8"
+       },
+       {
+        "path": "[0].__0.length",
+        "offset": 8,
+        "size": 8,
+        "role": "unused",
+        "type": "usize"
+       },
+       {
+        "path": "[0].__1",
+        "offset": 16,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 20,
+        "size": 4,
+        "role": "unused"
+       },
+       {
+        "path": "[1].__0.data_ptr",
+        "offset": 24,
+        "size": 8,
+        "role": "data",
+        "type": "*mut u8",
+        "pointer": true,
+        "points_to": {
+         "kind": "static",
+         "id": "h8"
+        }
+       },
+       {
+        "path": "[1].__0.length",
+        "offset": 32,
+        "size": 8,
+        "role": "data",
+        "type": "usize"
+       },
+       {
+        "path": "[1].__1",
+        "offset": 40,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 44,
+        "size": 4,
+        "role": "padding"
+       },
+       {
+        "path": "[2].__0.data_ptr",
+        "offset": 48,
+        "size": 8,
+        "role": "unused",
+        "type": "*mut u8"
+       },
+       {
+        "path": "[2].__0.length",
+        "offset": 56,
+        "size": 8,
+        "role": "unused",
+        "type": "usize"
+       },
+       {
+        "path": "[2].__1",
+        "offset": 64,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 68,
+        "size": 4,
+        "role": "unused"
+       },
+       {
+        "path": "[3].__0.data_ptr",
+        "offset": 72,
+        "size": 8,
+        "role": "unused",
+        "type": "*mut u8"
+       },
+       {
+        "path": "[3].__0.length",
+        "offset": 80,
+        "size": 8,
+        "role": "unused",
+        "type": "usize"
+       },
+       {
+        "path": "[3].__1",
+        "offset": 88,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "",
+        "offset": 92,
+        "size": 4,
+        "role": "unused"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h8",
+     "kind": "static",
+     "addr": "A16",
+     "type": "[u8; 3]",
+     "size": 3,
+     "bytes": "61 6e 61",
+     "collection": "str",
+     "len": 3,
+     "text": "ana",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
        }
       ],
       "enums": []

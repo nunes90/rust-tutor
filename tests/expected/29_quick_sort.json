@@ -25707,603 +25707,6 @@
   },
   {
    "file": "29_quick_sort.rs",
-   "line": 11,
-   "depth": 4,
-   "stdout_len": 0,
-   "frames": [
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 11,
-     "call": 7,
-     "locals": [
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A15",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [4, 7]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h2"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 10,
-     "call": 4,
-     "locals": [
-      {
-       "name": "p",
-       "is_arg": false,
-       "decl_line": 8,
-       "type": "usize",
-       "size": 8,
-       "addr": "A17",
-       "bytes": "01 00 00 00 00 00 00 00",
-       "value": "1",
-       "layout": {
-        "segments": [
-         {
-          "path": "",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      },
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A8",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 04 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [2, 3, 4, 7]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 9,
-     "call": 2,
-     "locals": [
-      {
-       "name": "p",
-       "is_arg": false,
-       "decl_line": 8,
-       "type": "usize",
-       "size": 8,
-       "addr": "A10",
-       "bytes": "04 00 00 00 00 00 00 00",
-       "value": "4",
-       "layout": {
-        "segments": [
-         {
-          "path": "",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      },
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A3",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [2, 3, 4, 7, 8, 9]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::main",
-     "file": "29_quick_sort.rs",
-     "line": 29,
-     "call": 1,
-     "locals": [
-      {
-       "name": "numeros",
-       "is_arg": false,
-       "decl_line": 28,
-       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
-       "size": 24,
-       "addr": "A1",
-       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
-       "layout": {
-        "segments": [
-         {
-          "path": "buf.inner.cap.__0",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         },
-         {
-          "path": "buf.inner.ptr.pointer.pointer",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "*mut u8",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "len",
-          "offset": 16,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "borrowed": [
-        {
-         "holder": "quick_sort()",
-         "mut": true,
-         "line": 29,
-         "field": null,
-         "until": 29
-        }
-       ],
-       "changed": false
-      }
-     ]
-    }
-   ],
-   "heap": [
-    {
-     "id": "h1",
-     "kind": "heap",
-     "addr": "A2",
-     "type": "[i32; 6]",
-     "size": 24,
-     "bytes": "02 00 00 00 03 00 00 00 04 00 00 00 07 00 00 00 08 00 00 00 09 00 00 00",
-     "collection": "Vec",
-     "len": 6,
-     "capacity": 6,
-     "layout": {
-      "segments": [
-       {
-        "path": "[0]",
-        "offset": 0,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[1]",
-        "offset": 4,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[2]",
-        "offset": 8,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[3]",
-        "offset": 12,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[4]",
-        "offset": 16,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[5]",
-        "offset": 20,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       }
-      ],
-      "enums": []
-     }
-    },
-    {
-     "id": "h2",
-     "kind": "heap",
-     "addr": "A18",
-     "type": "[i32; 2]",
-     "size": 8,
-     "bytes": "04 00 00 00 07 00 00 00",
-     "collection": "slice",
-     "len": 2,
-     "layout": {
-      "segments": [
-       {
-        "path": "[0]",
-        "offset": 0,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[1]",
-        "offset": 4,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       }
-      ],
-      "enums": []
-     }
-    }
-   ]
-  },
-  {
-   "file": "29_quick_sort.rs",
-   "line": 11,
-   "depth": 3,
-   "stdout_len": 0,
-   "frames": [
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 11,
-     "call": 4,
-     "locals": [
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A8",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 04 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [2, 3, 4, 7]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 9,
-     "call": 2,
-     "locals": [
-      {
-       "name": "p",
-       "is_arg": false,
-       "decl_line": 8,
-       "type": "usize",
-       "size": 8,
-       "addr": "A10",
-       "bytes": "04 00 00 00 00 00 00 00",
-       "value": "4",
-       "layout": {
-        "segments": [
-         {
-          "path": "",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      },
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A3",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [2, 3, 4, 7, 8, 9]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::main",
-     "file": "29_quick_sort.rs",
-     "line": 29,
-     "call": 1,
-     "locals": [
-      {
-       "name": "numeros",
-       "is_arg": false,
-       "decl_line": 28,
-       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
-       "size": 24,
-       "addr": "A1",
-       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
-       "layout": {
-        "segments": [
-         {
-          "path": "buf.inner.cap.__0",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         },
-         {
-          "path": "buf.inner.ptr.pointer.pointer",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "*mut u8",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "len",
-          "offset": 16,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "borrowed": [
-        {
-         "holder": "quick_sort()",
-         "mut": true,
-         "line": 29,
-         "field": null,
-         "until": 29
-        }
-       ],
-       "changed": false
-      }
-     ]
-    }
-   ],
-   "heap": [
-    {
-     "id": "h1",
-     "kind": "heap",
-     "addr": "A2",
-     "type": "[i32; 6]",
-     "size": 24,
-     "bytes": "02 00 00 00 03 00 00 00 04 00 00 00 07 00 00 00 08 00 00 00 09 00 00 00",
-     "collection": "Vec",
-     "len": 6,
-     "capacity": 6,
-     "layout": {
-      "segments": [
-       {
-        "path": "[0]",
-        "offset": 0,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[1]",
-        "offset": 4,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[2]",
-        "offset": 8,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[3]",
-        "offset": 12,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[4]",
-        "offset": 16,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[5]",
-        "offset": 20,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       }
-      ],
-      "enums": []
-     }
-    }
-   ]
-  },
-  {
-   "file": "29_quick_sort.rs",
    "line": 10,
    "depth": 2,
    "stdout_len": 0,
@@ -27046,182 +26449,6 @@
   },
   {
    "file": "29_quick_sort.rs",
-   "line": 11,
-   "depth": 2,
-   "stdout_len": 0,
-   "frames": [
-    {
-     "function": "ex_29_quick_sort::quick_sort",
-     "file": "29_quick_sort.rs",
-     "line": 11,
-     "call": 2,
-     "locals": [
-      {
-       "name": "v",
-       "is_arg": true,
-       "decl_line": 4,
-       "type": "&mut [i32]",
-       "size": 16,
-       "addr": "A3",
-       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "&mut [i32] [2, 3, 4, 7, 8, 9]",
-       "layout": {
-        "segments": [
-         {
-          "path": "data_ptr",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "*mut i32",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "length",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "changed": false
-      }
-     ]
-    },
-    {
-     "function": "ex_29_quick_sort::main",
-     "file": "29_quick_sort.rs",
-     "line": 29,
-     "call": 1,
-     "locals": [
-      {
-       "name": "numeros",
-       "is_arg": false,
-       "decl_line": 28,
-       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
-       "size": 24,
-       "addr": "A1",
-       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
-       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
-       "layout": {
-        "segments": [
-         {
-          "path": "buf.inner.cap.__0",
-          "offset": 0,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         },
-         {
-          "path": "buf.inner.ptr.pointer.pointer",
-          "offset": 8,
-          "size": 8,
-          "role": "data",
-          "type": "*mut u8",
-          "pointer": true,
-          "points_to": {
-           "kind": "heap",
-           "id": "h1"
-          }
-         },
-         {
-          "path": "len",
-          "offset": 16,
-          "size": 8,
-          "role": "data",
-          "type": "usize"
-         }
-        ],
-        "enums": []
-       },
-       "ownership": {
-        "state": "live"
-       },
-       "borrowed": [
-        {
-         "holder": "quick_sort()",
-         "mut": true,
-         "line": 29,
-         "field": null,
-         "until": 29
-        }
-       ],
-       "changed": false
-      }
-     ]
-    }
-   ],
-   "heap": [
-    {
-     "id": "h1",
-     "kind": "heap",
-     "addr": "A2",
-     "type": "[i32; 6]",
-     "size": 24,
-     "bytes": "02 00 00 00 03 00 00 00 04 00 00 00 07 00 00 00 08 00 00 00 09 00 00 00",
-     "collection": "Vec",
-     "len": 6,
-     "capacity": 6,
-     "layout": {
-      "segments": [
-       {
-        "path": "[0]",
-        "offset": 0,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[1]",
-        "offset": 4,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[2]",
-        "offset": 8,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[3]",
-        "offset": 12,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[4]",
-        "offset": 16,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       },
-       {
-        "path": "[5]",
-        "offset": 20,
-        "size": 4,
-        "role": "data",
-        "type": "i32"
-       }
-      ],
-      "enums": []
-     }
-    }
-   ]
-  },
-  {
-   "file": "29_quick_sort.rs",
    "line": 30,
    "depth": 1,
    "stdout_len": 0,
@@ -27352,10 +26579,115 @@
      "file": "29_quick_sort.rs",
      "line": 31,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 28,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "06 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 06 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 6]",
+     "size": 24,
+     "bytes": "02 00 00 00 03 00 00 00 04 00 00 00 07 00 00 00 08 00 00 00 09 00 00 00",
+     "collection": "Vec",
+     "len": 6,
+     "capacity": 6,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[4]",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[5]",
+        "offset": 20,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

@@ -61727,6 +61727,87 @@
      "call": 1,
      "locals": [
       {
+       "name": "soma",
+       "is_arg": false,
+       "decl_line": 39,
+       "type": "i32",
+       "size": 4,
+       "addr": "A26",
+       "bytes": "01 00 00 00",
+       "value": "1",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "raiz",
+       "is_arg": false,
+       "decl_line": 35,
+       "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+       "size": 8,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>::Some(0x?)",
+       "layout": {
+        "segments": [
+         {
+          "path": "Some.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut ex_16_estruturas::Arvore",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h4",
+           "offset": 0,
+           "size": 24
+          }
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             0,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "Some.__0"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "lista",
        "is_arg": false,
        "decl_line": 31,
@@ -61942,6 +62023,503 @@
         },
         "kind": "niche",
         "niche_in": "prox.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h4",
+     "kind": "heap",
+     "addr": "A14",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 32 00 00 00 00 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.Some.__0",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "*mut ex_16_estruturas::Arvore",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h6",
+         "offset": 0,
+         "size": 24
+        }
+       },
+       {
+        "path": "dir.Some.__0",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "*mut ex_16_estruturas::Arvore",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h8",
+         "offset": 0,
+         "size": 24
+        }
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "Some",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "Some",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h6",
+     "kind": "heap",
+     "addr": "A18",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 1e 00 00 00 00 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.Some.__0",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "*mut ex_16_estruturas::Arvore",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h11",
+         "offset": 0,
+         "size": 24
+        }
+       },
+       {
+        "path": "dir.Some.__0",
+        "offset": 8,
+        "size": 8,
+        "role": "data",
+        "type": "*mut ex_16_estruturas::Arvore",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h13",
+         "offset": 0,
+         "size": 24
+        }
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "Some",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "Some",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h8",
+     "kind": "heap",
+     "addr": "A19",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 46 00 00 00 00 00 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.Some.__0",
+        "offset": 0,
+        "size": 8,
+        "role": "data",
+        "type": "*mut ex_16_estruturas::Arvore",
+        "pointer": true,
+        "points_to": {
+         "kind": "heap",
+         "id": "h16",
+         "offset": 0,
+         "size": 24
+        }
+       },
+       {
+        "path": "dir.<nicho>",
+        "offset": 8,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "Some",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h11",
+     "kind": "heap",
+     "addr": "A23",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 14 00 00 00 55 55 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.<nicho>",
+        "offset": 0,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "dir.<nicho>",
+        "offset": 8,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h13",
+     "kind": "heap",
+     "addr": "A24",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 28 00 00 00 55 55 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.<nicho>",
+        "offset": 0,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "dir.<nicho>",
+        "offset": 8,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
+       }
+      ]
+     }
+    },
+    {
+     "id": "h16",
+     "kind": "heap",
+     "addr": "A25",
+     "type": "ex_16_estruturas::Arvore",
+     "size": 24,
+     "bytes": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3c 00 00 00 55 55 00 00",
+     "layout": {
+      "segments": [
+       {
+        "path": "esq.<nicho>",
+        "offset": 0,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "dir.<nicho>",
+        "offset": 8,
+        "size": 8,
+        "role": "niche",
+        "type": "u64"
+       },
+       {
+        "path": "chave",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": [
+       {
+        "path": "esq",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 0,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "esq.Some.__0"
+       },
+       {
+        "path": "dir",
+        "type": "core::option::Option<alloc::boxed::Box<ex_16_estruturas::Arvore, alloc::alloc::Global>>",
+        "active": "None",
+        "discriminant": {
+         "offset": 8,
+         "size": 8
+        },
+        "variants": {
+         "None": [],
+         "Some": [
+          [
+           "__0",
+           0,
+           8
+          ]
+         ]
+        },
+        "kind": "niche",
+        "niche_in": "dir.Some.__0"
        }
       ]
      }

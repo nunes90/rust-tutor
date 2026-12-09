@@ -3607,6 +3607,89 @@
      "call": 1,
      "locals": [
       {
+       "name": "ruim",
+       "is_arg": false,
+       "decl_line": 17,
+       "type": "core::result::Result<u32, alloc::string::String>",
+       "size": 24,
+       "addr": "A8",
+       "bytes": "2a 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 1b 00 00 00 00 00 00 00",
+       "value": "core::result::Result<u32, alloc::string::String>::Err(alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_nu…",
+       "layout": {
+        "segments": [
+         {
+          "path": "Err.__0.vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "Err.__0.vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h3"
+          }
+         },
+         {
+          "path": "Err.__0.vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::result::Result<u32, alloc::string::String>",
+          "active": "Err",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "Ok": [
+            [
+             "__0",
+             8,
+             4
+            ]
+           ],
+           "Err": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "Err.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "boa",
        "is_arg": false,
        "decl_line": 16,
@@ -3686,7 +3769,214 @@
      ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h3",
+     "kind": "heap",
+     "addr": "A9",
+     "type": "[u8; 27]",
+     "size": 27,
+     "bytes": "27 74 72 69 6e 74 61 27 20 6e c3 a3 6f 20 c3 a9 20 75 6d 20 6e c3 ba 6d 65 72 6f",
+     "collection": "String",
+     "len": 27,
+     "capacity": 42,
+     "text": "'trinta' não é um número",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[7]",
+        "offset": 7,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[8]",
+        "offset": 8,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[9]",
+        "offset": 9,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[10]",
+        "offset": 10,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[11]",
+        "offset": 11,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[12]",
+        "offset": 12,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[13]",
+        "offset": 13,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[14]",
+        "offset": 14,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[15]",
+        "offset": 15,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[16]",
+        "offset": 16,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[17]",
+        "offset": 17,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[18]",
+        "offset": 18,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[19]",
+        "offset": 19,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[20]",
+        "offset": 20,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[21]",
+        "offset": 21,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[22]",
+        "offset": 22,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[23]",
+        "offset": 23,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[24]",
+        "offset": 24,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[25]",
+        "offset": 25,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[26]",
+        "offset": 26,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

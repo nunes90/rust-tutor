@@ -4065,10 +4065,295 @@
      "file": "18_fatias.rs",
      "line": 17,
      "call": 1,
-     "locals": []
+     "locals": [
+      {
+       "name": "meio",
+       "is_arg": false,
+       "decl_line": 15,
+       "type": "&[i32]",
+       "size": 16,
+       "addr": "A9",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "&[i32] [20, 30, 40]",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A10",
+           "frame": 0,
+           "var": "numeros",
+           "offset": 4
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "numeros",
+        "mut": false,
+        "field": null,
+        "line": 15,
+        "until": 16,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "numeros",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "[i32; 5]",
+       "size": 20,
+       "addr": "A8",
+       "bytes": "0a 00 00 00 14 00 00 00 1e 00 00 00 28 00 00 00 32 00 00 00",
+       "value": "[10, 20, 30, 40, 50]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0]",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[1]",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[2]",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[3]",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "[4]",
+          "offset": 16,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "palavra",
+       "is_arg": false,
+       "decl_line": 13,
+       "type": "&str",
+       "size": 16,
+       "addr": "A7",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ?? 04 00 00 00 00 00 00 00",
+       "value": "\"olá\"",
+       "layout": {
+        "segments": [
+         {
+          "path": "data_ptr",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "length",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "frase",
+        "mut": false,
+        "field": null,
+        "line": 13,
+        "until": 16,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "frase",
+       "is_arg": false,
+       "decl_line": 12,
+       "type": "alloc::string::String",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "0a 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 0a 00 00 00 00 00 00 00",
+       "value": "alloc::string::String {vec: alloc::vec::Vec<u8, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<u8, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "vec.buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "vec.buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "vec.len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
     }
    ],
-   "heap": []
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[u8; 10]",
+     "size": 10,
+     "bytes": "6f 6c c3 a1 20 6d 75 6e 64 6f",
+     "collection": "String",
+     "len": 10,
+     "capacity": 10,
+     "text": "olá mundo",
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[1]",
+        "offset": 1,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[2]",
+        "offset": 2,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[3]",
+        "offset": 3,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[4]",
+        "offset": 4,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[5]",
+        "offset": 5,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[6]",
+        "offset": 6,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[7]",
+        "offset": 7,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[8]",
+        "offset": 8,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       },
+       {
+        "path": "[9]",
+        "offset": 9,
+        "size": 1,
+        "role": "data",
+        "type": "u8"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
   }
  ],
  "returns": {

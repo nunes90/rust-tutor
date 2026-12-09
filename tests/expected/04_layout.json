@@ -2195,6 +2195,285 @@
      "call": 1,
      "locals": [
       {
+       "name": "a",
+       "is_arg": false,
+       "decl_line": 36,
+       "type": "[u16; 3]",
+       "size": 6,
+       "addr": "A8",
+       "bytes": "0a 00 14 00 1e 00",
+       "value": "[10, 20, 30]",
+       "layout": {
+        "segments": [
+         {
+          "path": "[0]",
+          "offset": 0,
+          "size": 2,
+          "role": "data",
+          "type": "u16"
+         },
+         {
+          "path": "[1]",
+          "offset": 2,
+          "size": 2,
+          "role": "data",
+          "type": "u16"
+         },
+         {
+          "path": "[2]",
+          "offset": 4,
+          "size": 2,
+          "role": "data",
+          "type": "u16"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "d",
+       "is_arg": false,
+       "decl_line": 35,
+       "type": "ex_04_layout::Direcao",
+       "size": 1,
+       "addr": "A7",
+       "bytes": "01",
+       "value": "ex_04_layout::Direcao::Sul",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 1,
+          "role": "tag",
+          "type": "ex_04_layout::Direcao"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_04_layout::Direcao",
+          "active": "Sul",
+          "variants": {
+           "Norte": [],
+           "Sul": []
+          },
+          "kind": "tag",
+          "discriminant": {
+           "offset": 0,
+           "size": 1
+          }
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "r",
+       "is_arg": false,
+       "decl_line": 34,
+       "type": "core::option::Option<&i32>",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "core::option::Option<&i32>::Some(0x?)",
+       "layout": {
+        "segments": [
+         {
+          "path": "Some.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "*mut i32",
+          "pointer": true,
+          "points_to": {
+           "kind": "stack",
+           "addr": "A5",
+           "frame": 0,
+           "var": "n",
+           "offset": 0
+          }
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<&i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             0,
+             8
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "Some.__0"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "reference": {
+        "of": "n",
+        "mut": false,
+        "field": null,
+        "line": 34,
+        "until": 34,
+        "active": false,
+        "invalidated": false
+       },
+       "changed": false
+      },
+      {
+       "name": "n",
+       "is_arg": false,
+       "decl_line": 33,
+       "type": "i32",
+       "size": 4,
+       "addr": "A5",
+       "bytes": "07 00 00 00",
+       "value": "7",
+       "layout": {
+        "segments": [
+         {
+          "path": "",
+          "offset": 0,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "m",
+       "is_arg": false,
+       "decl_line": 32,
+       "type": "ex_04_layout::Comando",
+       "size": 24,
+       "addr": "A4",
+       "bytes": "01 00 00 00 00 00 00 80 03 00 00 00 ff ff ff ff ?? ?? ?? ?? ?? ?? ?? ??",
+       "value": "ex_04_layout::Comando::Mover{x: 3, y: -1}",
+       "layout": {
+        "segments": [
+         {
+          "path": "<nicho>",
+          "offset": 0,
+          "size": 8,
+          "role": "niche",
+          "type": "u64"
+         },
+         {
+          "path": "Mover.x",
+          "offset": 8,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "Mover.y",
+          "offset": 12,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         },
+         {
+          "path": "",
+          "offset": 16,
+          "size": 8,
+          "role": "unused"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "ex_04_layout::Comando",
+          "active": "Mover",
+          "discriminant": {
+           "offset": 0,
+           "size": 8
+          },
+          "variants": {
+           "Sair": [],
+           "Mover": [
+            [
+             "x",
+             8,
+             4
+            ],
+            [
+             "y",
+             12,
+             4
+            ]
+           ],
+           "Escrever": [
+            [
+             "__0.vec.buf.inner.ptr.pointer.pointer",
+             8,
+             8
+            ],
+            [
+             "__0.vec.buf.inner.cap.__0",
+             0,
+             8
+            ],
+            [
+             "__0.vec.len",
+             16,
+             8
+            ]
+           ],
+           "Cor": [
+            [
+             "__0",
+             8,
+             1
+            ],
+            [
+             "__1",
+             9,
+             1
+            ],
+            [
+             "__2",
+             10,
+             1
+            ]
+           ]
+          },
+          "kind": "niche",
+          "niche_in": "Escrever.__0.vec.buf.inner.cap.__0"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "f",
        "is_arg": false,
        "decl_line": 31,

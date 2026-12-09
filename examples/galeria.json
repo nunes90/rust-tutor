@@ -10,7 +10,7 @@
     { "capitulo": 9, "titulo": "Tratamento de erros", "exemplos": [["21_erros", "Result e o operador ?"], ["05_panic", "panic!"]] },
     { "capitulo": 10, "titulo": "Genéricos, traits e lifetimes", "exemplos": [["22_lifetimes", "Lifetimes"], ["14_traits", "Traits: derive, Display e Drop"]] },
     { "capitulo": 13, "titulo": "Closures e iteradores", "exemplos": [["13_closures", "Closures e captura"]] },
-    { "capitulo": 15, "titulo": "Smart pointers", "exemplos": [["16_estruturas", "Box: lista e árvore"], ["23_rc_refcell", "Rc e RefCell"], ["09_arvore", "Árvore, RefCell e HashMap"]] },
+    { "capitulo": 15, "titulo": "Smart pointers", "exemplos": [["16_estruturas", "Box: lista e árvore"], ["36_operacoes", "Árvore de busca com operações"], ["23_rc_refcell", "Rc e RefCell"], ["09_arvore", "Árvore, RefCell e HashMap"]] },
     { "capitulo": 18, "titulo": "Orientação a objetos", "exemplos": [["24_trait_objects", "Trait objects (dyn)"]] },
     { "capitulo": 19, "titulo": "Padrões", "exemplos": [["25_padroes", "Padrões e desestruturação"]] },
     { "capitulo": null, "titulo": "Algoritmos", "exemplos": [["26_recursao", "Recursão: fatorial e Fibonacci"], ["15_ordenacao", "Bolha e busca binária"], ["27_selecao_insercao", "Seleção e inserção"], ["28_merge_sort", "Merge sort"], ["29_quick_sort", "Quick sort"], ["31_dois_ponteiros", "Dois ponteiros e janela deslizante"], ["30_prog_dinamica", "Programação dinâmica (LCS)"], ["32_backtracking", "Backtracking: subconjuntos"], ["33_guloso", "Guloso: troco com moedas"], ["34_busca_strings", "Busca em strings: ingênua e KMP"], ["35_caminhos_grade", "Caminhos em grade e BFS"]] }

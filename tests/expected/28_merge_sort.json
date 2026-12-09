@@ -59662,6 +59662,51 @@
      "call": 1,
      "locals": [
       {
+       "name": "ordenado",
+       "is_arg": false,
+       "decl_line": 32,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A40",
+       "bytes": "05 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 05 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
        "name": "numeros",
        "is_arg": false,
        "decl_line": 31,
@@ -59717,6 +59762,57 @@
      "type": "[i32; 5]",
      "size": 20,
      "bytes": "26 00 00 00 1b 00 00 00 2b 00 00 00 03 00 00 00 09 00 00 00",
+     "collection": "Vec",
+     "len": 5,
+     "capacity": 5,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[4]",
+        "offset": 16,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A9",
+     "type": "[i32; 5]",
+     "size": 20,
+     "bytes": "03 00 00 00 09 00 00 00 1b 00 00 00 26 00 00 00 2b 00 00 00",
      "collection": "Vec",
      "len": 5,
      "capacity": 5,

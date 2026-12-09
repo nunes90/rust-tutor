@@ -1,24 +1,29 @@
-"""Prepara o código para o traçador: torna visível o último `let` de cada bloco.
+"""Prepara o código para o traçador: as variáveis de um bloco aparecem até o `}`.
 
 O escopo de uma variável do Rust começa depois do `let` e vai até o fim do
-bloco. Se o `let` é a última instrução, não sobra nenhuma instrução de máquina
-dentro desse escopo, e o LLVM descarta o escopo vazio junto com a variável: ela
-não aparece nas informações de depuração e o GDB nunca a enxerga. Em
+bloco, mas o código do `}` (os drops) fica fora dele. Então, no passo do `}`,
+a última variável declarada já sumiu; e se o `let` é a última instrução, o
+escopo dela não tem nenhuma instrução de máquina, e o LLVM descarta a variável
+inteira: ela não aparece nas informações de depuração. Em
 
     fn main() {
         let a = 1;
         let b = 2;
     }
 
-o `b` nunca apareceria. Aqui, antes do `}` de um bloco que termina num `let`,
-entra `::core::hint::black_box(());`, na mesma linha: os números de linha não
-mudam, e a chamada (que não faz nada) dá ao escopo uma instrução.
+o `b` nunca apareceria. Aqui, antes do `}` de um bloco que declara variáveis e
+termina numa instrução com `;` (ou num laço, que vale `()`), entra
+`::core::hint::black_box(());`, na mesma linha: os números de linha não mudam,
+e a chamada (que não faz nada) fica dentro do escopo de todas as variáveis do
+bloco, como o último passo antes do `}`.
 
 A análise é por tokens, sem um parser completo: comentários, strings (inclusive
 brutas, r#"..."#), caracteres e lifetimes são pulados, e cada `{`, `(` e `[`
-abre um nível. Um bloco recebe a chamada quando, no nível dele, a última coisa
-antes do `}` é um `;` e a instrução que esse `;` fecha começa com `let`. Só
-blocos de código têm `let`, então structs, match e `use {...}` não entram.
+abre um nível. Um bloco recebe a chamada quando, no nível dele, alguma
+instrução começa com `let` e a última coisa antes do `}` é um `;` ou o `}` de um
+`for`, `while` ou `loop`. Um bloco que termina numa expressão (o valor dele) não
+muda. Só blocos de código têm `let`, então structs, match e `use {...}` não
+entram.
 
 Se o código preparado não compilar (uma `const fn`, por exemplo), quem chama
 compila o original.
@@ -40,6 +45,9 @@ class Frame:
         self.pending_attr = False
         self.last_first = None  # primeira palavra da última instrução fechada com ;
         self.clean_after_semicolon = False
+        # a última coisa do bloco é um laço (for, while, loop), que vale ()
+        self.clean_after_loop = False
+        self.has_let = False  # o bloco declara alguma variável
 
 
 def _skip_string(src, i):
@@ -70,6 +78,7 @@ def insertion_points(src):
         if top.kind != "{":
             return
         top.clean_after_semicolon = False
+        top.clean_after_loop = False
         if top.first is None:
             if text == "#":
                 top.pending_attr = True
@@ -157,7 +166,7 @@ def insertion_points(src):
         if c in "})]":
             closed = stack.pop() if stack else None
             if closed and c == "}" and closed.kind == "{":
-                if closed.clean_after_semicolon and closed.last_first == "let":
+                if closed.has_let and (closed.clean_after_semicolon or closed.clean_after_loop):
                     points.append(i)
             # O fim de um bloco pode fechar uma instrução do nível de cima sem ;
             # (`if x { .. }`, `for .. { .. }`, um `fn` aninhado). Uma instrução que
@@ -165,6 +174,7 @@ def insertion_points(src):
             if stack and stack[-1].kind == "{" and c == "}":
                 top = stack[-1]
                 top.clean_after_semicolon = False
+                top.clean_after_loop = top.first in ("for", "while", "loop")
                 if top.first != "let":
                     top.first = None
             i += 1
@@ -173,6 +183,7 @@ def insertion_points(src):
             if stack and stack[-1].kind == "{":
                 top = stack[-1]
                 top.last_first = top.first
+                top.has_let = top.has_let or top.first == "let"
                 top.first = None
                 top.pending_attr = False
                 top.clean_after_semicolon = True
