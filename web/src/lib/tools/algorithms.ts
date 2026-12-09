@@ -26,6 +26,10 @@ export const ALGORITHMS: Algorithm[] = [
   { name: 'LCS (programação dinâmica)', example: '30_prog_dinamica', fn: 'lcs', best: 'O(n · m)', average: 'O(n · m)', worst: 'O(n · m)', space: 'O(n · m)', note: 'n e m: os tamanhos das duas palavras' },
   { name: 'Fatorial recursivo', example: '26_recursao', fn: 'fatorial', best: 'O(n)', average: 'O(n)', worst: 'O(n)', space: 'O(n)', note: 'o espaço é a pilha de chamadas' },
   { name: 'Fibonacci ingênuo', example: '26_recursao', fn: 'fib', best: 'O(2ⁿ)', average: 'O(2ⁿ)', worst: 'O(2ⁿ)', space: 'O(n)', note: 'mais justo: O(1,62ⁿ); guardando os valores já calculados, O(n)' },
+  { name: 'Busca ingênua em string', example: '34_busca_strings', fn: 'ingenua', best: 'O(m)', average: 'O(n · m)', worst: 'O(n · m)', space: 'O(1)', note: 'n: o texto; m: o padrão' },
+  { name: 'KMP', example: '34_busca_strings', fn: 'kmp', best: 'O(n + m)', average: 'O(n + m)', worst: 'O(n + m)', space: 'O(m)', note: 'o while anda para trás no máximo tantas vezes quanto o for andou para a frente (análise amortizada), o que o analisador não enxerga' },
+  { name: 'Caminhos em grade (programação dinâmica)', example: '35_caminhos_grade', fn: 'contar_caminhos', best: 'O(n · m)', average: 'O(n · m)', worst: 'O(n · m)', space: 'O(n · m)', note: 'n linhas e m colunas' },
+  { name: 'Busca em largura (BFS) na grade', example: '35_caminhos_grade', fn: 'distancias', best: 'O(n · m)', average: 'O(n · m)', worst: 'O(n · m)', space: 'O(n · m)', note: 'cada célula entra na fila uma vez; criar a tabela de distâncias já custa n · m' },
   { name: 'Subconjuntos (backtracking)', example: '32_backtracking', fn: 'subconjuntos', best: 'O(2ⁿ)', average: 'O(2ⁿ)', worst: 'O(2ⁿ)', space: 'O(n)', note: 'contando a cópia de cada subconjunto, O(n · 2ⁿ)' },
 ];
 

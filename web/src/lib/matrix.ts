@@ -11,6 +11,8 @@ export interface Matrix {
   names: string[];
   rows: string[][];
   cols: number;
+  /** Todas as células são números (uma tabela de DP, não uma grade de caracteres). */
+  numeric: boolean;
   /** Frame (contado de baixo) mais recente que enxerga a tabela. */
   frameFromBottom: number;
 }
@@ -78,7 +80,8 @@ export function findMatrices(step: Step | undefined): Matrix[] {
       known.frameFromBottom = Math.max(known.frameFromBottom, fromBottom);
       return;
     }
-    found.set(key, { key, names: [name], rows, cols: Math.max(0, ...rows.map((r) => r.length)), frameFromBottom: fromBottom });
+    const numeric = rows.every((r) => r.every((v) => v.trim() !== '' && Number.isFinite(Number(v))));
+    found.set(key, { key, names: [name], rows, cols: Math.max(0, ...rows.map((r) => r.length)), numeric, frameFromBottom: fromBottom });
   };
   step.frames.forEach((frame, fi) => {
     const fromBottom = total - 1 - fi;

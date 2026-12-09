@@ -286,7 +286,7 @@ A diferença para o app: cada animação é dirigida pelo trace de um programa R
 - [x] **Árvore de chamadas** (9/12), aba "Chamadas" (`web/src/lib/calls.ts`): o traçador numera cada chamada (`call` em cada frame, trace versão 5) e guarda o valor devolvido (`returns`, com um `FinishBreakpoint`; `tracer/values.py` escreve o valor como o `{:?}` do Rust). Duas chamadas no mesmo lugar da stack (`fib(n - 1)` e depois `fib(n - 2)`) se distinguem por um breakpoint no primeiro endereço de cada função, que só uma instrução `call` alcança. Na árvore: argumentos (uma fatia mostra só os elementos dela; argumentos iguais em todas as chamadas saem do rótulo), valor devolvido, a stack atual em destaque, as chamadas futuras opcionais, clique vai ao passo
 - [x] **Visão de tabela** (9/12), aba "Tabela" (`web/src/lib/matrix.ts`): `Vec<Vec<T>>` e `[[T; N]; M]` como grade, com os índices de linha e coluna (i, j...), a célula escrita no passo e as células que a linha atual lê (`dp[i - 1][j - 1]` avaliado com os valores de agora)
 - [x] Algoritmos da galeria (9/12): recursão (fatorial e Fibonacci), bolha e busca binária, seleção e inserção, merge sort, quick sort, dois ponteiros e janela deslizante, programação dinâmica (LCS), backtracking (subconjuntos)
-- [ ] Algoritmos que faltam: guloso, busca em strings, caminhos em grade
+- [x] Mais algoritmos (9/12): guloso (troco com moedas, com o caso em que ele erra), busca em strings (ingênua e KMP, com a tabela de falha) e caminhos em grade (contagem por programação dinâmica e distâncias por BFS com `VecDeque`). Na aba Array, cada índice fica só no array que ele indexa na função (`texto[i] != padrao[j]`: i no texto, j no padrão), pelos usos em `nome[...]` e `nome.swap(...)`
 - [x] Tabela de complexidade por algoritmo (9/12), na ferramenta Complexidade: melhor, médio e pior caso e espaço de cada algoritmo da galeria, ao lado da estimativa do analisador para a mesma função. O analisador ganhou o caso do pivô (`&mut v[..p]` e `&mut v[p + 1..]`): pior caso n níveis, média log n
 - [x] **Estruturas** (8/12), aba "Estruturas", só no frontend (`web/src/lib/structures.ts`):
   - nó: objeto do heap que aponta para outro do mesmo tipo (`Option<Box<No>>`, `Rc<RefCell<No>>`), aprendido no trace inteiro (uma lista de um nó só, com `prox: None`, continua sendo lista); campos de aresta pelo nome sem os invólucros da biblioteca padrão (`value.value.prox.Some.__0` → `prox`); esquerda antes da direita pelo nome (esq/left antes de dir/right), porque o Rust pode reordenar os campos na memória
@@ -335,6 +335,6 @@ A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
 
 ## 8. Próximos passos
 
-1. Fase 7, o que falta: guloso, busca em strings e caminhos em grade; botões de operação nas estruturas.
+1. Fase 7, o que falta: botões de operação nas estruturas (inserir, remover, buscar), que editam o programa e rodam de novo.
 2. Fase 9: compartilhar e publicar.
 3. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).

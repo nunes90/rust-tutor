@@ -91,8 +91,52 @@ function stackArrayValues(v: Variable): string[] | null {
   return values.every((x) => x !== null) ? (values as string[]) : null;
 }
 
-/** Índices que apontam para o array: inteiros do frame que o enxerga, dentro de [0, len]. */
-export function findPointers(step: Step | undefined, array: ArrayCandidate): IndexPointer[] {
+/**
+ * Linhas da função que contém `line`: sobe até a linha do `fn` e desce até a
+ * próxima. Aproximação pelo texto, que basta para achar os acessos `v[i]`.
+ */
+export function functionLines(lineText: (line: number) => string, line: number, max = 400): string[] {
+  const isFn = (text: string) => /^\s*(pub(\([^)]*\))?\s+)?(const\s+|async\s+|unsafe\s+)*fn\s/.test(text);
+  let start = line;
+  while (start > 1 && line - start < max && !isFn(lineText(start))) start--;
+  const lines = [lineText(start)];
+  for (let k = start + 1; k - start < max; k++) {
+    const text = lineText(k);
+    if (text === undefined || isFn(text)) break;
+    lines.push(text);
+    if (text === '' && lineText(k + 1) === '' && lineText(k + 2) === '') break;
+  }
+  return lines;
+}
+
+/**
+ * Nomes usados como posição de algum dos nomes do array: dentro de `nome[...]`
+ * (`texto[i + j]` → i, j) e nos argumentos de `nome.swap(a, b)`. Comentários
+ * não contam.
+ */
+export function indexNames(lines: string[], arrayNames: string[]): Set<string> | null {
+  const out = new Set<string>();
+  let indexed = false;
+  const code = lines.map((t) => t.replace(/\/\/.*$/, ''));
+  for (const name of arrayNames) {
+    const id = name.replace(/\W/g, '');
+    const re = new RegExp(`\\b${id}\\s*\\[([^\\]]*)\\]|\\b${id}\\.swap\\(([^)]*)\\)`, 'g');
+    for (const text of code) {
+      for (const m of text.matchAll(re)) {
+        indexed = true;
+        for (const word of (m[1] ?? m[2]).matchAll(/[A-Za-z_]\w*/g)) out.add(word[0]);
+      }
+    }
+  }
+  return indexed ? out : null;
+}
+
+/**
+ * Índices que apontam para o array: inteiros do frame que o enxerga, dentro de
+ * [0, len]. Com `uses` (os nomes que aparecem dentro de `v[...]` na função),
+ * só esses: em `texto[i] != padrao[j]`, o i é do texto e o j, do padrão.
+ */
+export function findPointers(step: Step | undefined, array: ArrayCandidate, uses: Set<string> | null = null): IndexPointer[] {
   if (!step) return [];
   const frame: Frame | undefined = step.frames[step.frames.length - 1 - array.frameFromBottom];
   if (!frame) return [];
@@ -102,6 +146,7 @@ export function findPointers(step: Step | undefined, array: ArrayCandidate): Ind
     const integer = /^(u|i)(8|16|32|64|128|size)$/.test(type);
     if (!integer || (type !== 'usize' && !INDEX_NAMES.has(v.name))) continue;
     if (array.names.includes(v.name)) continue;
+    if (uses && !uses.has(v.name)) continue;
     const text = decodePrimitive(type, parseBytes(v.bytes));
     const value = text === null ? NaN : Number(text);
     if (Number.isInteger(value) && value >= 0 && value <= array.values.length) {

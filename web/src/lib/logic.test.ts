@@ -7,7 +7,7 @@ import {
 } from './navigation';
 import { borrowKind, borrowNote, captureNote, decodePrimitive, describe, frameName, isExpired, referenceNote, describeObject, heapById, isGone, objectRows, ownershipNote, parseBytes, pathForRange, shortenPath, shortType } from './format';
 import type { Step, Trace } from './types';
-import { arrayStats, changedPositions, findArrays, findPointers } from './arrays';
+import { arrayStats, changedPositions, findArrays, findPointers, functionLines, indexNames } from './arrays';
 import { findStructures, learnSchema, userField } from './structures';
 import { readFileSync as readSource } from 'node:fs';
 
@@ -372,5 +372,31 @@ group('estruturas de dados', () => {
     const s = learnSchema(arvore09.steps);
     const found = findStructures(arvore09.steps[arvore09.steps.length - 2], s);
     expect(found.some((x) => x.kind === 'tree' && x.nodes.length === 3)).toBe(true);
+  });
+});
+
+group('índices de cada array', () => {
+  const t = load('34_busca_strings');
+  const source = readSource(new URL('../../../examples/34_busca_strings.rs', import.meta.url), 'utf8').split('\n');
+  const lineText = (l: number) => source[l - 1] ?? '';
+  it('em texto[i] != padrao[j], o i é do texto e o j, do padrão', () => {
+    const k = t.steps.findIndex((s) => s.frames[0].function.endsWith('::kmp') && s.line === 36);
+    const step = t.steps[k];
+    const lines = functionLines(lineText, step.frames[0].line);
+    expect(lines[0]).toContain('fn kmp');
+    const arrays = findArrays(step);
+    const texto = arrays.find((a) => a.names.includes('texto'))!;
+    const padrao = arrays.find((a) => a.names.includes('padrao'))!;
+    const names = (a: typeof texto) => findPointers(step, a, indexNames(lines, a.names)).map((p) => p.name);
+    expect(names(texto)).toEqual(['i']);
+    expect(names(padrao)).toEqual(['j']);
+  });
+});
+
+group('índices pelo uso', () => {
+  it('swap conta, comentário não', () => {
+    const lines = ['fn selecao(v: &mut [i32]) {', '    // v[k] não conta', '    if v[j] < v[menor] {', '    v.swap(i, menor);'];
+    expect([...indexNames(lines, ['v'])!].sort()).toEqual(['i', 'j', 'menor']);
+    expect(indexNames(['fn f(v: &[i32]) {', '    v.len()'], ['v'])).toBeNull();
   });
 });

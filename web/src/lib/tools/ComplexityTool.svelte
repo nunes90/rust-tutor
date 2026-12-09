@@ -247,7 +247,7 @@
               <td class="mono">
                 {#if est}
                   {est.time}
-                  {#if sameEstimate(a.worst, est.time)}<span class="agree">{a.worst.includes('m') ? 'confere, com n = m' : 'confere com o pior caso'}</span>{:else}<span class="differ">difere</span>{/if}
+                  {#if sameEstimate(a.worst, est.time)}<span class="agree">{a.worst.includes('m') ? 'confere, com n = m' : 'confere com o pior caso'}</span>{:else}<span class="differ">difere (veja a nota)</span>{/if}
                 {:else}
                   <span class="soft">—</span>
                 {/if}
@@ -562,7 +562,8 @@
     color: var(--ink-soft);
   }
   .differ {
-    color: var(--danger);
+    color: var(--ink);
+    font-weight: 700;
   }
   .caveat {
     margin: 0.5rem 0 0;

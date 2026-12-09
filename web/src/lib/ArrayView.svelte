@@ -2,7 +2,7 @@
   // Aba Array: o array como barras (ou caixas, se não for de números), os índices
   // (i, j, meio...) como marcadores embaixo, e contadores de comparações, trocas e
   // escritas até o passo atual.
-  import { arrayStats, changedPositions, findArrays, findPointers, type ArrayCandidate } from './arrays';
+  import { arrayStats, changedPositions, findArrays, findPointers, functionLines, indexNames, type ArrayCandidate } from './arrays';
   import type { Step } from './types';
 
   interface Props {
@@ -16,15 +16,30 @@
 
   const step = $derived(steps[index]);
   const arrays = $derived(findArrays(step));
-  // Padrão: o array do frame mais recente; entre eles, o primeiro de números.
+
+  /** Índices de um array: os inteiros que aparecem dentro de `nome[...]` na função que o enxerga. */
+  function pointersOf(a: ArrayCandidate) {
+    const frame = step?.frames[step.frames.length - 1 - a.frameFromBottom];
+    const uses = frame ? indexNames(functionLines((l) => lineText(frame.file, l), frame.line), a.names) : null;
+    return findPointers(step, a, uses);
+  }
+
+  // Padrão: o array do frame mais recente; entre eles, o que tem mais índices
+  // apontando para ele e, depois, o de números.
   const current = $derived.by((): ArrayCandidate | undefined => {
     const picked = arrays.find((a) => a.key === chosen);
     if (picked) return picked;
-    return [...arrays].sort((a, b) => b.frameFromBottom - a.frameFromBottom || Number(b.numeric) - Number(a.numeric))[0];
+    const score = new Map(arrays.map((a) => [a.key, pointersOf(a).length]));
+    return [...arrays].sort(
+      (a, b) =>
+        b.frameFromBottom - a.frameFromBottom ||
+        (score.get(b.key) ?? 0) - (score.get(a.key) ?? 0) ||
+        Number(b.numeric) - Number(a.numeric),
+    )[0];
   });
   const previous = $derived(current && index > 0 ? findArrays(steps[index - 1]).find((a) => a.key === current.key) : undefined);
   const changed = $derived(new Set(current ? changedPositions(previous?.values, current.values) : []));
-  const pointers = $derived(current ? findPointers(step, current) : []);
+  const pointers = $derived(current ? pointersOf(current) : []);
   const stats = $derived(current ? arrayStats(steps, index, current.key, lineText) : null);
 
   // ---- geometria

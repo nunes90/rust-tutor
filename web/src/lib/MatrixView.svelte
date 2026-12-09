@@ -17,7 +17,8 @@
   const matrices = $derived(findMatrices(step));
   const current = $derived.by((): Matrix | undefined => {
     const picked = matrices.find((m) => m.key === chosen);
-    return picked ?? [...matrices].sort((a, b) => b.frameFromBottom - a.frameFromBottom)[0];
+    // a do frame mais recente; entre elas, a de números (a tabela, não a grade de entrada)
+    return picked ?? [...matrices].sort((a, b) => b.frameFromBottom - a.frameFromBottom || Number(b.numeric) - Number(a.numeric))[0];
   });
   const before = $derived(current && index > 0 ? findMatrices(steps[index - 1]).find((m) => m.key === current.key) : undefined);
   const changed = $derived(current ? changedCells(before, current) : new Set<string>());

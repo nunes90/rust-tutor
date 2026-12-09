@@ -104,6 +104,11 @@ def pretty(val, depth=0):
                 return prefix + pretty(val.dereference(), depth + 1)
             except gdb.MemoryError:
                 return str(val)
+    if t.code == gdb.TYPE_CODE_CHAR:
+        # o GDB escreve um char do Rust como "46 '.'"; o {:?} é só '.'
+        text = str(val)
+        quote = text.find("'")
+        return text[quote:] if quote >= 0 else text
     if t.code == gdb.TYPE_CODE_ENUM:
         return str(val).rsplit("::", 1)[-1]
     return str(val)
