@@ -181,7 +181,8 @@ function readGroup(segs: Segment[], bytes: (number | null)[], heap: Map<string, 
   }
   const heads = new Set(data.map((s) => s.path.slice(start.length).split('.')[0]));
   const handle = heads.size === 1 || data.some((s) => s.path === path);
-  if (handle || [...heads].every((h) => STD_INTERNALS.has(h) || h === 'len' || h === 'length')) {
+  // `data_ptr` + `length`: um &str ou &[T] dentro de outra coisa (o par de um HashMap<&str, _>)
+  if (handle || [...heads].every((h) => STD_INTERNALS.has(h) || h === 'len' || h === 'length' || h === 'data_ptr')) {
     const pointed = pointerSummary(data, heap, depth, refs);
     if (pointed !== null) return pointed;
   }

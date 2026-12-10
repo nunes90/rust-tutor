@@ -255,3 +255,7 @@ No topo, `returns` guarda o valor que cada chamada devolveu, pelo número (captu
 ```
 
 O texto segue o `{:?}` do Rust (`tracer/values.py`): `String` entre aspas, `Vec` como `[1, 2, 3]` (até 8 itens), enums como `Some(4)`, structs como `Ponto { x: 1, y: 2 }`, `Box` transparente; até 160 caracteres.
+
+### `owner` (fase 7)
+
+Um objeto do heap com `"collection": "Vec"` pode trazer `"owner": "BinaryHeap"`: é o Vec onde um `BinaryHeap` guarda os itens (os filhos da posição i ficam em 2i + 1 e 2i + 2). O campo é novo e opcional; a versão do trace não muda.

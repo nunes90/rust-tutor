@@ -11,6 +11,8 @@
   import StructureView from './lib/StructureView.svelte';
   import CallTreeView from './lib/CallTreeView.svelte';
   import MatrixView from './lib/MatrixView.svelte';
+  import CollectionsView from './lib/CollectionsView.svelte';
+  import { findCollections } from './lib/collections';
   import OperationsBar from './lib/OperationsBar.svelte';
   import { applyOperation, parseOperations } from './lib/operations';
   import { LONG_LINK, decodeShare, encodeShare } from './lib/share';
@@ -41,7 +43,7 @@
   let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
-  let tab = $state<'memoria' | 'debugger' | 'array' | 'tabela' | 'estruturas' | 'chamadas'>('memoria');
+  let tab = $state<'memoria' | 'debugger' | 'array' | 'tabela' | 'colecoes' | 'estruturas' | 'chamadas'>('memoria');
   let selectedFrame = $state(0);
   let selected = $state<string | null>(null);
   let loading = $state(false);
@@ -148,10 +150,12 @@
   const hasCalls = $derived(hasCallTree(callTree));
   /** Algum passo tem um Vec<Vec<T>> ou [[T; N]; M]: aba Tabela. */
   const hasMatrix = $derived(steps.some((s) => findMatrices(s).length > 0));
+  /** Algum passo tem um HashMap, HashSet ou BinaryHeap: aba Coleções. */
+  const hasCollections = $derived(steps.some((s) => findCollections(s).length > 0));
 
   // Um trace novo sem arrays (ou sem estruturas): a aba some, então volta para Memória.
   $effect(() => {
-    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures) || (tab === 'chamadas' && !hasCalls) || (tab === 'tabela' && !hasMatrix)) {
+    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures) || (tab === 'chamadas' && !hasCalls) || (tab === 'tabela' && !hasMatrix) || (tab === 'colecoes' && !hasCollections)) {
       tab = 'memoria';
     }
   });
@@ -237,6 +241,7 @@
       debugger: true,
       array: hasArrays,
       tabela: hasMatrix,
+      colecoes: hasCollections,
       estruturas: hasStructures,
       chamadas: hasCalls,
     };
@@ -912,6 +917,9 @@
           {#if hasMatrix}
             <button role="tab" aria-selected={tab === 'tabela'} class:active={tab === 'tabela'} onclick={() => (tab = 'tabela')}>Tabela</button>
           {/if}
+          {#if hasCollections}
+            <button role="tab" aria-selected={tab === 'colecoes'} class:active={tab === 'colecoes'} onclick={() => (tab = 'colecoes')}>Coleções</button>
+          {/if}
           {#if hasStructures}
             <button role="tab" aria-selected={tab === 'estruturas'} class:active={tab === 'estruturas'} onclick={() => (tab = 'estruturas')}>Estruturas</button>
           {/if}
@@ -935,6 +943,8 @@
             <StructureView {steps} {index} {schema} />
           {:else if tab === 'tabela' && hasMatrix}
             <MatrixView {steps} {index} {lineText} />
+          {:else if tab === 'colecoes' && hasCollections}
+            <CollectionsView {steps} {index} />
           {:else if tab === 'chamadas' && hasCalls}
             <CallTreeView tree={callTree} {steps} {index} onseek={go} />
           {:else}

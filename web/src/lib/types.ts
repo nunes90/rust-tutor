@@ -114,6 +114,8 @@ export interface HeapObject extends Block {
   head?: number;
   buckets?: number;
   occupied?: number[];
+  /** A coleção dona deste Vec (um BinaryHeap guarda os itens num Vec). */
+  owner?: 'BinaryHeap';
   truncated?: boolean;
 }
 

@@ -193,6 +193,11 @@ class HeapStep:
                 self._vec(val[vec_field], base + vec_field.bitpos // 8, pointers, depth, text=True)
             elif name.startswith("alloc::collections::vec_deque::VecDeque<"):
                 self._vec_deque(val, base, pointers, depth)
+            elif name.startswith("alloc::collections::binary_heap::BinaryHeap<") and "data" in names:
+                # BinaryHeap<T>: um Vec<T> organizado como árvore (os filhos de i
+                # ficam em 2i + 1 e 2i + 2)
+                data = next(f for f in fields if str(f.name) == "data")
+                self._vec(val[data], base + data.bitpos // 8, pointers, depth, owner="BinaryHeap")
             elif name.startswith("hashbrown::raw::RawTable<"):
                 self._raw_table(val, base, pointers, depth)
             elif {"data_ptr", "length"} <= names:
@@ -277,15 +282,21 @@ class HeapStep:
                     return target
         return None
 
-    def _vec(self, vec, base, pointers, depth, text=False):
-        """Vec<T> (e String, que é um Vec<u8>): ponteiro + len + capacidade."""
+    def _vec(self, vec, base, pointers, depth, text=False, owner=None):
+        """Vec<T> (e String, que é um Vec<u8>): ponteiro + len + capacidade.
+
+        `owner`: a coleção que guarda os itens neste Vec (o BinaryHeap), para o
+        frontend desenhar o objeto como ela.
+        """
         t = vec.type.strip_typedefs()
         elem = gdb.lookup_type("u8") if text else t.template_argument(0)
         length = int(_field(vec, "len"))
         ptr, ptr_off = _first_pointer(vec, 0)
         cap = _first_int(_find(vec, "cap"))
-        self._buffer(ptr, base + ptr_off, elem, length, cap, pointers, depth,
-                     extra={"collection": "String" if text else "Vec"}, text=text)
+        extra = {"collection": "String" if text else "Vec"}
+        if owner:
+            extra["owner"] = owner
+        self._buffer(ptr, base + ptr_off, elem, length, cap, pointers, depth, extra=extra, text=text)
 
     def _vec_deque(self, dq, base, pointers, depth):
         """VecDeque<T>: buffer circular; mostra a capacidade inteira e onde a fila começa."""
