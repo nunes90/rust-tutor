@@ -167,7 +167,7 @@
                   </div>
                 </dl>
               </div>
-              {#if f.n_meaning}<p class="n">{f.n_meaning}</p>{/if}
+              {#if f.n_meaning}<p class="n">{#each inlineCode(f.n_meaning) as p, j (j)}{#if p.code}<code>{p.text}</code>{:else}{p.text}{/if}{/each}</p>{/if}
               {#if f.reasons.length}
                 <ul class="reasons">
                   {#each f.reasons as r, i (i)}
@@ -203,8 +203,8 @@
           {/each}
         </ul>
         <p class="caveat">
-          Heurísticas, não prova: um <code>while</code> sem divisão conta como n voltas, n é sempre o tamanho da entrada de cada
-          função, e o tipo das coleções vem das declarações. Espaço extra não conta a entrada.
+          Heurísticas, não prova: um <code>while</code> sem divisão nem limite conhecido conta como n voltas, cada parâmetro é um
+          tamanho (n, m, k) e o tipo das coleções vem das declarações. Espaço extra não conta a entrada.
         </p>
       {:else}
         <p class="soft">Analisando…</p>
@@ -216,7 +216,7 @@
     <h2 id="algos-title">Algoritmos da galeria</h2>
     <p class="soft">
       O custo conhecido de cada algoritmo, no melhor, no médio e no pior caso, ao lado do que o analisador estima lendo o
-      código do exemplo. O analisador olha o pior caso e usa uma variável só.
+      código do exemplo. O analisador olha o pior caso.
     </p>
     <div class="table-scroll">
       <table>
@@ -247,7 +247,7 @@
               <td class="mono">
                 {#if est}
                   {est.time}
-                  {#if sameEstimate(a.worst, est.time)}<span class="agree">{a.worst.includes('m') ? 'confere, com n = m' : 'confere com o pior caso'}</span>{:else}<span class="differ">difere (veja a nota)</span>{/if}
+                  {#if sameEstimate(a.worst, est.time)}<span class="agree">confere com o pior caso</span>{:else}<span class="differ">difere (veja a nota)</span>{/if}
                 {:else}
                   <span class="soft">—</span>
                 {/if}

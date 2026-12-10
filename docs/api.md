@@ -126,7 +126,8 @@ O código é lido com o `syn` e não é executado nem compilado; basta a sintaxe
       "line": 2, "end_line": 11,
       "time": "O(n²)", "time_class": "n2",
       "space": "O(1)", "space_class": "1",
-      "n_meaning": "n = tamanho de v",    // null quando não dá para dizer ou é tudo O(1)
+      "n_meaning": "n = tamanho de `v`",  // null quando é tudo O(1); com duas variáveis,
+                                          // "n = tamanho de `a`, m = tamanho de `b`" (nomes entre crases)
       "reasons": [
         {
           "line": 5,
@@ -141,6 +142,8 @@ O código é lido com o `syn` e não é executado nem compilado; basta a sintaxe
   ]
 }
 ```
+
+Uma função pode ter até três variáveis de tamanho (n, m, k), uma por parâmetro: o `self`, as coleções (uma matriz como `&[Vec<T>]` dá duas, linhas e colunas), as estruturas do código e os números. Só as que aparecem em algum custo ganham letra; um número chamado `n`, `m` ou `k` fica com o próprio nome. Os custos podem ser produtos e somas: `O(n·m)`, `O(n + m)`, `O(n log m)`.
 
 `time_class` e `space_class` são as classes da ferramenta Big-O (`1`, `log`, `n`, `nlogn`, `n2`, `n3`, `2n`, `fact`). Sintaxe inválida: `"ok": false` e `error` com `message`, `line` e `column`.
 

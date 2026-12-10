@@ -24,6 +24,10 @@
 //! - **Espaço**: coleções criadas com tamanho n (`vec![0; n]`, `collect`,
 //!   `clone`), crescimento dentro de laços (`push` em n voltas) e a pilha da
 //!   recursão.
+//! - **Várias variáveis**: cada parâmetro é um tamanho (n, m, k), e o que vem
+//!   dele mede o mesmo tamanho (`let m = b.len()`). Laços aninhados sobre
+//!   tamanhos diferentes dão n·m; um depois do outro, n + m. Um `while` que só
+//!   desfaz o que o laço de fora avançou conta como O(1) por volta (amortizado).
 //!
 //! Cada conclusão vem com a linha que a justifica.
 
@@ -41,14 +45,53 @@ use syn::{
 
 // ------------------------------------------------------------------ custo
 
-/// Um custo em notação O: `n^poly · log^log n`, vezes `base^n` ou `n!`.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Cost {
+/// Quantas variáveis de tamanho uma função pode ter (n, m, k).
+pub const VARS: usize = 3;
+/// Quantos termos uma soma guarda (`n² + m log m`); os menores saem.
+const TERMS: usize = 4;
+
+/// O crescimento numa variável x: `x^poly · log^log x`, vezes `base^x` ou `x!`.
+/// A ordem dos campos é a ordem de crescimento (fatorial > exponencial > ...).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct Growth {
     pub fact: bool,
     /// Base da exponencial (`2` em 2ⁿ); 0 quando não há.
     pub exp: u32,
     pub poly: u32,
     pub log: u32,
+}
+
+impl Growth {
+    pub const ZERO: Growth = Growth {
+        fact: false,
+        exp: 0,
+        poly: 0,
+        log: 0,
+    };
+
+    fn times(self, o: Growth) -> Growth {
+        Growth {
+            fact: self.fact || o.fact,
+            exp: self.exp.max(o.exp),
+            poly: self.poly + o.poly,
+            log: self.log + o.log,
+        }
+    }
+}
+
+/// Um termo: o produto do crescimento em cada variável (`n² · m`).
+type Term = [Growth; VARS];
+
+/// Um custo em notação O: a soma de termos que não se dominam (`n·m`,
+/// `n + m`, `n log m`). Com uma variável só, é um termo só.
+///
+/// Os rótulos marcam cada variável com um caractere de uso privado
+/// ([`var_mark`]); o relatório da função troca as marcas pelas letras
+/// (n, m, k) e diz o que cada uma é.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Cost {
+    terms: [Term; TERMS],
+    len: u8,
 }
 
 impl Default for Cost {
@@ -57,110 +100,228 @@ impl Default for Cost {
     }
 }
 
-impl Cost {
-    pub const ONE: Cost = Cost {
+const fn growth(poly: u32, log: u32) -> Growth {
+    Growth {
         fact: false,
         exp: 0,
-        poly: 0,
-        log: 0,
-    };
-    pub const LOG: Cost = Cost {
-        log: 1,
-        ..Cost::ONE
-    };
-    pub const N: Cost = Cost {
-        poly: 1,
-        ..Cost::ONE
-    };
-    pub const NLOGN: Cost = Cost {
-        poly: 1,
-        log: 1,
-        ..Cost::ONE
-    };
+        poly,
+        log,
+    }
+}
 
-    fn key(self) -> (bool, u32, u32, u32) {
-        (self.fact, self.exp, self.poly, self.log)
+impl Cost {
+    pub const ONE: Cost = Cost::single(0, Growth::ZERO);
+    pub const LOG: Cost = Cost::single(0, growth(0, 1));
+    pub const N: Cost = Cost::single(0, growth(1, 0));
+    pub const NLOGN: Cost = Cost::single(0, growth(1, 1));
+
+    /// Um crescimento numa variável só.
+    pub const fn single(var: usize, g: Growth) -> Cost {
+        let mut terms = [[Growth::ZERO; VARS]; TERMS];
+        terms[0][var] = g;
+        Cost { terms, len: 1 }
     }
 
-    /// O maior dos dois (o que domina numa sequência).
-    pub fn max(self, other: Cost) -> Cost {
-        if other.key() > self.key() {
-            other
-        } else {
-            self
+    /// n na variável `var`.
+    pub fn n_of(var: usize) -> Cost {
+        Cost::single(var, growth(1, 0))
+    }
+
+    fn terms(&self) -> &[Term] {
+        &self.terms[..self.len as usize]
+    }
+
+    /// Junta os termos: tira os repetidos e os dominados por outro (n some
+    /// diante de n·m, mas fica ao lado de m), e ordena do maior ao menor.
+    fn from_terms(mut list: Vec<Term>) -> Cost {
+        list.sort();
+        list.dedup();
+        let all = list.clone();
+        list.retain(|t| {
+            !all
+                .iter()
+                .any(|o| o != t && (0..VARS).all(|i| t[i] <= o[i]))
+        });
+        if list.is_empty() {
+            list.push([Growth::ZERO; VARS]);
         }
+        list.sort_by(|a, b| (collapse(b), b).cmp(&(collapse(a), a)));
+        list.truncate(TERMS);
+        let mut terms = [[Growth::ZERO; VARS]; TERMS];
+        for (i, t) in list.iter().enumerate() {
+            terms[i] = *t;
+        }
+        Cost {
+            terms,
+            len: list.len() as u8,
+        }
+    }
+
+    /// O que domina numa sequência: com uma variável, o maior dos dois; com
+    /// variáveis diferentes, a soma (`n + m`).
+    pub fn max(self, other: Cost) -> Cost {
+        let mut list = self.terms().to_vec();
+        list.extend_from_slice(other.terms());
+        Cost::from_terms(list)
     }
 
     /// O produto (um custo repetido dentro de outro).
     pub fn times(self, other: Cost) -> Cost {
-        Cost {
-            fact: self.fact || other.fact,
-            exp: self.exp.max(other.exp),
-            poly: self.poly + other.poly,
-            log: self.log + other.log,
+        let mut list = Vec::new();
+        for a in self.terms() {
+            for b in other.terms() {
+                let mut t = [Growth::ZERO; VARS];
+                for i in 0..VARS {
+                    t[i] = a[i].times(b[i]);
+                }
+                list.push(t);
+            }
         }
+        Cost::from_terms(list)
     }
 
     pub fn is_one(self) -> bool {
         self == Cost::ONE
     }
 
-    /// `O(n² log n)`, `O(2ⁿ)`, `O(1)`.
-    pub fn label(self) -> String {
-        let mut parts: Vec<String> = Vec::new();
-        let mut poly = String::new();
-        if self.poly > 0 {
-            poly.push('n');
-            if self.poly > 1 {
-                poly.push_str(&superscript(self.poly));
-            }
+    /// Um custo escrito na variável 0 (o n das constantes) passa para `var`.
+    pub fn on(self, var: usize) -> Cost {
+        let mut map = [0; VARS];
+        map[0] = var;
+        for (i, m) in map.iter_mut().enumerate().skip(1) {
+            *m = i;
         }
-        if self.log > 0 {
-            let log = if self.log > 1 {
-                format!("log{} n", superscript(self.log))
-            } else {
-                "log n".to_string()
-            };
-            if poly.is_empty() {
-                poly = log;
-            } else {
-                poly = format!("{poly} {log}");
-            }
-        }
-        if !poly.is_empty() {
-            parts.push(poly);
-        }
-        if self.fact {
-            parts.push("n!".into());
-        } else if self.exp > 0 {
-            parts.push(format!("{}ⁿ", self.exp));
-        }
-        if parts.is_empty() {
-            "O(1)".into()
-        } else {
-            format!("O({})", parts.join(" · "))
-        }
+        self.map_vars(map)
     }
 
-    /// A classe mais próxima da ferramenta Big-O (para a cor).
+    /// Troca as variáveis (as de quem é chamado pelas de quem chama). Duas que
+    /// viram a mesma se multiplicam: n·m com n = m é n².
+    pub fn map_vars(self, map: [usize; VARS]) -> Cost {
+        let list = self
+            .terms()
+            .iter()
+            .map(|t| {
+                let mut out = [Growth::ZERO; VARS];
+                for i in 0..VARS {
+                    out[map[i]] = out[map[i]].times(t[i]);
+                }
+                out
+            })
+            .collect();
+        Cost::from_terms(list)
+    }
+
+    /// Todos os termos deste custo aparecem em `total` (esta parte decide o total).
+    pub fn within(self, total: Cost) -> bool {
+        !self.is_one() && self.terms().iter().all(|t| total.terms().contains(t))
+    }
+
+    /// O maior crescimento na variável 0 entre os termos.
+    fn top0(self) -> Growth {
+        self.terms().iter().map(|t| t[0]).max().unwrap_or_default()
+    }
+
+    /// Muda o crescimento na variável 0 de cada termo.
+    fn adjust0(self, f: impl Fn(Growth) -> Growth) -> Cost {
+        let list = self
+            .terms()
+            .iter()
+            .map(|t| {
+                let mut t = *t;
+                t[0] = f(t[0]);
+                t
+            })
+            .collect();
+        Cost::from_terms(list)
+    }
+
+    fn has_exp(self) -> bool {
+        self.terms()
+            .iter()
+            .any(|t| t.iter().any(|g| g.fact || g.exp > 0))
+    }
+
+    /// `O(n² log n)`, `O(n·m)`, `O(n + m)`, `O(2ⁿ)`, `O(1)`, com as variáveis
+    /// marcadas (ver [`resolve_vars`]).
+    pub fn label(self) -> String {
+        if self.is_one() {
+            return "O(1)".into();
+        }
+        let parts: Vec<String> = self.terms().iter().map(term_label).collect();
+        format!("O({})", parts.join(" + "))
+    }
+
+    /// A classe mais próxima da ferramenta Big-O (para a cor), contando todas
+    /// as variáveis como uma só (n·m como n²).
     pub fn class(self) -> &'static str {
-        if self.fact {
+        let g = self.terms().iter().map(collapse).max().unwrap_or_default();
+        if g.fact {
             "fact"
-        } else if self.exp > 0 {
+        } else if g.exp > 0 {
             "2n"
-        } else if self.poly >= 3 {
+        } else if g.poly >= 3 {
             "n3"
-        } else if self.poly == 2 {
+        } else if g.poly == 2 {
             "n2"
-        } else if self.poly == 1 && self.log > 0 {
+        } else if g.poly == 1 && g.log > 0 {
             "nlogn"
-        } else if self.poly == 1 {
+        } else if g.poly == 1 {
             "n"
-        } else if self.log > 0 {
+        } else if g.log > 0 {
             "log"
         } else {
             "1"
         }
+    }
+}
+
+/// O termo como se todas as variáveis fossem a mesma.
+fn collapse(t: &Term) -> Growth {
+    t.iter().fold(Growth::ZERO, |acc, g| acc.times(*g))
+}
+
+fn term_label(t: &Term) -> String {
+    let mut polys = Vec::new();
+    let mut logs = Vec::new();
+    let mut tails = Vec::new();
+    for (i, g) in t.iter().enumerate() {
+        let x = var_mark(i);
+        if g.poly > 0 {
+            let mut p = x.to_string();
+            if g.poly > 1 {
+                p.push_str(&superscript(g.poly));
+            }
+            polys.push(p);
+        }
+        if g.log > 0 {
+            if g.log > 1 {
+                logs.push(format!("log{} {x}", superscript(g.log)));
+            } else {
+                logs.push(format!("log {x}"));
+            }
+        }
+        if g.fact {
+            tails.push(format!("{x}!"));
+        } else if g.exp > 0 {
+            tails.push(format!("{}{}", g.exp, var_sup_mark(i)));
+        }
+    }
+    let mut head = polys.join("·");
+    if !logs.is_empty() {
+        if !head.is_empty() {
+            head.push(' ');
+        }
+        head.push_str(&logs.join(" "));
+    }
+    let mut parts = Vec::new();
+    if !head.is_empty() {
+        parts.push(head);
+    }
+    parts.extend(tails);
+    if parts.is_empty() {
+        "1".into()
+    } else {
+        parts.join(" · ")
     }
 }
 
@@ -170,6 +331,73 @@ fn superscript(n: u32) -> String {
         .chars()
         .map(|c| DIGITS[c.to_digit(10).unwrap_or(0) as usize])
         .collect()
+}
+
+/// A marca da variável `i` nos textos, trocada pela letra no relatório.
+fn var_mark(i: usize) -> char {
+    char::from_u32(0xE000 + i as u32).unwrap_or('n')
+}
+
+/// A marca da variável `i` como expoente (2ⁿ).
+fn var_sup_mark(i: usize) -> char {
+    char::from_u32(0xE010 + i as u32).unwrap_or('ⁿ')
+}
+
+/// As letras e os expoentes de cada letra que uma variável pode ter.
+const LETTERS: [(char, char); VARS] = [('n', 'ⁿ'), ('m', 'ᵐ'), ('k', 'ᵏ')];
+
+/// Troca as marcas das variáveis pelas letras (`letters[i]` é a da variável i).
+fn resolve_vars(text: &str, letters: &[(char, char); VARS]) -> String {
+    text.chars()
+        .map(|c| {
+            let u = c as u32;
+            if (0xE000..0xE000 + VARS as u32).contains(&u) {
+                letters[(u - 0xE000) as usize].0
+            } else if (0xE010..0xE010 + VARS as u32).contains(&u) {
+                letters[(u - 0xE010) as usize].1
+            } else {
+                c
+            }
+        })
+        .collect()
+}
+
+/// As variáveis marcadas num texto.
+fn vars_in(text: &str, used: &mut [bool; VARS]) {
+    for c in text.chars() {
+        let u = c as u32;
+        for (i, flag) in used.iter_mut().enumerate() {
+            if u == 0xE000 + i as u32 || u == 0xE010 + i as u32 {
+                *flag = true;
+            }
+        }
+    }
+}
+
+/// Num texto fixo que fala de n (`"ordenar custa n log n"`), põe a marca da
+/// variável `var` no lugar de cada n solto (e de ⁿ).
+fn on_var(text: &str, var: usize) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    for (i, &c) in chars.iter().enumerate() {
+        let alone = |j: Option<usize>| {
+            j.and_then(|j| chars.get(j))
+                .is_none_or(|c| !c.is_alphanumeric() && *c != '_' && *c != '`')
+        };
+        if c == 'n' && alone(i.checked_sub(1)) && alone(Some(i + 1)) {
+            out.push(var_mark(var));
+        } else if c == 'ⁿ' {
+            out.push(var_sup_mark(var));
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// Para os testes e as mensagens fora de uma função: as marcas viram n, m, k.
+pub fn plain(text: &str) -> String {
+    resolve_vars(text, &LETTERS)
 }
 
 // ------------------------------------------------------------------ resposta
@@ -297,6 +525,27 @@ struct FnItem {
     end_line: usize,
 }
 
+/// De onde vem uma variável de tamanho da função.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum VarSource {
+    /// `&self`: o tamanho do que a struct guarda.
+    Receiver,
+    /// O parâmetro de índice i (sem contar o `self`).
+    Arg(usize),
+    /// As colunas do parâmetro i, uma matriz (`grade[0].len()`).
+    Columns(usize),
+}
+
+/// Uma variável de tamanho (n, m, k): de qual parâmetro vem e o que significa.
+#[derive(Clone, Debug)]
+struct SizeVar {
+    source: VarSource,
+    name: String,
+    /// `tamanho de v`, `valor de n`.
+    meaning: String,
+    number: bool,
+}
+
 #[derive(Clone, Copy)]
 struct Summary {
     time: Cost,
@@ -326,6 +575,11 @@ struct FnState {
     key: String,
     self_names: Vec<String>,
     locals: HashMap<String, Kind>,
+    /// Nomes que medem uma variável de tamanho: os parâmetros e o que vem
+    /// deles (`let n = v.len()` mede a variável de `v`).
+    size_vars: HashMap<String, usize>,
+    /// Numa matriz, a variável das colunas de cada variável de linhas.
+    columns: HashMap<usize, usize>,
     closures: HashMap<String, Cost>,
     /// Variáveis que guardam uma metade (`let mid = (lo + hi) / 2`).
     half_vars: HashSet<String>,
@@ -336,6 +590,9 @@ struct FnState {
     self_calls: Vec<SelfCall>,
     /// Alguma chamada a si mesma está dentro de um laço desta função.
     self_call_in_loop: bool,
+    /// Para cada laço em volta, as variáveis que ele avança de um passo fixo
+    /// em cada volta (`j += 1`), fora dos laços de dentro.
+    steps: Vec<HashSet<String>>,
 }
 
 impl FnState {
@@ -354,7 +611,7 @@ struct Analyzer<'a> {
     fields: HashMap<String, Kind>,
     /// Structs e enums do código (uma árvore, uma lista ligada).
     user_types: HashSet<String>,
-    done: HashMap<String, (Summary, Vec<Reason>, Option<String>)>,
+    done: HashMap<String, (Summary, Vec<Reason>, Vec<SizeVar>)>,
     in_progress: HashSet<String>,
     stack: Vec<FnState>,
 }
@@ -514,18 +771,148 @@ impl<'a> Analyzer<'a> {
     fn report(&mut self, key: &str) -> FnReport {
         let summary = self.summary(key);
         let item = self.items[key].clone();
-        let (_, reasons, n_meaning) = self.done[key].clone();
+        let (_, mut reasons, vars) = self.done[key].clone();
+        let time = summary.time.label();
+        let space = summary.space.label();
+        let (letters, used) = self.letters(key);
+        let mut meanings: Vec<(char, String)> = (0..VARS)
+            .filter(|i| used[*i])
+            .filter_map(|i| {
+                let l = letters[i].0;
+                match vars.get(i) {
+                    Some(v) => Some((l, format!("{l} = {}", v.meaning))),
+                    // sem parâmetros (o `main`): tudo é o mesmo n
+                    None if i == 0 => Some((
+                        l,
+                        format!(
+                            "{l} = tamanho dos dados que a função monta: sem parâmetros, todas as coleções dela contam como o mesmo {l}"
+                        ),
+                    )),
+                    None => None,
+                }
+            })
+            .collect();
+        meanings.sort_by_key(|(l, _)| LETTERS.iter().position(|x| x.0 == *l));
+        let n_meaning = (!meanings.is_empty()).then(|| {
+            meanings
+                .into_iter()
+                .map(|(_, m)| m)
+                .collect::<Vec<_>>()
+                .join(", ")
+        });
+        for r in &mut reasons {
+            r.text = resolve_vars(&r.text, &letters);
+            r.cost = resolve_vars(&r.cost, &letters);
+        }
         FnReport {
             name: item.key.clone(),
             line: item.line,
             end_line: item.end_line,
-            time: summary.time.label(),
+            time: resolve_vars(&time, &letters),
             time_class: summary.time.class(),
-            space: summary.space.label(),
+            space: resolve_vars(&space, &letters),
             space_class: summary.space.class(),
             n_meaning,
             reasons,
         }
+    }
+
+    /// As letras das variáveis de uma função já analisada e quais aparecem em
+    /// algum custo. Um parâmetro número chamado n, m ou k fica com o próprio
+    /// nome; as outras variáveis pegam as letras livres na ordem.
+    fn letters(&self, key: &str) -> ([(char, char); VARS], [bool; VARS]) {
+        let mut used = [false; VARS];
+        let Some((summary, reasons, vars)) = self.done.get(key) else {
+            return (LETTERS, used);
+        };
+        vars_in(&summary.time.label(), &mut used);
+        vars_in(&summary.space.label(), &mut used);
+        for r in reasons {
+            vars_in(&r.text, &mut used);
+            vars_in(&r.cost, &mut used);
+        }
+        let mut letters: [Option<(char, char)>; VARS] = [None; VARS];
+        for (i, v) in vars.iter().enumerate().take(VARS) {
+            if used[i] && v.number {
+                letters[i] = LETTERS.iter().find(|l| v.name == l.0.to_string()).copied();
+            }
+        }
+        for i in 0..VARS {
+            if used[i] && letters[i].is_none() {
+                letters[i] = LETTERS
+                    .iter()
+                    .find(|l| !letters.contains(&Some(**l)))
+                    .copied();
+            }
+        }
+        (std::array::from_fn(|i| letters[i].unwrap_or(LETTERS[i])), used)
+    }
+
+    /// As variáveis de tamanho de uma função, na ordem: o `self`, as coleções,
+    /// as estruturas do código e os números (até três).
+    fn size_vars_of(&self, sig: &syn::Signature) -> Vec<SizeVar> {
+        let mut out = Vec::new();
+        let (mut collections, mut structures, mut numbers) = (Vec::new(), Vec::new(), Vec::new());
+        let mut index = 0;
+        for arg in &sig.inputs {
+            match arg {
+                FnArg::Receiver(_) => out.push(SizeVar {
+                    source: VarSource::Receiver,
+                    name: "self".into(),
+                    meaning: "tamanho de `self`".into(),
+                    number: false,
+                }),
+                FnArg::Typed(pt) => {
+                    if let Pat::Ident(pi) = &*pt.pat {
+                        let name = pi.ident.to_string();
+                        let source = VarSource::Arg(index);
+                        match kind_of_type(&pt.ty) {
+                            Some(Kind::Number) => numbers.push(SizeVar {
+                                source,
+                                meaning: format!("valor de `{name}`"),
+                                name,
+                                number: true,
+                            }),
+                            Some(_) if is_matrix(&pt.ty) => {
+                                collections.push(SizeVar {
+                                    source,
+                                    meaning: format!("linhas de `{name}`"),
+                                    name: name.clone(),
+                                    number: false,
+                                });
+                                collections.push(SizeVar {
+                                    source: VarSource::Columns(index),
+                                    meaning: format!("colunas de `{name}`"),
+                                    name: format!("{name}[..]"),
+                                    number: false,
+                                });
+                            }
+                            Some(_) => collections.push(SizeVar {
+                                source,
+                                meaning: format!("tamanho de `{name}`"),
+                                name,
+                                number: false,
+                            }),
+                            None if mentions_type(&pt.ty, &self.user_types) => {
+                                structures.push(SizeVar {
+                                    source,
+                                    meaning: format!("tamanho da estrutura em `{name}`"),
+                                    name,
+                                    number: false,
+                                })
+                            }
+                            None => {}
+                        }
+                    }
+                    index += 1;
+                }
+            }
+        }
+        out.extend(collections);
+        out.extend(structures);
+        out.extend(numbers);
+        out.truncate(VARS);
+        out
     }
 
     /// Tempo e espaço de uma função do código (memorizado).
@@ -551,38 +938,35 @@ impl<'a> Analyzer<'a> {
         self.stack.last_mut().expect("função em análise")
     }
 
-    fn analyze_fn(&mut self, item: &FnItem) -> (Summary, Vec<Reason>, Option<String>) {
+    fn analyze_fn(&mut self, item: &FnItem) -> (Summary, Vec<Reason>, Vec<SizeVar>) {
         let mut state = FnState {
             key: item.key.clone(),
             self_names: item.self_names.clone(),
             space: Cost::ONE,
             ..FnState::default()
         };
-        // n: o tamanho da primeira coleção ou estrutura recebida; sem elas,
-        // o valor do primeiro número
-        let (mut collection, mut structure, mut number) = (None, None, None);
         for arg in &item.sig.inputs {
             if let FnArg::Typed(pt) = arg
                 && let Pat::Ident(pi) = &*pt.pat
+                && let Some(kind) = kind_of_type(&pt.ty)
             {
-                let name = pi.ident.to_string();
-                match kind_of_type(&pt.ty) {
-                    Some(kind) => {
-                        state.locals.insert(name.clone(), kind);
-                        if kind == Kind::Number {
-                            number.get_or_insert(format!("n = valor de {name}"));
-                        } else {
-                            collection.get_or_insert(format!("n = tamanho de {name}"));
-                        }
+                state.locals.insert(pi.ident.to_string(), kind);
+            }
+        }
+        // n, m, k: os tamanhos que vêm dos parâmetros
+        let vars = self.size_vars_of(&item.sig);
+        for (i, v) in vars.iter().enumerate() {
+            match v.source {
+                VarSource::Columns(a) => {
+                    if let Some(rows) = vars.iter().position(|r| r.source == VarSource::Arg(a)) {
+                        state.columns.insert(rows, i);
                     }
-                    None if mentions_type(&pt.ty, &self.user_types) => {
-                        structure.get_or_insert(format!("n = tamanho da estrutura em {name}"));
-                    }
-                    None => {}
+                }
+                _ => {
+                    state.size_vars.insert(v.name.clone(), i);
                 }
             }
         }
-        let n_meaning = collection.or(structure).or(number);
         // `let mid = .../2` em qualquer ponto da função
         let mut halves = HalfVars::default();
         halves.visit_block(&item.block);
@@ -601,7 +985,8 @@ impl<'a> Analyzer<'a> {
             time = time.max(t);
             space = space.max(s);
             let first = &state.self_calls[0];
-            rec_reason = Some((first.line, text, time));
+            // a recursão encolhe a variável 0 (o n da função)
+            rec_reason = Some((first.line, on_var(&text, 0), time));
         }
 
         let mut reasons: Vec<Reason> = Vec::new();
@@ -618,14 +1003,13 @@ impl<'a> Analyzer<'a> {
         let space_final = space;
         for (mut r, cost) in state.reasons.drain(..) {
             r.dominant = match r.kind {
-                "time" => cost == time && !time.is_one(),
-                _ => cost == space_final && !space_final.is_one(),
+                "time" => cost.within(time),
+                _ => cost.within(space_final),
             };
             reasons.push(r);
         }
         reasons.sort_by_key(|r| (r.line, r.kind != "time"));
-        let n_meaning = n_meaning.filter(|_| !(time.is_one() && space.is_one()));
-        (Summary { time, space }, reasons, n_meaning)
+        (Summary { time, space }, reasons, vars)
     }
 
     fn code_at(&self, line: usize) -> String {
@@ -691,6 +1075,14 @@ impl<'a> Analyzer<'a> {
                 let Some(init) = &local.init else {
                     return Cost::ONE;
                 };
+                // `let (n, m) = (a.len(), b.len())`
+                if let (Pat::Tuple(pt), Expr::Tuple(et)) = (&local.pat, &*init.expr) {
+                    for (p, e) in pt.elems.iter().zip(&et.elems) {
+                        if let (Some(name), Some(var)) = (pat_name(p), self.var_of(e)) {
+                            self.cur().size_vars.insert(name, var);
+                        }
+                    }
+                }
                 let name = pat_name(&local.pat);
                 if let Some(name) = &name {
                     if let Expr::Closure(c) = &*init.expr {
@@ -703,6 +1095,10 @@ impl<'a> Analyzer<'a> {
                         .or_else(|| self.kind_of_expr(&init.expr));
                     if let Some(kind) = kind {
                         self.cur().locals.insert(name.clone(), kind);
+                    }
+                    // `let n = v.len()`, `let w = v.clone()`: medem a variável de v
+                    if let Some(var) = self.var_of(&init.expr) {
+                        self.cur().size_vars.insert(name.clone(), var);
                     }
                 }
                 let mut cost = self.expr(&init.expr);
@@ -778,8 +1174,13 @@ impl<'a> Analyzer<'a> {
                 if is_const_expr(&r.len) {
                     elem
                 } else {
-                    self.space_reason(e.span(), Cost::N, "array com n elementos".into());
-                    elem.times(Cost::N)
+                    let size = self.size_cost(&r.len);
+                    self.space_reason(
+                        e.span(),
+                        size,
+                        format!("array com {} elementos", short(size)),
+                    );
+                    elem.times(size)
                 }
             }
             Expr::Struct(s) => self.exprs(s.fields.iter().map(|f| &f.expr)),
@@ -830,8 +1231,14 @@ impl<'a> Analyzer<'a> {
             };
             self.reason(span, "time", total, text);
         }
+        // `for linha in &grade`: cada linha mede as colunas
+        if let (Some(name), Some(var)) = (pat_name(&f.pat), self.var_of_item(&f.expr)) {
+            self.cur().size_vars.insert(name, var);
+        }
         self.push_loop(iterations);
+        self.cur().steps.push(step_vars(&f.body));
         let body = self.block(&f.body).max(per_item);
+        self.cur().steps.pop();
         self.pop_loop();
         once.max(iterations.times(body))
     }
@@ -844,10 +1251,31 @@ impl<'a> Analyzer<'a> {
             found: false,
         };
         finder.visit_block(body);
-        let (iterations, text) = if finder.found {
+        // as variáveis que a condição compara (`i < a.len() && j < b.len()`)
+        let vars = cond.map(|c| self.compared_vars(c)).unwrap_or_default();
+        let first = vars.first().copied().unwrap_or(0);
+        // `while j > 0 && ... { j = falha[j - 1]; }` dentro de um laço que faz
+        // `j += 1`: o while só desfaz o que o laço de fora avançou
+        let amortized = cond.and_then(|c| {
+            let outer = self.cur().steps.last()?;
+            positive_tests(c)
+                .into_iter()
+                .find(|x| outer.contains(x) && !step_vars_deep(body).contains(x))
+        });
+        let (iterations, text) = if let Some(x) = &amortized {
             (
-                Cost::LOG,
-                format!("`{word}` que divide (ou dobra) uma variável a cada volta: log n voltas"),
+                Cost::ONE,
+                format!(
+                    "`{word}` que faz `{x}` voltar: o laço de fora avança `{x}` um passo por volta, então, somando tudo, o `{word}` não volta mais vezes do que o laço de fora avançou (análise amortizada). Em média, O(1) por volta do laço de fora"
+                ),
+            )
+        } else if finder.found {
+            (
+                Cost::LOG.on(first),
+                on_var(
+                    &format!("`{word}` que divide (ou dobra) uma variável a cada volta: log n voltas"),
+                    first,
+                ),
             )
         } else if let Some(Expr::Let(l)) = cond
             && let Expr::MethodCall(mc) = &*l.expr
@@ -856,25 +1284,43 @@ impl<'a> Analyzer<'a> {
                 "pop" | "pop_front" | "pop_back" | "next"
             )
         {
+            let var = self.var_or_n(&mc.receiver);
             (
-                Cost::N,
-                format!("`{word} let` que esvazia uma coleção: até n voltas"),
+                Cost::n_of(var),
+                on_var(&format!("`{word} let` que esvazia uma coleção: até n voltas"), var),
+            )
+        } else if vars.len() >= 2 {
+            // cada volta avança um dos índices (a intercalação do merge)
+            let total = vars
+                .iter()
+                .fold(Cost::ONE, |acc, v| acc.max(Cost::n_of(*v)));
+            let label = short(total);
+            (
+                total,
+                format!("`{word}` que avança enquanto as duas condições valem: até {label} voltas"),
+            )
+        } else if vars.len() == 1 {
+            (
+                Cost::n_of(first),
+                on_var(&format!("`{word}` limitado por um tamanho da entrada: até n voltas"), first),
             )
         } else {
             (
-                Cost::N,
-                format!("`{word}` sem um limite fixo: assumindo até n voltas"),
+                Cost::n_of(first),
+                on_var(&format!("`{word}` sem um limite fixo: assumindo até n voltas"), first),
             )
         };
         let total = self.cur().mult().times(iterations);
-        let text = if self.cur().mult().is_one() {
+        let text = if self.cur().mult().is_one() || amortized.is_some() {
             text
         } else {
             format!("{text}, dentro de outro laço: {} no total", total.label())
         };
         self.reason(span, "time", total, text);
         self.push_loop(iterations);
+        self.cur().steps.push(step_vars(body));
         let body_cost = self.block(body).max(cond_cost);
+        self.cur().steps.pop();
         self.pop_loop();
         iterations.times(body_cost)
     }
@@ -886,7 +1332,12 @@ impl<'a> Analyzer<'a> {
                 let constant = r.start.as_ref().is_none_or(|s| is_const_expr(s))
                     && r.end.as_ref().is_some_and(|s| is_const_expr(s));
                 let text = format!("laço sobre `{}`", tokens(e));
-                (if constant { Cost::ONE } else { Cost::N }, text)
+                let size = if constant {
+                    Cost::ONE
+                } else {
+                    Cost::n_of(self.var_or_n(e))
+                };
+                (size, text)
             }
             Expr::Array(_) => (Cost::ONE, "laço sobre uma lista fixa".into()),
             Expr::Paren(p) => self.size_of(&p.expr),
@@ -903,10 +1354,14 @@ impl<'a> Analyzer<'a> {
                         format!("laço sobre o array `{name}` (tamanho fixo)"),
                     )
                 } else {
-                    (Cost::N, format!("laço sobre os n elementos de `{name}`"))
+                    let var = self.var_or_n(e);
+                    (
+                        Cost::n_of(var),
+                        format!("laço sobre os {} elementos de `{name}`", var_mark(var)),
+                    )
                 }
             }
-            _ => (Cost::N, format!("laço sobre `{}`", tokens(e))),
+            _ => (Cost::n_of(self.var_or_n(e)), format!("laço sobre `{}`", tokens(e))),
         }
     }
 
@@ -977,7 +1432,7 @@ impl<'a> Analyzer<'a> {
                     .map(|s| s.ident.to_string())
                     .unwrap_or_default();
                 match self.user_fn(&name) {
-                    Some(key) => self.callee_cost(&key, e.span()),
+                    Some(key) => self.callee_cost(&key, e.span(), None, &[]),
                     None => Cost::ONE,
                 }
             }
@@ -1031,8 +1486,39 @@ impl<'a> Analyzer<'a> {
         }
     }
 
+    /// As variáveis de quem é chamado passam a ser as de quem chama, pelos
+    /// argumentos: `conta(v, x)` mede o n de `conta` com o tamanho de `v`.
+    /// O que não dá para ligar vira o n de quem chama.
+    fn callee_vars(&self, key: &str, recv: Option<&Expr>, args: &[&Expr]) -> [usize; VARS] {
+        let mut map = [0; VARS];
+        let Some(item) = self.items.get(key) else {
+            return map;
+        };
+        let has_self = matches!(item.sig.inputs.first(), Some(FnArg::Receiver(_)));
+        // `Tipo::metodo(&x, ...)`: o primeiro argumento é o self
+        let (recv, args) = match (recv, args.split_first()) {
+            (None, Some((first, rest))) if has_self => (Some(*first), rest),
+            _ => (recv, args),
+        };
+        for (i, v) in self.size_vars_of(&item.sig).iter().enumerate() {
+            map[i] = match v.source {
+                VarSource::Receiver => recv.and_then(|e| self.var_of(e)),
+                VarSource::Arg(a) => args.get(a).and_then(|e| self.var_of(e)),
+                VarSource::Columns(a) => args.get(a).and_then(|e| self.var_of_item(e)),
+            }
+            .unwrap_or(0);
+        }
+        map
+    }
+
     /// Custo de chamar uma função do código (com a razão).
-    fn callee_cost(&mut self, key: &str, span: Span) -> Cost {
+    fn callee_cost(
+        &mut self,
+        key: &str,
+        span: Span,
+        recv: Option<&Expr>,
+        args: &[&Expr],
+    ) -> Cost {
         if self.in_progress.contains(key) {
             self.time_reason(
                 span,
@@ -1041,13 +1527,29 @@ impl<'a> Analyzer<'a> {
             );
             return Cost::ONE;
         }
-        let s = self.summary(key);
+        let own = self.summary(key);
+        let map = self.callee_vars(key, recv, args);
+        let s = Summary {
+            time: own.time.map_vars(map),
+            space: own.space.map_vars(map),
+        };
         if !s.time.is_one() {
-            self.time_reason(
-                span,
-                s.time,
-                format!("chama `{key}`, que custa {}", s.time.label()),
-            );
+            // dois tamanhos de quem é chamado que aqui são o mesmo (n·m vira n²)
+            let (letters, used) = self.letters(key);
+            let merged: Vec<usize> = (0..VARS).filter(|i| used[*i]).map(|i| map[i]).collect();
+            let mut distinct = merged.clone();
+            distinct.sort();
+            distinct.dedup();
+            let text = if distinct.len() < merged.len() {
+                format!(
+                    "chama `{key}`, que custa {} com os tamanhos dela; aqui eles vêm do mesmo tamanho, então custa {}",
+                    resolve_vars(&own.time.label(), &letters),
+                    s.time.label()
+                )
+            } else {
+                format!("chama `{key}`, que custa {}", s.time.label())
+            };
+            self.time_reason(span, s.time, text);
         }
         if !s.space.is_one() {
             self.space_reason(
@@ -1070,7 +1572,8 @@ impl<'a> Analyzer<'a> {
             return args;
         }
         if let Some(key) = self.user_fn(&full) {
-            return args.max(self.callee_cost(&key, c.span()));
+            let list: Vec<&Expr> = c.args.iter().collect();
+            return args.max(self.callee_cost(&key, c.span(), None, &list));
         }
         if let Some(cost) = self.cur().closures.get(&full).copied() {
             if !cost.is_one() {
@@ -1089,8 +1592,16 @@ impl<'a> Analyzer<'a> {
             .last()
             .map(|s| s.ident.to_string())
             .unwrap_or_default();
-        if last == "with_capacity" && c.args.first().is_some_and(|a| !is_const_expr(a)) {
-            self.space_reason(c.span(), Cost::N, "reserva espaço para n elementos".into());
+        if last == "with_capacity"
+            && let Some(a) = c.args.first()
+            && !is_const_expr(a)
+        {
+            let size = self.size_cost(a);
+            self.space_reason(
+                c.span(),
+                size,
+                format!("reserva espaço para {} elementos", short(size)),
+            );
         }
         args
     }
@@ -1132,7 +1643,7 @@ impl<'a> Analyzer<'a> {
                 self.space_reason(
                     span,
                     chain.size,
-                    "`.collect()` monta uma coleção com n itens".into(),
+                    format!("`.collect()` monta uma coleção com {} itens", short(chain.size)),
                 );
             }
             return chain.once.max(own);
@@ -1146,7 +1657,8 @@ impl<'a> Analyzer<'a> {
         if let Some(key) = self.methods.get(&method).cloned()
             && std_cost(&method, kind).is_none()
         {
-            return base.max(self.callee_cost(&key, mc.span()));
+            let list: Vec<&Expr> = mc.args.iter().collect();
+            return base.max(self.callee_cost(&key, mc.span(), Some(&mc.receiver), &list));
         }
 
         let growth = matches!(
@@ -1172,15 +1684,26 @@ impl<'a> Analyzer<'a> {
         ) && (kind.is_some_and(|k| k != Kind::Number)
             || matches!(method.as_str(), "to_vec" | "concat" | "join"))
         {
+            let var = self.var_or_n(&mc.receiver);
             self.space_reason(
                 span,
-                Cost::N,
-                format!("`.{method}()` faz uma cópia com n itens"),
+                Cost::n_of(var),
+                format!("`.{method}()` faz uma cópia com {} itens", var_mark(var)),
             );
         }
 
         match std_cost(&method, kind) {
             Some((cost, why)) => {
+                // `a.extend_from_slice(&b)` passa pelos itens de b
+                let measured = match method.as_str() {
+                    "extend" | "extend_from_slice" | "append" => mc.args.first(),
+                    _ => None,
+                };
+                let var = measured
+                    .and_then(|a| self.var_of(a))
+                    .unwrap_or_else(|| self.var_or_n(&mc.receiver));
+                let cost = cost.on(var);
+                let why = on_var(why, var);
                 if !cost.is_one() {
                     let text = match kind {
                         Some(k) => format!("`.{method}()` em {}: {}", k.name(), why),
@@ -1201,9 +1724,10 @@ impl<'a> Analyzer<'a> {
         for arg in &mc.args {
             if let Expr::Closure(c) = arg {
                 let body = self.expr(&c.body);
+                let var = self.var_or_n(&mc.receiver);
                 let times = match method.as_str() {
-                    m if m.starts_with("sort") => Cost::NLOGN,
-                    "retain" | "dedup_by" | "dedup_by_key" | "binary_search_by" => Cost::N,
+                    m if m.starts_with("sort") => Cost::NLOGN.on(var),
+                    "retain" | "dedup_by" | "dedup_by_key" | "binary_search_by" => Cost::n_of(var),
                     _ => Cost::ONE,
                 };
                 cost = cost.max(times.times(body));
@@ -1226,17 +1750,17 @@ impl<'a> Analyzer<'a> {
                 if is_const_expr(&len) {
                     return elem_cost;
                 }
-                // vec![vec![0; n]; n]
+                // vec![vec![0; m]; n]
                 let inner = match &elem {
                     Expr::Macro(m) if m.mac.path.is_ident("vec") => {
                         match m.mac.parse_body_with(parse_vec_repeat) {
-                            Ok((_, l)) if !is_const_expr(&l) => Cost::N,
+                            Ok((_, l)) if !is_const_expr(&l) => self.size_cost(&l),
                             _ => Cost::ONE,
                         }
                     }
                     _ => Cost::ONE,
                 };
-                let size = Cost::N.times(inner);
+                let size = self.size_cost(&len).times(inner);
                 self.space_reason(
                     mac.path.span(),
                     size,
@@ -1259,6 +1783,107 @@ impl<'a> Analyzer<'a> {
             Ok(args) => self.exprs(&args),
             Err(_) => Cost::ONE,
         }
+    }
+
+    /// Qual variável de tamanho uma expressão mede: `v.len()`, `n - 1`,
+    /// `0..m`, `self.itens`, `&a[..]`. `None` quando não dá para dizer.
+    fn var_of(&self, e: &Expr) -> Option<usize> {
+        let st = self.stack.last()?;
+        match e {
+            Expr::Path(p) if p.path.segments.len() == 1 => {
+                st.size_vars.get(&p.path.segments[0].ident.to_string()).copied()
+            }
+            Expr::Field(f) => self.var_of(&f.base),
+            Expr::MethodCall(mc) => self.var_of(&mc.receiver),
+            // uma linha de uma matriz mede as colunas
+            Expr::Index(i) => self.var_of_item(&i.expr).or_else(|| self.var_of(&i.expr)),
+            Expr::Binary(b) => self.var_of(&b.left).or_else(|| self.var_of(&b.right)),
+            Expr::Unary(u) => self.var_of(&u.expr),
+            Expr::Paren(p) => self.var_of(&p.expr),
+            Expr::Group(g) => self.var_of(&g.expr),
+            Expr::Reference(r) => self.var_of(&r.expr),
+            Expr::Cast(c) => self.var_of(&c.expr),
+            Expr::Try(t) => self.var_of(&t.expr),
+            Expr::Range(r) => r
+                .end
+                .as_deref()
+                .and_then(|e| self.var_of(e))
+                .or_else(|| r.start.as_deref().and_then(|e| self.var_of(e))),
+            Expr::Call(c) => c.args.iter().find_map(|a| self.var_of(a)),
+            Expr::Macro(m) if m.mac.path.is_ident("vec") => m
+                .mac
+                .parse_body_with(parse_vec_repeat)
+                .ok()
+                .and_then(|(_, len)| self.var_of(&len)),
+            _ => None,
+        }
+    }
+
+    /// Se `e` é uma matriz, a variável das colunas (o tamanho de cada item).
+    fn var_of_item(&self, e: &Expr) -> Option<usize> {
+        let var = self.var_of(e)?;
+        self.stack.last()?.columns.get(&var).copied()
+    }
+
+    /// O tamanho que uma expressão dá, como custo: `a.len() + b.len()` é
+    /// n + m, `n * m` é n·m, `m + 1` é m.
+    fn size_cost(&self, e: &Expr) -> Cost {
+        match strip(e) {
+            Expr::Binary(b) if matches!(b.op, BinOp::Add(_) | BinOp::Mul(_)) => {
+                let parts: Vec<Cost> = [&*b.left, &*b.right]
+                    .into_iter()
+                    .filter(|x| !is_const_expr(x))
+                    .map(|x| self.size_cost(x))
+                    .collect();
+                match (parts.as_slice(), &b.op) {
+                    ([a, c], BinOp::Mul(_)) => a.times(*c),
+                    ([a, c], _) => a.max(*c),
+                    ([a], _) => *a,
+                    _ => Cost::ONE,
+                }
+            }
+            e => Cost::n_of(self.var_or_n(e)),
+        }
+    }
+
+    /// A variável que a expressão mede; sem saber, o n da função.
+    fn var_or_n(&self, e: &Expr) -> usize {
+        self.var_of(e).unwrap_or(0)
+    }
+
+    /// As variáveis com que uma condição compara (`i < n && j < m`: n e m).
+    fn compared_vars(&self, cond: &Expr) -> Vec<usize> {
+        struct Find<'s, 'a> {
+            an: &'s Analyzer<'a>,
+            vars: Vec<usize>,
+        }
+        impl<'ast> Visit<'ast> for Find<'_, '_> {
+            fn visit_expr_binary(&mut self, b: &'ast syn::ExprBinary) {
+                if matches!(
+                    b.op,
+                    BinOp::Lt(_) | BinOp::Le(_) | BinOp::Gt(_) | BinOp::Ge(_) | BinOp::Ne(_)
+                ) {
+                    // `texto[i] != padrao[j]` compara itens, não um limite
+                    let bound = |e: &Expr| match strip(e) {
+                        Expr::Index(_) => None,
+                        e => self.an.var_of(e),
+                    };
+                    let v = bound(&b.right).or_else(|| bound(&b.left));
+                    if let Some(v) = v
+                        && !self.vars.contains(&v)
+                    {
+                        self.vars.push(v);
+                    }
+                }
+                syn::visit::visit_expr_binary(self, b);
+            }
+        }
+        let mut f = Find {
+            an: self,
+            vars: Vec::new(),
+        };
+        f.visit_expr(cond);
+        f.vars
     }
 
     fn kind_of_expr(&self, e: &Expr) -> Option<Kind> {
@@ -1402,8 +2027,8 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
         Shrink::Half(b) => {
             // T(n) = a·T(n/b) + f(n): teorema mestre
             let c = (a as f64).ln() / (b as f64).ln();
-            let p = f.poly as f64;
-            let fexp = f.exp > 0 || f.fact;
+            let p = f.top0().poly as f64;
+            let fexp = f.has_exp();
             let (time, how) = if fexp || c < p - 1e-9 {
                 (f, "o trabalho de cada chamada domina".to_string())
             } else if (c - p).abs() < 1e-9 {
@@ -1420,13 +2045,7 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
                     format!("as chamadas dominam: n^{:.2}, arredondado para cima", c)
                         .replace('.', ",")
                 };
-                (
-                    Cost {
-                        poly: up,
-                        ..Cost::ONE
-                    },
-                    how,
-                )
+                (Cost::single(0, growth(up, 0)), how)
             };
             let space = own_space.max(Cost::LOG);
             let text = format!(
@@ -1449,11 +2068,11 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
             (time, own_space.times(Cost::N), text)
         }
         Shrink::Dec if state.self_call_in_loop => {
-            let rest = Cost {
-                poly: f.poly.saturating_sub(1),
-                ..f
-            };
-            let time = Cost { fact: true, ..rest };
+            let time = f.adjust0(|g| Growth {
+                fact: true,
+                poly: g.poly.saturating_sub(1),
+                ..g
+            });
             let text = format!(
                 "recursão dentro de um laço, com um item a menos a cada nível: n · (n−1) · … · 1 caminhos, {}. A pilha chega a n níveis",
                 time.label()
@@ -1465,10 +2084,13 @@ fn recurrence(f: Cost, own_space: Cost, a: u32, state: &FnState) -> (Cost, Cost,
             )
         }
         Shrink::Dec if a >= 2 => {
-            let time = f.times(Cost {
-                exp: a,
-                ..Cost::ONE
-            });
+            let time = f.times(Cost::single(
+                0,
+                Growth {
+                    exp: a,
+                    ..Growth::ZERO
+                },
+            ));
             let text = format!(
                 "recursão: {calls} a si mesma, cada uma com um item a menos: a árvore de chamadas dobra a cada nível, {}. A pilha chega a n níveis",
                 time.label()
@@ -1597,6 +2219,33 @@ fn kind_of_type(ty: &Type) -> Option<Kind> {
     }
 }
 
+/// `&[Vec<T>]`, `Vec<Vec<T>>`, `[[T; N]; M]`: uma coleção de sequências.
+fn is_matrix(ty: &Type) -> bool {
+    let seq = |t: &Type| kind_of_type(t).is_some_and(Kind::sequence);
+    match ty {
+        Type::Reference(r) => is_matrix(&r.elem),
+        Type::Paren(p) => is_matrix(&p.elem),
+        Type::Slice(s) => seq(&s.elem),
+        Type::Array(a) => seq(&a.elem),
+        Type::Path(tp) => {
+            let Some(last) = tp.path.segments.last() else {
+                return false;
+            };
+            if !matches!(last.ident.to_string().as_str(), "Vec" | "VecDeque") {
+                return false;
+            }
+            match &last.arguments {
+                syn::PathArguments::AngleBracketed(ab) => matches!(
+                    ab.args.first(),
+                    Some(syn::GenericArgument::Type(t)) if seq(t)
+                ),
+                _ => false,
+            }
+        }
+        _ => false,
+    }
+}
+
 /// O tipo cita uma struct ou enum do código (`Option<Box<No>>`).
 fn mentions_type(ty: &Type, names: &HashSet<String>) -> bool {
     struct Find<'n>(&'n HashSet<String>, bool);
@@ -1663,6 +2312,111 @@ fn parse_vec_repeat(input: syn::parse::ParseStream) -> syn::Result<(Expr, Expr)>
     input.parse::<Token![;]>()?;
     let len: Expr = input.parse()?;
     Ok((elem, len))
+}
+
+/// Tira parênteses, referências e conversões: `(&v[i])` é `v[i]`.
+fn strip(e: &Expr) -> &Expr {
+    match e {
+        Expr::Paren(p) => strip(&p.expr),
+        Expr::Group(g) => strip(&g.expr),
+        Expr::Reference(r) => strip(&r.expr),
+        Expr::Cast(c) => strip(&c.expr),
+        e => e,
+    }
+}
+
+/// Variáveis que um bloco avança de um passo fixo (`j += 1`, `j = j + 1`).
+/// Com `deep`, olha também dentro dos laços de dentro.
+fn steps_in(block: &Block, deep: bool) -> HashSet<String> {
+    struct Find {
+        deep: bool,
+        out: HashSet<String>,
+    }
+    impl Find {
+        fn add(&mut self, target: &Expr) {
+            if let Expr::Path(p) = strip(target)
+                && p.path.segments.len() == 1
+            {
+                self.out.insert(p.path.segments[0].ident.to_string());
+            }
+        }
+    }
+    impl<'ast> Visit<'ast> for Find {
+        fn visit_expr_binary(&mut self, b: &'ast syn::ExprBinary) {
+            if matches!(b.op, BinOp::AddAssign(_)) && lit_u32(&b.right).is_some() {
+                self.add(&b.left);
+            }
+            syn::visit::visit_expr_binary(self, b);
+        }
+        fn visit_expr_assign(&mut self, a: &'ast syn::ExprAssign) {
+            if let Expr::Binary(b) = strip(&a.right)
+                && matches!(b.op, BinOp::Add(_))
+                && lit_u32(&b.right).is_some()
+                && quote_tokens(&b.left) == quote_tokens(&a.left)
+            {
+                self.add(&a.left);
+            }
+            syn::visit::visit_expr_assign(self, a);
+        }
+        fn visit_expr_for_loop(&mut self, f: &'ast syn::ExprForLoop) {
+            if self.deep {
+                syn::visit::visit_expr_for_loop(self, f);
+            }
+        }
+        fn visit_expr_while(&mut self, w: &'ast syn::ExprWhile) {
+            if self.deep {
+                syn::visit::visit_expr_while(self, w);
+            }
+        }
+        fn visit_expr_loop(&mut self, l: &'ast syn::ExprLoop) {
+            if self.deep {
+                syn::visit::visit_expr_loop(self, l);
+            }
+        }
+        fn visit_expr_closure(&mut self, _: &'ast syn::ExprClosure) {}
+    }
+    let mut f = Find {
+        deep,
+        out: HashSet::new(),
+    };
+    f.visit_block(block);
+    f.out
+}
+
+fn step_vars(block: &Block) -> HashSet<String> {
+    steps_in(block, false)
+}
+
+fn step_vars_deep(block: &Block) -> HashSet<String> {
+    steps_in(block, true)
+}
+
+/// Variáveis que a condição exige positivas (`j > 0`, `j != 0`, `0 < j`).
+fn positive_tests(cond: &Expr) -> Vec<String> {
+    struct Find(Vec<String>);
+    impl<'ast> Visit<'ast> for Find {
+        fn visit_expr_binary(&mut self, b: &'ast syn::ExprBinary) {
+            let zero = |e: &Expr| lit_u32(e) == Some(0);
+            let name = |e: &Expr| match strip(e) {
+                Expr::Path(p) if p.path.segments.len() == 1 => {
+                    Some(p.path.segments[0].ident.to_string())
+                }
+                _ => None,
+            };
+            let found = match b.op {
+                BinOp::Gt(_) | BinOp::Ne(_) if zero(&b.right) => name(&b.left),
+                BinOp::Lt(_) | BinOp::Ne(_) if zero(&b.left) => name(&b.right),
+                _ => None,
+            };
+            if let Some(n) = found {
+                self.0.push(n);
+            }
+            syn::visit::visit_expr_binary(self, b);
+        }
+    }
+    let mut f = Find(Vec::new());
+    f.visit_expr(cond);
+    f.0
 }
 
 /// Como um argumento de uma chamada recursiva encolhe a entrada.
@@ -1915,42 +2669,31 @@ mod tests {
 
     #[test]
     fn rotulos() {
-        assert_eq!(Cost::ONE.label(), "O(1)");
-        assert_eq!(Cost::NLOGN.label(), "O(n log n)");
-        assert_eq!(
-            Cost {
-                poly: 2,
-                log: 1,
-                ..Cost::ONE
-            }
-            .label(),
-            "O(n² log n)"
-        );
-        assert_eq!(
-            Cost {
-                exp: 2,
-                ..Cost::ONE
-            }
-            .label(),
-            "O(2ⁿ)"
-        );
-        assert_eq!(
-            Cost {
-                fact: true,
-                poly: 1,
-                ..Cost::ONE
-            }
-            .label(),
-            "O(n · n!)"
-        );
-        assert_eq!(
-            Cost {
-                log: 2,
-                ..Cost::ONE
-            }
-            .label(),
-            "O(log² n)"
-        );
+        let l = |c: Cost| plain(&c.label());
+        let g = |fact, exp, poly, log| Growth {
+            fact,
+            exp,
+            poly,
+            log,
+        };
+        assert_eq!(l(Cost::ONE), "O(1)");
+        assert_eq!(l(Cost::NLOGN), "O(n log n)");
+        assert_eq!(l(Cost::single(0, g(false, 0, 2, 1))), "O(n² log n)");
+        assert_eq!(l(Cost::single(0, g(false, 2, 0, 0))), "O(2ⁿ)");
+        assert_eq!(l(Cost::single(0, g(true, 0, 1, 0))), "O(n · n!)");
+        assert_eq!(l(Cost::single(0, g(false, 0, 0, 2))), "O(log² n)");
+        // duas variáveis
+        let n = Cost::n_of(0);
+        let m = Cost::n_of(1);
+        assert_eq!(l(n.times(m)), "O(n·m)");
+        assert_eq!(l(n.max(m)), "O(n + m)");
+        assert_eq!(l(n.times(Cost::LOG.on(1))), "O(n log m)");
+        assert_eq!(l(n.times(n).max(m)), "O(n² + m)");
+        // n some diante de n·m; n·m com m = n é n²
+        assert_eq!(l(n.max(n.times(m))), "O(n·m)");
+        assert_eq!(l(n.times(m).map_vars([0, 0, 2])), "O(n²)");
+        assert_eq!(n.times(m).class(), "n2");
+        assert_eq!(on_var("ordenar custa n log n", 1), "ordenar custa \u{e001} log \u{e001}");
     }
 
     #[test]
@@ -2101,7 +2844,14 @@ mod tests {
             fn matriz(n: usize) -> Vec<Vec<i32>> { vec![vec![0; n]; n] }
         "#;
         assert_eq!(time_of(code, "Pilha::tem").0, "O(n)");
-        assert_eq!(time_of(code, "Pilha::todos").0, "O(n²)");
+        // os itens da pilha e os de xs são tamanhos diferentes
+        assert_eq!(time_of(code, "Pilha::todos").0, "O(n·m)");
+        let r = analyze(code);
+        let todos = r.functions.iter().find(|f| f.name == "Pilha::todos").unwrap();
+        assert_eq!(
+            todos.n_meaning.as_deref(),
+            Some("n = tamanho de `self`, m = tamanho de `xs`")
+        );
         assert_eq!(time_of(code, "quad").0, "O(n²)");
         assert_eq!(time_of(code, "matriz"), ("O(n²)".into(), "O(n²)".into()));
     }
@@ -2125,12 +2875,139 @@ mod tests {
         assert_eq!(ins.time, "O(n)");
         assert_eq!(
             ins.n_meaning.as_deref(),
-            Some("n = tamanho da estrutura em raiz")
+            Some("n = tamanho da estrutura em `raiz`")
         );
         assert!(ins.reasons[0].text.contains("caminho só"));
         let tam = r.functions.iter().find(|f| f.name == "tamanho").unwrap();
         assert_eq!(tam.time, "O(n)");
         assert!(tam.reasons[0].text.contains("visitado uma vez"));
+    }
+
+    #[test]
+    fn duas_variaveis() {
+        let code = r#"
+            fn pares(a: &[i32], b: &[i32]) -> usize {
+                let mut c = 0;
+                for x in a { for y in b { if x == y { c += 1; } } }
+                c
+            }
+            fn em_sequencia(a: &[i32], b: &[i32]) -> i32 {
+                let mut s = 0;
+                for x in a { s += x; }
+                for y in b { s += y; }
+                s
+            }
+            fn em_comum(a: &[i32], b: &[i32]) -> usize {
+                a.iter().filter(|x| b.binary_search(x).is_ok()).count()
+            }
+            fn ordena_os_dois(mut a: Vec<i32>, mut b: Vec<i32>) { a.sort(); b.sort(); }
+            fn tabela(a: &[u8], b: &[u8]) -> usize {
+                let (n, m) = (a.len(), b.len());
+                let dp = vec![vec![0; m + 1]; n + 1];
+                dp[n][m]
+            }
+            fn grade(g: &[Vec<char>]) -> usize {
+                let mut c = 0;
+                for linha in g { for x in linha { if *x == '#' { c += 1; } } }
+                c
+            }
+            fn chama(a: &[i32], b: &[i32]) -> usize { let mut c = 0; for x in a { c += conta(b, *x); } c }
+            fn conta(v: &[i32], x: i32) -> usize { v.iter().filter(|y| **y == x).count() }
+            fn numeros(linhas: usize, colunas: usize) -> usize { let mut c = 0; for _ in 0..linhas { for _ in 0..colunas { c += 1; } } c }
+        "#;
+        assert_eq!(time_of(code, "pares").0, "O(n·m)");
+        assert_eq!(time_of(code, "em_sequencia").0, "O(n + m)");
+        assert_eq!(time_of(code, "em_comum").0, "O(n log m)");
+        assert_eq!(time_of(code, "ordena_os_dois").0, "O(n log n + m log m)");
+        assert_eq!(time_of(code, "tabela"), ("O(n·m)".into(), "O(n·m)".into()));
+        assert_eq!(time_of(code, "grade").0, "O(n·m)");
+        assert_eq!(time_of(code, "chama").0, "O(n·m)");
+        assert_eq!(time_of(code, "numeros").0, "O(n·m)");
+        let r = analyze(code);
+        let meaning = |name: &str| {
+            r.functions
+                .iter()
+                .find(|f| f.name == name)
+                .and_then(|f| f.n_meaning.clone())
+        };
+        assert_eq!(
+            meaning("grade").as_deref(),
+            Some("n = linhas de `g`, m = colunas de `g`")
+        );
+        assert_eq!(
+            meaning("numeros").as_deref(),
+            Some("n = valor de `linhas`, m = valor de `colunas`")
+        );
+        // só o b entra na conta: ele vira o n
+        let code = "fn f(a: &[i32], b: &[i32]) -> i32 { b.iter().sum() }";
+        assert_eq!(time_of(code, "f").0, "O(n)");
+        let r = analyze(code);
+        assert_eq!(r.functions[0].n_meaning.as_deref(), Some("n = tamanho de `b`"));
+    }
+
+    #[test]
+    fn main_e_tamanhos_juntados() {
+        let code = r#"
+            fn pares(a: &[i32], b: &[i32]) -> usize {
+                let mut c = 0;
+                for x in a { for y in b { if x == y { c += 1; } } }
+                c
+            }
+            fn main() {
+                let v: Vec<i32> = (0..10).collect();
+                let w: Vec<i32> = (0..5).collect();
+                println!("{}", pares(&v, &w));
+            }
+        "#;
+        let r = analyze(code);
+        let main = r.functions.iter().find(|f| f.name == "main").unwrap();
+        assert_eq!(main.time, "O(n²)");
+        assert!(
+            main.n_meaning.as_deref().unwrap().contains("sem parâmetros"),
+            "{:?}",
+            main.n_meaning
+        );
+        let call = main
+            .reasons
+            .iter()
+            .find(|r| r.text.contains("pares"))
+            .unwrap();
+        assert!(
+            call.text.contains("custa O(n·m) com os tamanhos dela") && call.text.ends_with("O(n²)"),
+            "{}",
+            call.text
+        );
+    }
+
+    #[test]
+    fn while_amortizado() {
+        let code = r#"
+            fn kmp(texto: &[char], padrao: &[char], falha: &[usize]) -> bool {
+                let mut j = 0;
+                for i in 0..texto.len() {
+                    while j > 0 && texto[i] != padrao[j] { j = falha[j - 1]; }
+                    if texto[i] == padrao[j] { j += 1; }
+                    if j == padrao.len() { return true; }
+                }
+                false
+            }
+            fn intercala(a: &[i32], b: &[i32]) -> Vec<i32> {
+                let mut out = Vec::with_capacity(a.len() + b.len());
+                let (mut i, mut j) = (0, 0);
+                while i < a.len() && j < b.len() {
+                    if a[i] <= b[j] { out.push(a[i]); i += 1; } else { out.push(b[j]); j += 1; }
+                }
+                out
+            }
+        "#;
+        assert_eq!(time_of(code, "kmp").0, "O(n)");
+        let r = analyze(code);
+        let kmp = r.functions.iter().find(|f| f.name == "kmp").unwrap();
+        assert!(kmp.reasons.iter().any(|r| r.text.contains("amortizada")));
+        assert_eq!(
+            time_of(code, "intercala"),
+            ("O(n + m)".into(), "O(n + m)".into())
+        );
     }
 
     #[test]
@@ -2153,6 +3030,6 @@ mod tests {
             .expect("razão do laço");
         assert_eq!(laco.code, "for x in v");
         assert!(laco.dominant);
-        assert_eq!(f.n_meaning.as_deref(), Some("n = tamanho de v"));
+        assert_eq!(f.n_meaning.as_deref(), Some("n = tamanho de `v`"));
     }
 }
