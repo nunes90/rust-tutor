@@ -83,6 +83,23 @@ Pedido: `{ "path": "~/Projects/banco" }`. Aceita a pasta do projeto, uma pasta d
 
 `files` traz os `.rs` e `Cargo.toml` fora de `target/` e de pastas ocultas (até 400 arquivos e 4 MB de conteúdo; acima disso, `content` vem `null` e `truncated` vem `true`). Pasta que não é projeto: `400`.
 
+## `POST /api/fs/dirs`
+
+As subpastas de uma pasta, para o botão "Escolher…" da interface. Pedido: `{ "path": "~/Projects" }`; vazio, a pasta do usuário.
+
+```json
+{
+  "path": "/home/lucas/Projects",              // canônico
+  "parent": "/home/lucas",                     // null na raiz
+  "home": "/home/lucas",
+  "cargo": false,                              // a própria pasta tem Cargo.toml
+  "entries": [ { "name": "banco", "cargo": true }, { "name": "notas", "cargo": false } ],
+  "truncated": false                           // mais de 1000 subpastas
+}
+```
+
+Só pastas (links para pastas também), em ordem alfabética sem distinguir maiúsculas; ficam de fora as ocultas, `target` e `node_modules`. Pasta que não existe: `400`.
+
 ## `POST /api/project/trace` e `POST /api/project/run`
 
 Pedido: `{ "path": "<root devolvido por open>", "bin": "banco", "stdin": "opcional" }`

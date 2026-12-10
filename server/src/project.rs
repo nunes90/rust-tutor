@@ -43,6 +43,79 @@ pub struct ProjectFile {
     pub content: Option<String>,
 }
 
+/// As subpastas de uma pasta, para o seletor de projeto da interface.
+#[derive(Debug, Serialize)]
+pub struct DirListing {
+    /// A pasta listada, canônica.
+    pub path: String,
+    /// A pasta de cima; `None` na raiz.
+    pub parent: Option<String>,
+    /// A pasta do usuário (o `~`), para o atalho da interface.
+    pub home: Option<String>,
+    /// A própria pasta tem `Cargo.toml`.
+    pub cargo: bool,
+    pub entries: Vec<DirEntry>,
+    /// Havia mais pastas do que o limite.
+    pub truncated: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct DirEntry {
+    pub name: String,
+    /// A subpasta tem `Cargo.toml`: é um projeto.
+    pub cargo: bool,
+}
+
+/// Quantas subpastas uma listagem devolve.
+const MAX_DIR_ENTRIES: usize = 1000;
+
+/// Lista as subpastas de `path` (vazio: a pasta do usuário). Pula as
+/// escondidas, `target` e `node_modules`; segue links para pastas.
+pub fn list_dirs(path: &str) -> Result<DirListing, PipelineError> {
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    let dir = if path.trim().is_empty() {
+        home.clone()
+            .ok_or_else(|| PipelineError::BadRequest("HOME não está definido".into()))?
+    } else {
+        expand_path(path)?
+    };
+    let dir = std::fs::canonicalize(&dir).map_err(|e| {
+        PipelineError::BadRequest(format!("pasta não encontrada: {} ({e})", dir.display()))
+    })?;
+    let read = std::fs::read_dir(&dir).map_err(|e| {
+        PipelineError::BadRequest(format!("não consegui ler {}: {e}", dir.display()))
+    })?;
+    let mut entries: Vec<DirEntry> = read
+        .filter_map(Result::ok)
+        .filter_map(|e| {
+            let name = e.file_name().into_string().ok()?;
+            if name.starts_with('.') || name == "target" || name == "node_modules" {
+                return None;
+            }
+            let full = e.path();
+            // metadata segue links: um link para uma pasta aparece como pasta
+            if !std::fs::metadata(&full).is_ok_and(|m| m.is_dir()) {
+                return None;
+            }
+            let cargo = full.join("Cargo.toml").is_file();
+            Some(DirEntry { name, cargo })
+        })
+        .collect();
+    entries.sort_by_key(|e| e.name.to_lowercase());
+    let truncated = entries.len() > MAX_DIR_ENTRIES;
+    entries.truncate(MAX_DIR_ENTRIES);
+    Ok(DirListing {
+        cargo: dir.join("Cargo.toml").is_file(),
+        parent: dir.parent().map(|p| p.display().to_string()),
+        home: home
+            .and_then(|h| std::fs::canonicalize(h).ok())
+            .map(|h| h.display().to_string()),
+        path: dir.display().to_string(),
+        entries,
+        truncated,
+    })
+}
+
 /// Troca `~` pela pasta do usuário e confere que o caminho é absoluto.
 pub fn expand_path(path: &str) -> Result<PathBuf, PipelineError> {
     let path = path.trim();

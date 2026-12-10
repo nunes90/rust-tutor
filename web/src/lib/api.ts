@@ -46,6 +46,23 @@ function post<T>(path: string, body: unknown): Promise<T> {
   });
 }
 
+export interface DirListing {
+  /** A pasta listada, canônica. */
+  path: string;
+  parent: string | null;
+  /** A pasta do usuário (o `~`). */
+  home: string | null;
+  /** A própria pasta tem Cargo.toml. */
+  cargo: boolean;
+  entries: { name: string; cargo: boolean }[];
+  truncated: boolean;
+}
+
+/** As subpastas de `path` (vazio: a pasta do usuário), para escolher o projeto. */
+export function listDirs(path: string): Promise<DirListing> {
+  return post<DirListing>('/api/fs/dirs', { path });
+}
+
 /** Lê o projeto Cargo em `path` (pasta, subpasta ou Cargo.toml; aceita `~`). */
 export function openProject(path: string): Promise<ProjectInfo> {
   return post<ProjectInfo>('/api/project/open', { path });

@@ -694,3 +694,65 @@ async fn projeto_mostra_o_ultimo_let_e_nao_muda_os_arquivos() {
         conta
     );
 }
+
+#[tokio::test]
+async fn lista_as_pastas_para_escolher_o_projeto() {
+    let dir = tempfile::tempdir().unwrap();
+    let base = dir.path();
+    std::fs::create_dir_all(base.join("Projeto/src")).unwrap();
+    std::fs::write(base.join("Projeto/Cargo.toml"), "[package]\nname = \"p\"\n").unwrap();
+    std::fs::create_dir_all(base.join("anotacoes")).unwrap();
+    std::fs::create_dir_all(base.join(".escondida")).unwrap();
+    std::fs::create_dir_all(base.join("target")).unwrap();
+    std::fs::write(base.join("arquivo.txt"), "x").unwrap();
+    let app = app().await;
+    let (status, _, r) = send(
+        &app,
+        "POST",
+        "/api/fs/dirs",
+        Some(json!({ "path": base.display().to_string() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{r}");
+    let entries: Vec<(String, bool)> = r["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            (
+                e["name"].as_str().unwrap().to_string(),
+                e["cargo"].as_bool().unwrap(),
+            )
+        })
+        .collect();
+    // só pastas, sem as escondidas nem target, em ordem sem distinguir maiúsculas
+    assert_eq!(
+        entries,
+        [("anotacoes".to_string(), false), ("Projeto".to_string(), true)]
+    );
+    assert_eq!(r["cargo"], false);
+    let canon = std::fs::canonicalize(base).unwrap();
+    assert_eq!(r["path"], canon.display().to_string());
+    assert_eq!(
+        r["parent"],
+        canon.parent().unwrap().display().to_string()
+    );
+    // dentro do projeto: a própria pasta é um projeto
+    let (_, _, p) = send(
+        &app,
+        "POST",
+        "/api/fs/dirs",
+        Some(json!({ "path": base.join("Projeto").display().to_string() })),
+    )
+    .await;
+    assert_eq!(p["cargo"], true);
+    let (status, _, e) = send(
+        &app,
+        "POST",
+        "/api/fs/dirs",
+        Some(json!({ "path": base.join("nao-existe").display().to_string() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert!(e["error"].as_str().unwrap().contains("pasta não encontrada"), "{e}");
+}

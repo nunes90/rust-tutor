@@ -79,6 +79,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/regex", post(regex))
         .route("/api/complexity", post(complexity))
         .route("/api/project/open", post(project_open))
+        .route("/api/fs/dirs", post(fs_dirs))
         .route("/api/project/trace", post(project_trace))
         .route("/api/project/run", post(project_run))
         .layer(DefaultBodyLimit::max(body_limit))
@@ -352,6 +353,14 @@ async fn project_open(
 ) -> Result<Json<project::ProjectInfo>, ApiError> {
     let path = project::expand_path(&req.path)?;
     Ok(Json(project::open(&state.pipeline().config, &path).await?))
+}
+
+/// As subpastas de uma pasta, para escolher o projeto na interface.
+async fn fs_dirs(Json(req): Json<OpenRequest>) -> Result<Json<project::DirListing>, ApiError> {
+    let listing = tokio::task::spawn_blocking(move || project::list_dirs(&req.path))
+        .await
+        .map_err(|e| ApiError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))??;
+    Ok(Json(listing))
 }
 
 /// Confere o pedido e devolve a raiz canônica do projeto.

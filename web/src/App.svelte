@@ -12,6 +12,7 @@
   import CallTreeView from './lib/CallTreeView.svelte';
   import MatrixView from './lib/MatrixView.svelte';
   import CollectionsView from './lib/CollectionsView.svelte';
+  import FolderPicker from './lib/FolderPicker.svelte';
   import { findCollections } from './lib/collections';
   import OperationsBar from './lib/OperationsBar.svelte';
   import { applyOperation, parseOperations } from './lib/operations';
@@ -72,6 +73,7 @@
   let fileInput = $state<HTMLInputElement>();
   let dragging = $state(false);
   let projectPath = $state('');
+  let pickingFolder = $state(false);
   let project = $state<ProjectInfo | null>(null);
   let bin = $state('');
   /** Aba aberta no editor, num projeto. */
@@ -698,8 +700,19 @@
           spellcheck="false"
           autocomplete="off"
         />
+        <button class="btn" type="button" onclick={() => (pickingFolder = true)} disabled={opening} title="Navegar pelas pastas e escolher o projeto">Escolher…</button>
         <button class="btn" type="submit" disabled={opening || !projectPath.trim()}>{opening ? 'Abrindo…' : 'Abrir'}</button>
       </form>
+      {#if pickingFolder}
+        <FolderPicker
+          start={projectPath}
+          onpick={(p) => {
+            projectPath = p;
+            loadProject(p);
+          }}
+          onclose={() => (pickingFolder = false)}
+        />
+      {/if}
       {#if project}
         {#if project.bins.length > 1}
           <label class="field bin">
@@ -809,7 +822,7 @@
         {#if inProject && !project}
           <div class="intro project-intro">
             <h1>Abra um projeto Cargo</h1>
-            <p>Digite acima a pasta do projeto (a que tem o <code>Cargo.toml</code>) e clique em Abrir. Os arquivos aparecem aqui em abas, e o passo a passo atravessa todos eles.</p>
+            <p>Clique em "Escolher…" e navegue até a pasta do projeto (a que tem o <code>Cargo.toml</code>), ou digite o caminho acima e clique em Abrir. Os arquivos aparecem aqui em abas, e o passo a passo atravessa todos eles.</p>
             <p>O build fica num diretório próprio do rust-tutor, sem tocar no <code>target/</code> do projeto. Compilar roda o <code>build.rs</code> dele, se houver, como um <code>cargo build</code>.</p>
           </div>
         {:else}
