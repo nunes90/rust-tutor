@@ -38,7 +38,7 @@
   const cursor = $derived(pointers.rows.length && pointers.cols.length ? `${pointers.rows[0].value},${pointers.cols[0].value}` : null);
 </script>
 
-<div class="matrix-view">
+<div class="matrix-view" data-export>
   {#if !current}
     <p class="empty">Nenhuma tabela neste passo. Um <span class="mono">Vec&lt;Vec&lt;T&gt;&gt;</span> ou um array <span class="mono">[[T; N]; M]</span> aparece aqui como grade.</p>
   {:else}
@@ -53,7 +53,7 @@
       <span class="dims">{current.rows.length} × {current.cols}</span>
     </div>
 
-    <div class="scroll">
+    <div class="scroll" data-export-scroll>
       <table>
         <thead>
           <tr>

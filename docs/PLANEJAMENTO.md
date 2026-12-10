@@ -309,8 +309,8 @@ A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
 
 ### Fase 9: compartilhar e publicar (2 a 3 semanas)
 
-- [ ] Link de compartilhamento com o código (e opcionalmente o trace)
-- [ ] Exportar a visualização como imagem
+- [x] **Link de compartilhamento** (10/12), botão "Compartilhar" (`web/src/lib/share.ts`): o código, a entrada, o nome do arquivo, o passo e a aba vão comprimidos (deflate) depois do `#` da URL (`#c=...`). Nada fica no servidor, e o navegador nem envia o que vem depois do `#`. Quem abre o link roda o programa de novo e chega ao mesmo passo e à mesma aba. O trace não vai junto: ele tem centenas de KB, e rodar de novo dá o mesmo resultado. Projetos Cargo não têm link (os arquivos estão no disco de quem roda)
+- [x] **Exportar a aba como imagem** (10/12), botões PNG e SVG ao lado das abas (`web/src/lib/exportImage.ts`, com o `html-to-image`): a área inteira da aba, não só a parte visível na rolagem (cada aba marca o que exportar com `data-export`), no tema atual; o PNG em resolução dupla. Os estilos dos elementos SVG são copiados para eles antes, porque o `fill: none` das classes se perdia e as setas saíam pretas
 - [ ] Versão pública: cada execução num contêiner sem rede, com limite de CPU, memória, tempo e processos; fila de execuções
 
 ## 6. Riscos

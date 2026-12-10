@@ -59,7 +59,7 @@
   }
 </script>
 
-<div class="structures">
+<div class="structures" data-export>
   {#if structures.length === 0}
     <p class="empty">
       Nenhuma estrutura ligada neste passo. Aparecem aqui nós que apontam para nós do mesmo tipo, como uma lista com
@@ -70,7 +70,7 @@
     {@const g = geometry(s)}
     <section class="structure">
       <h2>{KIND[s.kind]} de <span class="mono">{s.typeName}</span> <span class="count">{s.nodes.length} {s.nodes.length === 1 ? 'nó' : 'nós'}</span></h2>
-      <div class="canvas">
+      <div class="canvas" data-export-scroll>
         <svg viewBox="0 0 {g.width} {g.height}" style:max-width="{g.width * 1.25}px" style:min-width="{g.width * 0.8}px" role="img" aria-label="{KIND[s.kind]} de {s.typeName}">
           <defs>
             <marker id="seta-{si}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

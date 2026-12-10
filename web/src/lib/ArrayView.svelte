@@ -71,7 +71,7 @@
   const label = (a: ArrayCandidate) => a.names.join(' / ');
 </script>
 
-<div class="array-view">
+<div class="array-view" data-export>
   {#if !current}
     <p class="empty">
       Nenhum array neste passo. Aparecem aqui um <span class="mono">Vec</span>, uma fatia ou um array
@@ -99,7 +99,7 @@
       {/if}
     </div>
 
-    <div class="canvas" style:--slots={Math.max(slots, 1)}>
+    <div class="canvas" data-export-scroll style:--slots={Math.max(slots, 1)}>
       <svg
         viewBox="0 0 {width} {TOP + HEIGHT + 78}"
         style:max-width="{Math.max(slots, 1) * 72}px"

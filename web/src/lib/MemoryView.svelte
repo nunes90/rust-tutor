@@ -122,7 +122,7 @@
   });
 </script>
 
-<div class="memory" bind:this={container} onscroll={draw}>
+<div class="memory" data-export bind:this={container} onscroll={draw}>
   <svg class="arrows" width={size.w} height={size.h} aria-hidden="true">
     <defs>
       <marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">

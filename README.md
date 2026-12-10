@@ -30,6 +30,8 @@ cargo run -- serve --open --project ~/Projects/meu-projeto   # já abre um proje
 
 Na interface, "Arquivo" é o editor (com "Abrir .rs", arrastar um arquivo e "Baixar"); "Projeto Cargo" abre uma pasta com `Cargo.toml`. Os arquivos do projeto aparecem em abas, somente leitura: edite no seu editor e clique em Recarregar. O build vai para `~/.cache/rust-tutor/`, sem tocar no `target/` do projeto. Compilar roda o `build.rs` do projeto, como um `cargo build`: abra só projetos em que você confia.
 
+O botão "Compartilhar" copia um link com o código, a entrada, o passo e a aba (tudo dentro da própria URL, depois do `#`); quem abre roda o mesmo programa e chega ao mesmo ponto. Os botões PNG e SVG ao lado das abas baixam a aba aberta como imagem.
+
 Um programa pode declarar botões de operação em comentários: `// rust-tutor: operacao Inserir = inserir(&mut raiz, {valor});` e, na linha onde as chamadas entram, `// rust-tutor: operacoes`. No passo a passo aparecem a operação, o valor e "Aplicar e rodar", que acrescenta a chamada e roda de novo (veja `examples/36_operacoes.rs`).
 
 Em "Ferramentas" ficam uma calculadora de bits, um testador de regex (com o crate `regex` de verdade), o gráfico das classes Big-O e um analisador que estima a complexidade de cada função do código do editor.

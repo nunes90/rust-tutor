@@ -203,3 +203,8 @@ button {
   scrollbar-width: thin;
   scrollbar-color: var(--rule) transparent;
 }
+
+/* Durante a exportação de uma imagem, as áreas com rolagem mostram tudo. */
+.exporting [data-export-scroll] {
+  overflow: visible !important;
+}

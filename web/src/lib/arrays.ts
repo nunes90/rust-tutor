@@ -41,6 +41,10 @@ export function findArrays(step: Step | undefined): ArrayCandidate[] {
   const found = new Map<string, ArrayCandidate>();
 
   const add = (key: string, name: string, values: string[], fromBottom: number) => {
+    // Um vetor só de ponteiros (o Vec externo de um Vec<Vec<T>>, com os
+    // cabeçalhos das linhas) não diz nada como fileira de caixas: a aba Tabela
+    // mostra esse caso.
+    if (values.length > 0 && values.every((x) => x.startsWith('→'))) return;
     const existing = found.get(key);
     if (existing) {
       if (!existing.names.includes(name)) existing.names.push(name);

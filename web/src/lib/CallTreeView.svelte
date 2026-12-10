@@ -83,7 +83,7 @@
   </header>
 
   <div class="scroll" bind:this={box}>
-    <div class="canvas" style:width="{width}px" style:height="{height}px">
+    <div class="canvas" data-export style:width="{width}px" style:height="{height}px">
       <svg {width} {height} aria-hidden="true">
         {#each nodes as n (n.id)}
           {#if n.parent !== null && visible(n)}

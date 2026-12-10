@@ -400,3 +400,13 @@ group('índices pelo uso', () => {
     expect(indexNames(['fn f(v: &[i32]) {', '    v.len()'], ['v'])).toBeNull();
   });
 });
+
+group('vetor de vetores na aba Array', () => {
+  it('o Vec externo (só cabeçalhos) não vira array; as linhas, sim', () => {
+    const t = load('30_prog_dinamica');
+    const step = t.steps[45];
+    const arrays = findArrays(step);
+    expect(arrays.every((a) => !a.values.every((x) => x.startsWith('→')))).toBe(true);
+    expect(arrays.some((a) => a.names.includes('dp'))).toBe(false);
+  });
+});

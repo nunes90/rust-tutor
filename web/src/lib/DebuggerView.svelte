@@ -30,7 +30,7 @@
 
 </script>
 
-<div class="debugger">
+<div class="debugger" data-export>
   <section aria-labelledby="h-stack">
     <h2 id="h-stack">Call stack</h2>
     {#if frames.length === 0}

@@ -13,6 +13,8 @@
   import MatrixView from './lib/MatrixView.svelte';
   import OperationsBar from './lib/OperationsBar.svelte';
   import { applyOperation, parseOperations } from './lib/operations';
+  import { LONG_LINK, decodeShare, encodeShare } from './lib/share';
+  import { exportImage, imageFileName, type ImageFormat } from './lib/exportImage';
   import { findMatrices } from './lib/matrix';
   import { buildCallTree, hasCallTree } from './lib/calls';
   import ToolsView, { type Tool } from './lib/tools/ToolsView.svelte';
@@ -179,7 +181,92 @@
     return v ? { title: v.name, block: v } : null;
   });
 
+  // ---------------------------------------------------------- compartilhar
+
+  /** Link gerado pelo Compartilhar (aparece num quadro com o endereço). */
+  let shareUrl = $state<string | null>(null);
+  let shareCopied = $state(false);
+  /** Passo e aba de um link aberto, aplicados quando o passo a passo chegar. */
+  let pendingShare = $state<{ step?: number; tab?: string } | null>(null);
+
+  async function share() {
+    const withStep = mode === 'trace' && trace !== null && !stale && steps.length > 0;
+    const hash = await encodeShare({
+      code,
+      stdin,
+      name: fileName,
+      step: withStep ? index : undefined,
+      tab: withStep ? tab : undefined,
+    });
+    shareUrl = `${location.origin}${location.pathname}${hash}`;
+    shareCopied = false;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      shareCopied = true;
+    } catch {
+      /* sem acesso à área de transferência: o endereço fica no quadro para copiar */
+    }
+  }
+
+  /** Abre um link de compartilhamento (#c=...), se a URL tiver um. */
+  async function openShared(): Promise<boolean> {
+    const state = await decodeShare(location.hash);
+    if (!state) return false;
+    history.replaceState(null, '', location.pathname + location.search);
+    source = 'file';
+    exampleName = '';
+    fileName = state.name ?? 'compartilhado.rs';
+    code = state.code;
+    stdin = state.stdin;
+    opHistory = [];
+    clearResults();
+    mode = 'trace';
+    pendingShare = { step: state.step, tab: state.tab };
+    await visualize();
+    return true;
+  }
+
+  // Depois do passo a passo de um link aberto: o mesmo passo e a mesma aba.
+  $effect(() => {
+    if (!pendingShare || !trace || loading) return;
+    const { step: at, tab: wanted } = pendingShare;
+    pendingShare = null;
+    if (at !== undefined) go(at);
+    const available: Record<string, boolean> = {
+      memoria: true,
+      debugger: true,
+      array: hasArrays,
+      tabela: hasMatrix,
+      estruturas: hasStructures,
+      chamadas: hasCalls,
+    };
+    if (wanted && available[wanted]) tab = wanted as typeof tab;
+  });
+
+  // ---------------------------------------------------------- imagem
+
+  let panelEl: HTMLDivElement | undefined = $state();
+  let exporting = $state(false);
+
+  async function saveImage(format: ImageFormat) {
+    if (!panelEl || exporting) return;
+    exporting = true;
+    error = null;
+    try {
+      await exportImage(panelEl, format, imageFileName(fileName, trace ? index : null, tab, format));
+    } catch (e) {
+      error = `Não foi possível exportar a imagem: ${(e as Error).message ?? e}`;
+    } finally {
+      exporting = false;
+    }
+  }
+
   onMount(() => {
+    const shared = location.hash.startsWith('#c=');
+    const onHash = () => {
+      if (location.hash.startsWith('#c=')) openShared();
+    };
+    window.addEventListener('hashchange', onHash);
     try {
       const size = Number(localStorage.getItem('rust-tutor-font-size'));
       if (size >= 11 && size <= 22) fontSize = size;
@@ -191,6 +278,7 @@
     fetchExamples()
       .then((list) => {
         examples = list;
+        if (shared) return;
         // Começa pelo primeiro exemplo que não pede entrada (o do cap. 2 lê do teclado).
         const first = list.find((e) => !e.stdin) ?? list[0];
         if (first) pickExample(first.name);
@@ -206,9 +294,10 @@
       /* sem armazenamento */
     }
     if (saved) projectPath = saved;
+    if (shared) openShared();
     fetchHealth()
       .then((h) => {
-        const initial = h.project ?? (savedSource === 'project' ? saved : null);
+        const initial = shared ? null : (h.project ?? (savedSource === 'project' ? saved : null));
         if (initial) {
           source = 'project';
           loadProject(initial);
@@ -217,6 +306,7 @@
       .catch(() => {
         /* o erro de conexão já aparece pela lista de exemplos */
       });
+    return () => window.removeEventListener('hashchange', onHash);
   });
 
   // A aba do editor acompanha o arquivo do passo atual.
@@ -524,6 +614,30 @@
 <svelte:window {onkeydown} />
 
 <div class="app">
+  {#if shareUrl}
+    <div class="share-box" role="dialog" aria-label="Link de compartilhamento">
+      <p>
+        {shareCopied ? 'Link copiado.' : 'Copie o link abaixo.'}
+        Quem abrir roda o mesmo código{trace && !stale ? ' e chega ao mesmo passo e à mesma aba' : ''}. O link aponta para
+        este endereço, então a pessoa precisa do rust-tutor rodando nele.
+        {#if shareUrl.length > LONG_LINK}<strong>O link é longo ({shareUrl.length} caracteres): alguns apps de mensagem cortam links assim; prefira mandar o arquivo .rs.</strong>{/if}
+      </p>
+      <input class="mono" readonly value={shareUrl} aria-label="Link" onfocus={(e) => (e.currentTarget as HTMLInputElement).select()} />
+      <button
+        class="btn"
+        onclick={async () => {
+          try {
+            await navigator.clipboard.writeText(shareUrl ?? '');
+            shareCopied = true;
+          } catch {
+            shareCopied = false;
+          }
+        }}>Copiar</button
+      >
+      <button class="btn" onclick={() => (shareUrl = null)}>Fechar</button>
+    </div>
+  {/if}
+
   <header class="top">
     <div class="brand">
       <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -560,6 +674,7 @@
       </label>
       <button class="btn" onclick={() => fileInput?.click()} title="Ou arraste um arquivo .rs para o editor">Abrir .rs</button>
       <button class="btn" onclick={download} title="Salvar o código do editor como {fileName}">Baixar</button>
+      <button class="btn" onclick={share} title="Copiar um link com o código, a entrada, o passo e a aba">Compartilhar</button>
       <input type="file" accept=".rs,text/x-rust,text/plain" hidden bind:this={fileInput} onchange={onFilePicked} />
     {:else}
       <form
@@ -787,6 +902,7 @@
           <OperationsBar spec={opSpec} busy={loading} canUndo={opHistory.length > 0} onapply={runOperation} onundo={undoOperation} />
         {/if}
 
+        <div class="tabs-row">
         <div class="tabs" role="tablist">
           <button role="tab" aria-selected={tab === 'memoria'} class:active={tab === 'memoria'} onclick={() => (tab = 'memoria')}>Memória</button>
           <button role="tab" aria-selected={tab === 'debugger'} class:active={tab === 'debugger'} onclick={() => (tab = 'debugger')}>Debugger</button>
@@ -803,8 +919,14 @@
             <button role="tab" aria-selected={tab === 'chamadas'} class:active={tab === 'chamadas'} onclick={() => (tab = 'chamadas')}>Chamadas</button>
           {/if}
         </div>
+          <div class="export" role="group" aria-label="Exportar a aba como imagem">
+            <span>{exporting ? 'Exportando…' : 'Imagem'}</span>
+            <button class="btn small" onclick={() => saveImage('png')} disabled={exporting} title="Baixar a aba aberta como PNG, para slides e mensagens">PNG</button>
+            <button class="btn small" onclick={() => saveImage('svg')} disabled={exporting} title="Baixar a aba aberta como SVG, vetorial, para editar">SVG</button>
+          </div>
+        </div>
 
-        <div class="panel">
+        <div class="panel" bind:this={panelEl}>
           {#if tab === 'memoria'}
             <MemoryView {step} {selected} showFiles={inProject} onselect={(k) => (selected = selected === k ? null : k)} />
           {:else if tab === 'array' && hasArrays}
@@ -1197,6 +1319,53 @@
   .panel {
     min-height: 0;
     overflow: auto;
+  }
+  .tabs-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tabs-row .tabs {
+    border-bottom: none;
+  }
+  .export {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0 0.75rem 0.35rem 0;
+    font-size: var(--fs-0);
+    color: var(--ink-soft);
+  }
+  .btn.small {
+    height: 1.75rem;
+    padding: 0 0.55rem;
+    font-size: var(--fs-0);
+  }
+  .share-box {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.4rem 0.6rem;
+    align-items: center;
+    padding: 0.6rem 1rem;
+    background: var(--oxide-soft);
+    border-bottom: 1px solid var(--oxide);
+  }
+  .share-box p {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: var(--fs-1);
+  }
+  .share-box input {
+    min-width: 0;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-control);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--fs-0);
   }
   .pick {
     margin: 0;
