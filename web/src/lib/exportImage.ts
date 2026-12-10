@@ -84,7 +84,8 @@ async function render(panel: HTMLElement, format: ImageFormat, fileName: string)
     backgroundColor: background,
     pixelRatio: format === 'png' ? 2 : 1,
     // a cópia mostra tudo, sem as barras de rolagem do original
-    style: { overflow: 'visible', maxHeight: 'none', maxWidth: 'none', height: `${height}px`, width: `${width}px` },
+    // (e sem o zoom da árvore de chamadas: a imagem sai no tamanho normal)
+    style: { overflow: 'visible', maxHeight: 'none', maxWidth: 'none', height: `${height}px`, width: `${width}px`, transform: 'none' },
     // botões e campos não entram na imagem
     filter: (el: Node) => !(el instanceof HTMLElement && el.dataset.exportSkip !== undefined),
   };

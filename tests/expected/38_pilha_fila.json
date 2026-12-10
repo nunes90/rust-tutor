@@ -1,0 +1,2639 @@
+{
+ "version": 5,
+ "source": "38_pilha_fila.rs",
+ "stop_reason": "exited",
+ "exit_code": 0,
+ "stdin": null,
+ "compile_errors": [],
+ "stdout": "Some(30) Some(1) [10, 20] [2, 3, 4, 5]\n",
+ "steps": [
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 14,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 14,
+     "call": 1,
+     "locals": []
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 15,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 15,
+     "call": 1,
+     "locals": [
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "00 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8>}, cap: co…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "empty",
+           "capacity": 0
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": []
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 16,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 16,
+     "call": 1,
+     "locals": [
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 01 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 1]",
+     "size": 4,
+     "bytes": "0a 00 00 00",
+     "collection": "Vec",
+     "len": 1,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 17,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 17,
+     "call": 1,
+     "locals": [
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 18,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 18,
+     "call": 1,
+     "locals": [
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 03 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 3]",
+     "size": 12,
+     "bytes": "0a 00 00 00 14 00 00 00 1e 00 00 00",
+     "collection": "Vec",
+     "len": 3,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 20,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 20,
+     "call": 1,
+     "locals": [
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 21,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 21,
+     "call": 1,
+     "locals": [
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (0), len: 0, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "empty",
+           "capacity": 4
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 22,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 22,
+     "call": 1,
+     "locals": [
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (0), len: 1, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "01 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ??",
+     "collection": "VecDeque",
+     "head": 0,
+     "len": 1,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 23,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 23,
+     "call": 1,
+     "locals": [
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (0), len: 2, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "01 00 00 00 02 00 00 00 ?? ?? ?? ?? ?? ?? ?? ??",
+     "collection": "VecDeque",
+     "head": 0,
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 24,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 24,
+     "call": 1,
+     "locals": [
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (0), len: 3, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "01 00 00 00 02 00 00 00 03 00 00 00 ?? ?? ?? ??",
+     "collection": "VecDeque",
+     "head": 0,
+     "len": 3,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 25,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 25,
+     "call": 1,
+     "locals": [
+      {
+       "name": "primeiro",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "01 00 00 00 01 00 00 00",
+       "value": "core::option::Option<i32>::Some(1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 01 00 00 00 00 00 00 00 02 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (1), len: 2, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "?? ?? ?? ?? 02 00 00 00 03 00 00 00 ?? ?? ?? ??",
+     "collection": "VecDeque",
+     "head": 1,
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 26,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 26,
+     "call": 1,
+     "locals": [
+      {
+       "name": "primeiro",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "01 00 00 00 01 00 00 00",
+       "value": "core::option::Option<i32>::Some(1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 01 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (1), len: 3, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "?? ?? ?? ?? 02 00 00 00 03 00 00 00 04 00 00 00",
+     "collection": "VecDeque",
+     "head": 1,
+     "len": 3,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "unused",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 28,
+   "depth": 1,
+   "stdout_len": 0,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 28,
+     "call": 1,
+     "locals": [
+      {
+       "name": "primeiro",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "01 00 00 00 01 00 00 00",
+       "value": "core::option::Option<i32>::Some(1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 01 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (1), len: 4, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": true
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "05 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00",
+     "collection": "VecDeque",
+     "head": 1,
+     "len": 4,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  },
+  {
+   "file": "38_pilha_fila.rs",
+   "line": 29,
+   "depth": 1,
+   "stdout_len": 39,
+   "frames": [
+    {
+     "function": "ex_38_pilha_fila::main",
+     "file": "38_pilha_fila.rs",
+     "line": 29,
+     "call": 1,
+     "locals": [
+      {
+       "name": "primeiro",
+       "is_arg": false,
+       "decl_line": 24,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A6",
+       "bytes": "01 00 00 00 01 00 00 00",
+       "value": "core::option::Option<i32>::Some(1)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "fila",
+       "is_arg": false,
+       "decl_line": 20,
+       "type": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global>",
+       "size": 32,
+       "addr": "A4",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 01 00 00 00 00 00 00 00 04 00 00 00 00 00 00 00",
+       "value": "alloc::collections::vec_deque::VecDeque<i32, alloc::alloc::Global> {head: alloc::collections::vec_deque::index::WrappedIndex (1), len: 4, buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: cor…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h2"
+          }
+         },
+         {
+          "path": "head.__0",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "len",
+          "offset": 24,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "topo",
+       "is_arg": false,
+       "decl_line": 18,
+       "type": "core::option::Option<i32>",
+       "size": 8,
+       "addr": "A3",
+       "bytes": "01 00 00 00 1e 00 00 00",
+       "value": "core::option::Option<i32>::Some(30)",
+       "layout": {
+        "segments": [
+         {
+          "path": "<tag>",
+          "offset": 0,
+          "size": 4,
+          "role": "tag",
+          "type": "u32"
+         },
+         {
+          "path": "Some.__0",
+          "offset": 4,
+          "size": 4,
+          "role": "data",
+          "type": "i32"
+         }
+        ],
+        "enums": [
+         {
+          "path": "",
+          "type": "core::option::Option<i32>",
+          "active": "Some",
+          "discriminant": {
+           "offset": 0,
+           "size": 4
+          },
+          "variants": {
+           "None": [],
+           "Some": [
+            [
+             "__0",
+             4,
+             4
+            ]
+           ]
+          },
+          "kind": "tag"
+         }
+        ]
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      },
+      {
+       "name": "pilha",
+       "is_arg": false,
+       "decl_line": 14,
+       "type": "alloc::vec::Vec<i32, alloc::alloc::Global>",
+       "size": 24,
+       "addr": "A1",
+       "bytes": "04 00 00 00 00 00 00 00 ?? ?? ?? ?? ?? ?? ?? ?? 02 00 00 00 00 00 00 00",
+       "value": "alloc::vec::Vec<i32, alloc::alloc::Global> {buf: alloc::raw_vec::RawVec<i32, alloc::alloc::Global> {inner: alloc::raw_vec::RawVecInner<alloc::alloc::Global> {ptr: core::ptr::unique::Unique<u8> {pointer: core::ptr::non_null::NonNull<u8> {pointer: 0x?}, _marker: core::marker::PhantomData<u8…",
+       "layout": {
+        "segments": [
+         {
+          "path": "buf.inner.cap.__0",
+          "offset": 0,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         },
+         {
+          "path": "buf.inner.ptr.pointer.pointer",
+          "offset": 8,
+          "size": 8,
+          "role": "data",
+          "type": "*mut u8",
+          "pointer": true,
+          "points_to": {
+           "kind": "heap",
+           "id": "h1"
+          }
+         },
+         {
+          "path": "len",
+          "offset": 16,
+          "size": 8,
+          "role": "data",
+          "type": "usize"
+         }
+        ],
+        "enums": []
+       },
+       "ownership": {
+        "state": "live"
+       },
+       "changed": false
+      }
+     ]
+    }
+   ],
+   "heap": [
+    {
+     "id": "h1",
+     "kind": "heap",
+     "addr": "A2",
+     "type": "[i32; 2]",
+     "size": 8,
+     "bytes": "0a 00 00 00 14 00 00 00",
+     "collection": "Vec",
+     "len": 2,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    },
+    {
+     "id": "h2",
+     "kind": "heap",
+     "addr": "A5",
+     "type": "[i32; 4]",
+     "size": 16,
+     "bytes": "05 00 00 00 02 00 00 00 03 00 00 00 04 00 00 00",
+     "collection": "VecDeque",
+     "head": 1,
+     "len": 4,
+     "capacity": 4,
+     "layout": {
+      "segments": [
+       {
+        "path": "[0]",
+        "offset": 0,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[1]",
+        "offset": 4,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[2]",
+        "offset": 8,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       },
+       {
+        "path": "[3]",
+        "offset": 12,
+        "size": 4,
+        "role": "data",
+        "type": "i32"
+       }
+      ],
+      "enums": []
+     }
+    }
+   ]
+  }
+ ],
+ "returns": {}
+}

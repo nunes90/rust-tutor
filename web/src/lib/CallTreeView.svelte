@@ -20,6 +20,29 @@
 
   let showFuture = $state(false);
   let box: HTMLDivElement | undefined = $state();
+  /** Escala da árvore (1 = tamanho normal). */
+  let zoom = $state(1);
+  const ZOOM_MIN = 0.4;
+  const ZOOM_MAX = 1.6;
+
+  function setZoom(z: number) {
+    zoom = Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z)) * 100) / 100;
+  }
+
+  /** A árvore inteira na largura da área (sem passar do tamanho normal). */
+  function fit() {
+    if (!box) return;
+    setZoom(Math.min(1, (box.clientWidth - 8) / width));
+  }
+
+  /** Rola até a chamada atual (ou um nó qualquer), no meio da área. */
+  function center(id: number | null = current) {
+    if (!box || id === null) return;
+    const p = layout.placed.get(id);
+    if (!p) return;
+    box.scrollLeft = Math.max(0, (p.x + PAD + p.width / 2) * zoom - box.clientWidth / 2);
+    box.scrollTop = Math.max(0, (p.y + PAD + NODE_H / 2) * zoom - box.clientHeight / 2);
+  }
 
   function nodeWidth(n: CallNode): number {
     const label = callLabel(n).length;
@@ -60,15 +83,19 @@
     if (!box || current === null) return;
     const p = layout.placed.get(current);
     if (!p) return;
-    const left = p.x + PAD;
-    const top = p.y + PAD;
-    if (left < box.scrollLeft || left + p.width > box.scrollLeft + box.clientWidth) {
-      box.scrollLeft = Math.max(0, left + p.width / 2 - box.clientWidth / 2);
-    }
-    if (top < box.scrollTop || top + NODE_H > box.scrollTop + box.clientHeight) {
-      box.scrollTop = Math.max(0, top + NODE_H / 2 - box.clientHeight / 2);
-    }
+    const left = (p.x + PAD) * zoom;
+    const top = (p.y + PAD) * zoom;
+    const outX = left < box.scrollLeft || left + p.width * zoom > box.scrollLeft + box.clientWidth;
+    const outY = top < box.scrollTop || top + NODE_H * zoom > box.scrollTop + box.clientHeight;
+    if (outX || outY) center(current);
   });
+
+  // Ctrl + roda do mouse: zoom (a roda sozinha continua rolando)
+  function onWheel(e: WheelEvent) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    setZoom(zoom * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+  }
 </script>
 
 <section class="calls">
@@ -80,10 +107,18 @@
       ficam fora do rótulo (passe o mouse no nó para ver todos).
     </p>
     <label class="toggle"><input type="checkbox" bind:checked={showFuture} /> Mostrar as chamadas que ainda vão acontecer</label>
+    <div class="zoom" role="group" aria-label="Zoom da árvore">
+      <button class="btn small" onclick={() => setZoom(zoom / 1.25)} disabled={zoom <= ZOOM_MIN} aria-label="Diminuir">−</button>
+      <span class="level" aria-live="polite">{Math.round(zoom * 100)}%</span>
+      <button class="btn small" onclick={() => setZoom(zoom * 1.25)} disabled={zoom >= ZOOM_MAX} aria-label="Aumentar">+</button>
+      <button class="btn small" onclick={fit} title="A árvore inteira na largura da área">Ajustar</button>
+      <button class="btn small" onclick={() => center()} disabled={current === null} title="Rolar até a chamada que está executando">Ir para a atual</button>
+    </div>
   </header>
 
-  <div class="scroll" bind:this={box}>
-    <div class="canvas" data-export style:width="{width}px" style:height="{height}px">
+  <div class="scroll" bind:this={box} onwheel={onWheel}>
+    <div class="sizer" style:width="{width * zoom}px" style:height="{height * zoom}px">
+    <div class="canvas" data-export style:width="{width}px" style:height="{height}px" style:transform="scale({zoom})">
       <svg {width} {height} aria-hidden="true">
         {#each nodes as n (n.id)}
           {#if n.parent !== null && visible(n)}
@@ -121,6 +156,7 @@
           </button>
         {/if}
       {/each}
+    </div>
     </div>
   </div>
 </section>
@@ -162,9 +198,29 @@
     border-radius: var(--radius-control);
     background: var(--surface);
   }
+  .sizer {
+    margin: 0 auto;
+  }
   .canvas {
     position: relative;
-    margin: 0 auto;
+    transform-origin: 0 0;
+  }
+  .zoom {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .zoom .level {
+    min-width: 3rem;
+    text-align: center;
+    font-family: var(--font-code);
+    font-size: var(--fs-0);
+    color: var(--ink-soft);
+  }
+  .btn.small {
+    height: 1.75rem;
+    padding: 0 0.55rem;
+    font-size: var(--fs-0);
   }
   svg {
     position: absolute;
