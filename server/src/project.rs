@@ -1,9 +1,11 @@
 //! Projetos Cargo: abrir uma pasta, listar binários e arquivos, e onde fica o build.
 //!
-//! O projeto é lido e compilado no lugar, sem cópia. O build vai para um diretório
-//! próprio em [`Config::cache_dir`], fora do `target/` do projeto; o único arquivo
-//! que pode aparecer na pasta do usuário é o `Cargo.lock`, que o cargo cria se
-//! faltar. Compilar roda o `build.rs` do projeto, como um `cargo build` faria.
+//! O projeto é lido no lugar. Para compilar, ele é espelhado em
+//! [`Config::cache_dir`] com os `.rs` preparados pelo `tracer/instrument.py`
+//! (`<cache>/projects/<nome>-<hash>/src`), e o build vai para o mesmo lugar, fora
+//! do `target/` do projeto. Se o espelho não compilar, o projeto é compilado no
+//! lugar; só aí o `Cargo.lock` pode aparecer na pasta do usuário, se faltar.
+//! Compilar roda o `build.rs` do projeto, como um `cargo build` faria.
 
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};

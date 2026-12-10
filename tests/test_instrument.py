@@ -32,8 +32,44 @@ CASES = [
 ]
 
 
+def check_tree():
+    """O espelho de um projeto: .rs preparados, o resto igual, só regrava o que mudou."""
+    import tempfile
+    from instrument import mirror_tree
+
+    with tempfile.TemporaryDirectory() as tmp:
+        src, dst = Path(tmp, "proj"), Path(tmp, "espelho")
+        (src / "src").mkdir(parents=True)
+        (src / "target" / "debug").mkdir(parents=True)
+        (src / ".git").mkdir()
+        (src / "Cargo.toml").write_text('[package]\nname = "p"\n')
+        (src / "src" / "main.rs").write_text("fn main() {\n    let a = 1;\n}\n")
+        (src / "src" / "dados.txt").write_text("oi")
+        (src / "target" / "debug" / "lixo").write_text("x")
+        (src / ".git" / "HEAD").write_text("x")
+        problems = []
+        if mirror_tree(src, dst) != 3:
+            problems.append("primeira cópia: esperava 3 arquivos")
+        if CALL not in (dst / "src" / "main.rs").read_text():
+            problems.append("main.rs não foi preparado")
+        if (dst / "target").exists() or (dst / ".git").exists():
+            problems.append("copiou target/ ou .git")
+        if mirror_tree(src, dst) != 0:
+            problems.append("segunda cópia regravou arquivos sem mudança")
+        (src / "src" / "dados.txt").unlink()
+        (dst / "Cargo.lock").write_text("gerado")
+        if mirror_tree(src, dst) != 1 or (dst / "src" / "dados.txt").exists():
+            problems.append("não tirou do espelho o arquivo apagado")
+        if not (dst / "Cargo.lock").exists():
+            problems.append("apagou o Cargo.lock do espelho")
+        return problems
+
+
 def main():
     failed = 0
+    for problem in check_tree():
+        failed += 1
+        print(f"FALHOU (espelho): {problem}")
     for src, expected in CASES:
         out = instrument(src)
         got = out.count(CALL)
@@ -41,7 +77,7 @@ def main():
         if got != expected or not same_lines:
             failed += 1
             print(f"FALHOU: esperava {expected}, veio {got}\n{src}\n---\n{out}")
-    print(f"{len(CASES) - failed} de {len(CASES)} passaram")
+    print(f"{len(CASES) + 1 - failed} de {len(CASES) + 1} passaram")
     sys.exit(1 if failed else 0)
 
 

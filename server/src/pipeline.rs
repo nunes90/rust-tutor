@@ -68,6 +68,8 @@ enum JobKind {
     /// Um arquivo, compilado com o `rustc` numa pasta temporária.
     Single,
     Project {
+        /// Onde estão os fontes que foram compilados: o espelho preparado no
+        /// cache, ou o próprio projeto.
         root: PathBuf,
         bin: String,
         /// Diretório de build só para a MIR (análise de ownership).
@@ -198,11 +200,57 @@ impl Pipeline {
     }
 
     /// Compila o binário `bin` do projeto Cargo em `root` (a raiz do workspace).
+    ///
+    /// O build e o traçador usam um espelho do projeto no cache, com os `.rs`
+    /// preparados por `tracer/instrument.py` (as variáveis de cada bloco ficam
+    /// visíveis até o `}`), com os mesmos caminhos relativos e as mesmas linhas.
+    /// Se o espelho não der certo (projeto grande demais, dependência por caminho
+    /// fora da pasta...), vale o original, que também dá as mensagens de erro. O
+    /// programa sempre roda na pasta do projeto, como no `cargo run`.
     pub async fn compile_project(&self, root: &Path, bin: &str) -> Result<Compiled, PipelineError> {
         let build = project::build_dir(&self.config, root);
+        let mirror = build.join("src");
+        if self.mirror_project(root, &mirror).await {
+            let mirror = tokio::fs::canonicalize(&mirror).await.unwrap_or(mirror);
+            if let Ok(job) = self.cargo_build(&mirror, root, bin, &build).await? {
+                return Ok(Compiled::Ok(job));
+            }
+        }
+        Ok(match self.cargo_build(root, root, bin, &build).await? {
+            Ok(job) => Compiled::Ok(job),
+            Err(diagnostics) => Compiled::Failed(diagnostics),
+        })
+    }
+
+    /// Espelha o projeto em `mirror` com os `.rs` preparados; `false` se não deu.
+    async fn mirror_project(&self, root: &Path, mirror: &Path) -> bool {
+        let status = Command::new("python3")
+            .arg(self.config.root.join("tracer").join("instrument.py"))
+            .arg("--tree")
+            .arg(root)
+            .arg(mirror)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
+            .status();
+        matches!(
+            tokio::time::timeout(Duration::from_secs(30), status).await,
+            Ok(Ok(s)) if s.success()
+        )
+    }
+
+    /// `cargo build` em `dir` (o projeto ou o espelho); o programa vai rodar em `cwd`.
+    async fn cargo_build(
+        &self,
+        dir: &Path,
+        cwd: &Path,
+        bin: &str,
+        build: &Path,
+    ) -> Result<Result<Job, Vec<CompileError>>, PipelineError> {
         let mut cmd = cargo_command(&self.config);
         cmd.args(["build", "--bin", bin, "--message-format=json"])
-            .current_dir(root)
+            .current_dir(dir)
             .env("CARGO_TARGET_DIR", build.join("build"))
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
@@ -225,15 +273,15 @@ impl Pipeline {
                 // baixou...): vem como texto no stderr, sem JSON.
                 diagnostics.push(cargo_failure(&String::from_utf8_lossy(&output.stderr)));
             }
-            return Ok(Compiled::Failed(diagnostics));
+            return Ok(Err(diagnostics));
         };
-        let dir = tempfile::Builder::new().prefix("rust-tutor-").tempdir()?;
-        Ok(Compiled::Ok(Job {
-            dir,
+        let tmp = tempfile::Builder::new().prefix("rust-tutor-").tempdir()?;
+        Ok(Ok(Job {
+            dir: tmp,
             bin: PathBuf::from(executable),
-            cwd: root.to_path_buf(),
+            cwd: cwd.to_path_buf(),
             kind: JobKind::Project {
-                root: root.to_path_buf(),
+                root: dir.to_path_buf(),
                 bin: bin.to_string(),
                 mir_target: build.join("mir"),
             },

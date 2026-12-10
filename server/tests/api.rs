@@ -648,3 +648,49 @@ async fn o_ultimo_let_do_bloco_aparece() {
     assert_eq!(t["stop_reason"], "exited", "{t}");
     assert!(t["compile_errors"].as_array().unwrap().is_empty());
 }
+
+#[tokio::test]
+async fn projeto_mostra_o_ultimo_let_e_nao_muda_os_arquivos() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = dir.path();
+    std::fs::create_dir(root.join("src")).unwrap();
+    std::fs::write(
+        root.join("Cargo.toml"),
+        "[package]\nname = \"ultimo\"\nversion = \"0.1.0\"\nedition = \"2024\"\n",
+    )
+    .unwrap();
+    let main = "mod conta;\nfn main() {\n    let a = conta::dobro(2);\n    let b = a + 1;\n}\n";
+    let conta = "pub fn dobro(x: i32) -> i32 {\n    let d = x * 2;\n    d\n}\n";
+    std::fs::write(root.join("src/main.rs"), main).unwrap();
+    std::fs::write(root.join("src/conta.rs"), conta).unwrap();
+    let (status, _, t) = send(
+        &app().await,
+        "POST",
+        "/api/project/trace",
+        Some(json!({ "path": root, "bin": "ultimo" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    assert_eq!(t["stop_reason"], "exited", "{t}");
+    let steps = t["steps"].as_array().unwrap();
+    let last = steps.last().unwrap();
+    assert_eq!(last["file"], "src/main.rs");
+    let names: Vec<&str> = last["frames"][0]["locals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["name"].as_str().unwrap())
+        .collect();
+    assert_eq!(names, ["b", "a"]);
+    // os passos dentro do outro módulo também têm o caminho relativo dele
+    assert!(steps.iter().any(|s| s["file"] == "src/conta.rs"));
+    // os arquivos do usuário ficam como estavam
+    assert_eq!(
+        std::fs::read_to_string(root.join("src/main.rs")).unwrap(),
+        main
+    );
+    assert_eq!(
+        std::fs::read_to_string(root.join("src/conta.rs")).unwrap(),
+        conta
+    );
+}

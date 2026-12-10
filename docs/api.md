@@ -89,7 +89,7 @@ Pedido: `{ "path": "<root devolvido por open>", "bin": "banco", "stdin": "opcion
 
 As respostas têm o mesmo formato de `/api/trace` e `/api/run`. O trace tem `project` e o arquivo de cada passo (versão 4). O projeto compila com `cargo build` num diretório próprio em `~/.cache/rust-tutor/projects/` (ou `$XDG_CACHE_HOME`), com `opt-level = 0` e depuração completa; o programa roda com a raiz do projeto como pasta atual, como no `cargo run`. A primeira compilação baixa e compila as dependências e pode levar minutos. Projetos não passam pelo cache de respostas.
 
-Compilar roda o `build.rs` e as macros procedurais do projeto, como um `cargo build`. O único arquivo que pode aparecer na pasta do projeto é o `Cargo.lock`, se ele faltar.
+Compilar roda o `build.rs` e as macros procedurais do projeto, como um `cargo build`. O build usa um espelho do projeto no cache, com os `.rs` preparados para o traçador (as variáveis de cada bloco ficam visíveis até o `}`; ver `tracer/instrument.py`), com os mesmos caminhos e as mesmas linhas; `target/`, `.git` e pastas ocultas não entram. Se o espelho não compilar (uma dependência por caminho fora da pasta, por exemplo) ou o projeto passar de 5.000 arquivos ou 64 MB, vale o projeto original, compilado no lugar: só nesse caso o `Cargo.lock` pode aparecer na pasta do projeto, se ele faltar.
 
 ## `POST /api/regex`
 

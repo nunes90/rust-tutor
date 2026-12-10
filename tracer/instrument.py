@@ -28,9 +28,17 @@ entram.
 Se o código preparado não compilar (uma `const fn`, por exemplo), quem chama
 compila o original.
 
-Uso: python3 instrument.py entrada.rs saida.rs
+Uso:
+    python3 instrument.py entrada.rs saida.rs
+    python3 instrument.py --tree projeto/ espelho/
+
+A segunda forma espelha um projeto Cargo inteiro: copia os arquivos (sem
+`target/`, `.git` e pastas ocultas), prepara cada `.rs` e só regrava o que
+mudou, para o Cargo não recompilar à toa. Sai com 3 se o projeto for grande
+demais para espelhar (aí quem chama compila o original).
 """
 
+import os
 import re
 import sys
 
@@ -201,9 +209,85 @@ def instrument(src):
     return out
 
 
+MAX_TREE_FILES = 5000
+MAX_TREE_BYTES = 64 * 1024 * 1024
+SKIP_DIRS = {"target", "node_modules"}
+# arquivos que o Cargo gera no espelho e que o projeto pode não ter
+KEEP_IN_MIRROR = {"Cargo.lock"}
+
+
+class TooBig(Exception):
+    pass
+
+
+def _project_files(src):
+    """Caminhos relativos dos arquivos do projeto, sem target/, .git e pastas ocultas."""
+    files = []
+    total = 0
+    for dirpath, dirnames, filenames in os.walk(src):
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")
+                             and not os.path.islink(os.path.join(dirpath, d)))
+        for name in sorted(filenames):
+            full = os.path.join(dirpath, name)
+            if not os.path.isfile(full):
+                continue
+            total += os.path.getsize(full)
+            files.append(os.path.relpath(full, src))
+            if len(files) > MAX_TREE_FILES or total > MAX_TREE_BYTES:
+                raise TooBig()
+    return files
+
+
+def mirror_tree(src, dst):
+    """Espelha `src` em `dst`, com os `.rs` preparados. Devolve quantos arquivos mudaram."""
+    files = _project_files(src)
+    changed = 0
+    for rel in files:
+        with open(os.path.join(src, rel), "rb") as fh:
+            data = fh.read()
+        if rel.endswith(".rs"):
+            try:
+                data = instrument(data.decode("utf-8")).encode("utf-8")
+            except UnicodeDecodeError:
+                pass
+        target = os.path.join(dst, rel)
+        try:
+            with open(target, "rb") as fh:
+                if fh.read() == data:
+                    continue
+        except OSError:
+            pass
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "wb") as fh:
+            fh.write(data)
+        changed += 1
+    # o que saiu do projeto sai do espelho
+    wanted = set(files)
+    for dirpath, dirnames, filenames in os.walk(dst, topdown=False):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        rel_dir = os.path.relpath(dirpath, dst)
+        if rel_dir.split(os.sep)[0] in SKIP_DIRS:
+            continue
+        for name in filenames:
+            rel = os.path.normpath(os.path.join(rel_dir, name))
+            if rel not in wanted and rel not in KEEP_IN_MIRROR:
+                os.remove(os.path.join(dirpath, name))
+                changed += 1
+        if dirpath != dst and not os.listdir(dirpath):
+            os.rmdir(dirpath)
+    return changed
+
+
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "--tree":
+        try:
+            mirror_tree(sys.argv[2], sys.argv[3])
+        except TooBig:
+            print("projeto grande demais para espelhar", file=sys.stderr)
+            sys.exit(3)
+        return
     if len(sys.argv) != 3:
-        print("uso: instrument.py entrada.rs saida.rs", file=sys.stderr)
+        print("uso: instrument.py entrada.rs saida.rs | --tree projeto espelho", file=sys.stderr)
         sys.exit(2)
     with open(sys.argv[1], encoding="utf-8") as fh:
         src = fh.read()
