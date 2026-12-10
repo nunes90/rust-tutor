@@ -83,6 +83,17 @@ Pedido: `{ "path": "~/Projects/banco" }`. Aceita a pasta do projeto, uma pasta d
 
 `files` traz os `.rs` e `Cargo.toml` fora de `target/` e de pastas ocultas (até 400 arquivos e 4 MB de conteúdo; acima disso, `content` vem `null` e `truncated` vem `true`). Pasta que não é projeto: `400`.
 
+## `POST /api/layout/repr-c`
+
+O layout dos tipos com `#[repr(C)]` em cada struct e enum, para comparar com o do Rust. Pedido: `{ "code": "..." }` (um arquivo) ou `{ "path": "<root>", "bin": "banco" }` (um projeto). O código ganha `#[repr(C)]` na mesma linha de cada `struct` e `enum` (`tracer/instrument.py --repr-c`; ficam de fora os que já têm um `repr` e os enums sem variantes), compila e o GDB lê os tipos do binário, sem executar.
+
+```jsonc
+{ "ok": true, "types": [ ... ] }               // mesmo formato do campo types do trace
+{ "ok": false, "reason": "com #[repr(C)] o código não compila: ..." }
+```
+
+Num projeto, o espelho com `repr(C)` fica em `~/.cache/rust-tutor/projects/<projeto>/repr-c/`, com um diretório de build próprio: a primeira vez compila as dependências de novo.
+
 ## `POST /api/fs/dirs`
 
 As subpastas de uma pasta, para o botão "Escolher…" da interface. Pedido: `{ "path": "~/Projects" }`; vazio, a pasta do usuário.

@@ -2635,5 +2635,185 @@
    "heap": []
   }
  ],
- "returns": {}
+ "returns": {},
+ "types": [
+  {
+   "kind": "enum",
+   "size": 24,
+   "align": 8,
+   "discriminant": {
+    "offset": 0,
+    "size": 8,
+    "kind": "niche",
+    "niche_in": "Escrever.0.vec.buf.inner.cap.0",
+    "dataful": "Escrever"
+   },
+   "variants": [
+    {
+     "name": "Sair",
+     "value": "0x8000000000000000",
+     "fields": []
+    },
+    {
+     "name": "Mover",
+     "value": "0x8000000000000001",
+     "fields": [
+      {
+       "name": "x",
+       "offset": 8,
+       "size": 4,
+       "align": 4,
+       "type": "i32"
+      },
+      {
+       "name": "y",
+       "offset": 12,
+       "size": 4,
+       "align": 4,
+       "type": "i32"
+      }
+     ]
+    },
+    {
+     "name": "Escrever",
+     "value": null,
+     "fields": [
+      {
+       "name": "0",
+       "offset": 0,
+       "size": 24,
+       "align": 8,
+       "type": "alloc::string::String"
+      }
+     ]
+    },
+    {
+     "name": "Cor",
+     "value": "0x8000000000000003",
+     "fields": [
+      {
+       "name": "0",
+       "offset": 8,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "1",
+       "offset": 9,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "2",
+       "offset": 10,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      }
+     ]
+    }
+   ],
+   "name": "Comando"
+  },
+  {
+   "kind": "c_enum",
+   "size": 1,
+   "align": 1,
+   "discriminant": {
+    "offset": 0,
+    "size": 1,
+    "kind": "tag"
+   },
+   "variants": [
+    {
+     "name": "Norte",
+     "value": "0",
+     "fields": []
+    },
+    {
+     "name": "Sul",
+     "value": "1",
+     "fields": []
+    }
+   ],
+   "name": "Direcao"
+  },
+  {
+   "kind": "enum",
+   "size": 24,
+   "align": 8,
+   "discriminant": {
+    "offset": 0,
+    "size": 8,
+    "kind": "tag"
+   },
+   "variants": [
+    {
+     "name": "Circulo",
+     "value": "0",
+     "fields": [
+      {
+       "name": "0",
+       "offset": 8,
+       "size": 8,
+       "align": 8,
+       "type": "f64"
+      }
+     ]
+    },
+    {
+     "name": "Retangulo",
+     "value": "1",
+     "fields": [
+      {
+       "name": "0",
+       "offset": 8,
+       "size": 8,
+       "align": 8,
+       "type": "f64"
+      },
+      {
+       "name": "1",
+       "offset": 16,
+       "size": 8,
+       "align": 8,
+       "type": "f64"
+      }
+     ]
+    }
+   ],
+   "name": "Forma"
+  },
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "a",
+     "offset": 6,
+     "size": 1,
+     "align": 1,
+     "type": "u8"
+    },
+    {
+     "name": "b",
+     "offset": 0,
+     "size": 4,
+     "align": 4,
+     "type": "u32"
+    },
+    {
+     "name": "c",
+     "offset": 4,
+     "size": 2,
+     "align": 2,
+     "type": "u16"
+    }
+   ],
+   "name": "Ponto"
+  }
+ ]
 }

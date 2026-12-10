@@ -45,6 +45,7 @@ import gdb
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from heap import HeapStep, Mappings, Registry, attach_pointers  # noqa: E402
 from layout import describe_layout  # noqa: E402
+import type_layout  # noqa: E402
 import borrows  # noqa: E402
 import values  # noqa: E402
 import ownership  # noqa: E402
@@ -697,6 +698,11 @@ def main():
             ownership_status = {"available": False, "reason": str(exc)[:300]}
     gdb.execute("set pagination off")
     gdb.execute("set confirm off")
+    # o layout dos tipos do programa sai do binário, sem precisar rodar
+    try:
+        types = type_layout.describe_types(CRATE)
+    except Exception:  # opcional: o trace segue sem ele
+        types = []
     gdb.execute("set print pretty off")
     gdb.execute("set environment RUST_BACKTRACE 0")
     if os.environ.get("RT_KEEP_ASLR"):
@@ -786,6 +792,7 @@ def main():
         "ownership": ownership_status,
         "steps": steps,
         "returns": {str(k): v for k, v in sorted(returns.items())},
+        "types": types,
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(trace, fh, ensure_ascii=False, indent=1)

@@ -1339,5 +1339,44 @@
  "returns": {
   "2": "Ok(())",
   "3": null
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 24,
+   "align": 8,
+   "fields": [
+    {
+     "name": "0",
+     "offset": 0,
+     "size": 24,
+     "align": 8,
+     "type": "alloc::string::String"
+    }
+   ],
+   "name": "Nome"
+  },
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "x",
+     "offset": 0,
+     "size": 4,
+     "align": 4,
+     "type": "i32"
+    },
+    {
+     "name": "y",
+     "offset": 4,
+     "size": 4,
+     "align": 4,
+     "type": "i32"
+    }
+   ],
+   "name": "Ponto"
+  }
+ ]
 }

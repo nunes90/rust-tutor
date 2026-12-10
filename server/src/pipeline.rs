@@ -4,6 +4,7 @@
 //! isso no `Drop`). Um projeto Cargo compila no lugar, com o build num diretório
 //! do cache ([`crate::project::build_dir`]); a pasta temporária guarda só o trace.
 
+use std::ffi::OsStr;
 use std::fmt;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -83,6 +84,14 @@ pub enum Compiled {
     Failed(Vec<CompileError>),
 }
 
+/// O layout dos tipos com `#[repr(C)]`, para comparar com o do Rust.
+pub enum ReprC {
+    /// A lista de tipos, no formato do campo `types` do trace.
+    Types(Value),
+    /// Por que não deu (o código não compila com `repr(C)`, por exemplo).
+    Failed(String),
+}
+
 #[derive(Debug, Serialize)]
 pub struct RunOutput {
     pub stdout: String,
@@ -153,6 +162,96 @@ impl Pipeline {
             kind: JobKind::Single,
             warnings: diagnostics,
         }))
+    }
+
+    /// O layout dos tipos do código com `#[repr(C)]` em cada struct e enum
+    /// (os que já têm um `repr` ficam como estão). Compila sem executar.
+    pub async fn repr_c_types(&self, code: &str) -> Result<ReprC, PipelineError> {
+        let dir = tempfile::Builder::new().prefix("rust-tutor-").tempdir()?;
+        let source = dir.path().join(SOURCE);
+        tokio::fs::write(&source, code).await?;
+        if !self
+            .instrument_with(&[OsStr::new("--repr-c"), source.as_os_str(), source.as_os_str()])
+            .await
+        {
+            return Ok(ReprC::Failed("não consegui pôr o #[repr(C)] no código".into()));
+        }
+        let (ok, diagnostics) = self.rustc(dir.path()).await?;
+        if !ok {
+            return Ok(ReprC::Failed(repr_c_error(&diagnostics)));
+        }
+        self.describe_types(&dir.path().join(CRATE), CRATE, dir.path())
+            .await
+    }
+
+    /// O mesmo, num projeto Cargo: um segundo espelho no cache, com o `repr(C)`,
+    /// compilado à parte (a primeira vez compila as dependências de novo).
+    pub async fn repr_c_types_project(&self, root: &Path, bin: &str) -> Result<ReprC, PipelineError> {
+        let build = project::build_dir(&self.config, root).join("repr-c");
+        let mirror = build.join("src");
+        if !self
+            .instrument_with(&[
+                OsStr::new("--tree"),
+                OsStr::new("--repr-c"),
+                root.as_os_str(),
+                mirror.as_os_str(),
+            ])
+            .await
+        {
+            return Ok(ReprC::Failed(
+                "o projeto é grande demais para a comparação com #[repr(C)]".into(),
+            ));
+        }
+        let mirror = tokio::fs::canonicalize(&mirror).await.unwrap_or(mirror);
+        match self.cargo_build(&mirror, root, bin, &build).await? {
+            Ok(job) => {
+                self.describe_types(&job.bin, &bin.replace('-', "_"), job.dir.path())
+                    .await
+            }
+            Err(diagnostics) => Ok(ReprC::Failed(repr_c_error(&diagnostics))),
+        }
+    }
+
+    /// Lê o layout dos tipos do crate no binário, com o GDB, sem executar.
+    async fn describe_types(&self, bin: &Path, krate: &str, dir: &Path) -> Result<ReprC, PipelineError> {
+        let out = dir.join("tipos.json");
+        let mut cmd = Command::new("gdb");
+        cmd.args(["-batch", "-nx", "-x"])
+            .arg(self.config.root.join("tracer").join("type_layout.py"))
+            .arg(bin)
+            .env("RT_CRATE", krate)
+            .env("RT_OUT", &out)
+            .env_remove("RT_SOURCE")
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .kill_on_drop(true);
+        let status = tokio::time::timeout(self.config.limits.trace_timeout, cmd.status())
+            .await
+            .map_err(|_| PipelineError::Timeout("a leitura dos tipos"))??;
+        let text = match tokio::fs::read_to_string(&out).await {
+            Ok(text) if status.success() => text,
+            _ => return Ok(ReprC::Failed("o GDB não leu os tipos".into())),
+        };
+        let value: Value = serde_json::from_str(&text)
+            .map_err(|e| PipelineError::Internal(format!("tipos inválidos: {e}")))?;
+        Ok(ReprC::Types(value.get("types").cloned().unwrap_or(Value::Array(vec![]))))
+    }
+
+    /// Roda `tracer/instrument.py` com estes argumentos; `false` se falhou.
+    async fn instrument_with(&self, args: &[&OsStr]) -> bool {
+        let status = Command::new("python3")
+            .arg(self.config.root.join("tracer").join("instrument.py"))
+            .args(args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .kill_on_drop(true)
+            .status();
+        matches!(
+            tokio::time::timeout(Duration::from_secs(30), status).await,
+            Ok(Ok(s)) if s.success()
+        )
     }
 
     /// Prepara `source` no lugar; `false` se o script falhou (o original fica).
@@ -563,6 +662,14 @@ fn cargo_failure(stderr: &str) -> CompileError {
         end_column: None,
         label: None,
         rendered: Some(stderr.trim().to_string()),
+    }
+}
+
+/// A primeira mensagem de erro de uma compilação com `repr(C)`.
+fn repr_c_error(diagnostics: &[CompileError]) -> String {
+    match diagnostics.iter().find(|d| d.level == "error") {
+        Some(d) => format!("com #[repr(C)] o código não compila: {}", d.message),
+        None => "com #[repr(C)] o código não compila".into(),
     }
 }
 

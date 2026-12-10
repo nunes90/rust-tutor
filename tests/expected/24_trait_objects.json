@@ -3757,5 +3757,37 @@
  "returns": {
   "2": "4.0",
   "3": "3.14"
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 8,
+   "fields": [
+    {
+     "name": "raio",
+     "offset": 0,
+     "size": 8,
+     "align": 8,
+     "type": "f64"
+    }
+   ],
+   "name": "Circulo"
+  },
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 8,
+   "fields": [
+    {
+     "name": "lado",
+     "offset": 0,
+     "size": 8,
+     "align": 8,
+     "type": "f64"
+    }
+   ],
+   "name": "Quadrado"
+  }
+ ]
 }

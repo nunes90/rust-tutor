@@ -19067,5 +19067,87 @@
   "5": "\"sair\"",
   "6": "Some(6)",
   "7": "None"
- }
+ },
+ "types": [
+  {
+   "kind": "enum",
+   "size": 24,
+   "align": 8,
+   "discriminant": {
+    "offset": 0,
+    "size": 8,
+    "kind": "niche",
+    "niche_in": "Escrever.0.vec.buf.inner.cap.0",
+    "dataful": "Escrever"
+   },
+   "variants": [
+    {
+     "name": "Sair",
+     "value": "0x8000000000000000",
+     "fields": []
+    },
+    {
+     "name": "Mover",
+     "value": "0x8000000000000001",
+     "fields": [
+      {
+       "name": "x",
+       "offset": 8,
+       "size": 4,
+       "align": 4,
+       "type": "i32"
+      },
+      {
+       "name": "y",
+       "offset": 12,
+       "size": 4,
+       "align": 4,
+       "type": "i32"
+      }
+     ]
+    },
+    {
+     "name": "Escrever",
+     "value": null,
+     "fields": [
+      {
+       "name": "0",
+       "offset": 0,
+       "size": 24,
+       "align": 8,
+       "type": "alloc::string::String"
+      }
+     ]
+    },
+    {
+     "name": "Cor",
+     "value": "0x8000000000000003",
+     "fields": [
+      {
+       "name": "0",
+       "offset": 8,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "1",
+       "offset": 9,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "2",
+       "offset": 10,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      }
+     ]
+    }
+   ],
+   "name": "Mensagem"
+  }
+ ]
 }

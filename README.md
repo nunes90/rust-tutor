@@ -53,7 +53,7 @@ O botão "Compartilhar" copia um link com o código, a entrada, o passo e a aba 
 
 Um programa pode declarar botões de operação em comentários: `// rust-tutor: operacao Inserir = inserir(&mut raiz, {valor});` e, na linha onde as chamadas entram, `// rust-tutor: operacoes`. No passo a passo aparecem a operação, o valor e "Aplicar e rodar", que acrescenta a chamada e roda de novo (veja `examples/36_operacoes.rs`).
 
-Em "Ferramentas" ficam uma calculadora de bits, um testador de regex (com o crate `regex` de verdade), o gráfico das classes Big-O e um analisador que estima a complexidade de cada função do código do editor.
+Em "Ferramentas" ficam uma calculadora de bits, um testador de regex (com o crate `regex` de verdade), o gráfico das classes Big-O, um analisador que estima a complexidade de cada função do código do editor e o "Layout", que mostra como cada struct e enum fica nos bytes (campos reordenados, padding, a tag ou o nicho de cada variante, instâncias de verdade e a comparação com `#[repr(C)]`). No passo a passo, a aba "Tipos" mostra o mesmo para os tipos do programa, com os valores do passo atual.
 
 Desenvolvendo o frontend, com recarga automática (o servidor precisa estar rodando):
 

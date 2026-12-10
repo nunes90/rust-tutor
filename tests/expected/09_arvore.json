@@ -12191,5 +12191,36 @@
   "4": null,
   "5": null,
   "6": null
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 24,
+   "align": 8,
+   "fields": [
+    {
+     "name": "valor",
+     "offset": 16,
+     "size": 4,
+     "align": 4,
+     "type": "i32"
+    },
+    {
+     "name": "esq",
+     "offset": 0,
+     "size": 8,
+     "align": 8,
+     "type": "core::option::Option<alloc::boxed::Box<ex_09_arvore::No, alloc::alloc::Global>>"
+    },
+    {
+     "name": "dir",
+     "offset": 8,
+     "size": 8,
+     "align": 8,
+     "type": "core::option::Option<alloc::boxed::Box<ex_09_arvore::No, alloc::alloc::Global>>"
+    }
+   ],
+   "name": "No"
+  }
+ ]
 }

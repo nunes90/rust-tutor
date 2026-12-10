@@ -158,6 +158,44 @@ export interface CompileError {
 export type StopReason =
   | 'exited' | 'panic' | 'signal' | 'compile_error' | 'max_steps' | 'timeout' | 'left_user_code' | string;
 
+/** Um campo no layout de um tipo (campo `types` do trace). */
+export interface TypeField {
+  name: string;
+  offset: number;
+  size: number;
+  align: number | null;
+  type: string;
+}
+
+export interface TypeVariant {
+  name: string;
+  /** Valor da tag (ou do nicho) que marca a variante; null na que guarda o nicho. */
+  value: string | null;
+  fields: TypeField[];
+}
+
+/** O layout de uma struct ou de um enum do programa, lido das informações de depuração. */
+export interface TypeLayout {
+  /** Sem o nome do crate: `Ponto`, `Par<u64>`, `conta::Conta`. */
+  name: string;
+  kind: 'struct' | 'enum' | 'c_enum';
+  size: number;
+  align: number | null;
+  /** Structs: na ordem declarada, com o offset de cada um. */
+  fields?: TypeField[];
+  /** Enums: na ordem declarada. */
+  variants?: TypeVariant[];
+  discriminant?: {
+    offset: number;
+    size: number;
+    kind: 'tag' | 'niche';
+    /** Campo onde mora o nicho (`V6.0.vec.buf.inner.cap`). */
+    niche_in?: string;
+    /** A variante que guarda o nicho num campo dela. */
+    dataful?: string;
+  };
+}
+
 export interface Trace {
   version: number;
   source?: string | null;
@@ -174,6 +212,10 @@ export interface Trace {
   steps: Step[];
   /** Valor devolvido por chamada que terminou (versão 5); null para `()`. */
   returns?: Record<string, string | null>;
+  /** O crate do programa (`programa`, ou o do binário num projeto). */
+  crate?: string;
+  /** Layout das structs e dos enums do programa. */
+  types?: TypeLayout[];
   stdout: string;
   stderr: string;
   output_truncated?: boolean;

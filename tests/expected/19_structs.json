@@ -2120,5 +2120,29 @@
   "3": "1500",
   "4": "true",
   "5": "3000"
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "largura",
+     "offset": 0,
+     "size": 4,
+     "align": 4,
+     "type": "u32"
+    },
+    {
+     "name": "altura",
+     "offset": 4,
+     "size": 4,
+     "align": 4,
+     "type": "u32"
+    }
+   ],
+   "name": "Retangulo"
+  }
+ ]
 }

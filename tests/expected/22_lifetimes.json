@@ -4223,5 +4223,22 @@
  ],
  "returns": {
   "2": "\"Era uma vez\""
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 16,
+   "align": 8,
+   "fields": [
+    {
+     "name": "parte",
+     "offset": 0,
+     "size": 16,
+     "align": 8,
+     "type": "&str"
+    }
+   ],
+   "name": "Trecho"
+  }
+ ]
 }

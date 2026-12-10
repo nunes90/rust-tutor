@@ -31,6 +31,11 @@ compila o original.
 Uso:
     python3 instrument.py entrada.rs saida.rs
     python3 instrument.py --tree projeto/ espelho/
+    python3 instrument.py --repr-c entrada.rs saida.rs
+    python3 instrument.py --tree --repr-c projeto/ espelho/
+
+Com `--repr-c`, em vez de preparar para o traçador, põe `#[repr(C)]` em cada
+struct e enum (na mesma linha), para comparar o layout com o da ordem declarada.
 
 A segunda forma espelha um projeto Cargo inteiro: copia os arquivos (sem
 `target/`, `.git` e pastas ocultas), prepara cada `.rs` e só regrava o que
@@ -202,6 +207,92 @@ def insertion_points(src):
     return points
 
 
+def code_mask(src):
+    """O código com comentários, strings e caracteres trocados por espaços.
+
+    Mantém o tamanho e as quebras de linha: uma posição no texto mascarado é a
+    mesma no original.
+    """
+    out = list(src)
+    i, n = 0, len(src)
+
+    def blank(a, b):
+        for k in range(a, min(b, n)):
+            if out[k] != "\n":
+                out[k] = " "
+
+    while i < n:
+        c = src[i]
+        if src.startswith("//", i):
+            j = src.find("\n", i)
+            j = n if j < 0 else j
+            blank(i, j)
+            i = j
+        elif src.startswith("/*", i):
+            depth, j = 1, i + 2
+            while j < n and depth:
+                if src.startswith("/*", j):
+                    depth, j = depth + 1, j + 2
+                elif src.startswith("*/", j):
+                    depth, j = depth - 1, j + 2
+                else:
+                    j += 1
+            blank(i, j)
+            i = j
+        elif (m := RAW_STRING.match(src, i)) and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] == "_")):
+            end = src.find('"' + m.group(1), m.end())
+            j = n if end < 0 else end + 1 + len(m.group(1))
+            blank(i, j)
+            i = j
+        elif c == '"':
+            j = _skip_string(src, i)
+            blank(i, j)
+            i = j
+        elif c == "'":
+            # caractere ('x', '\n', '\u{41}') ou lifetime ('a)
+            if i + 1 < n and src[i + 1] == "\\":
+                j = src.find("'", i + 2)
+                j = n if j < 0 else j + 1
+                blank(i, j)
+                i = j
+            elif i + 2 < n and src[i + 2] == "'":
+                blank(i, i + 3)
+                i += 3
+            else:
+                i += 1
+        else:
+            i += 1
+    return "".join(out)
+
+
+ITEM = re.compile(r"(?m)^([ \t]*)((?:pub(?:\([^)]*\))?\s+)?(struct|enum)\s+([A-Za-z_]\w*))")
+
+
+def repr_c(src):
+    """Põe `#[repr(C)]` antes de cada struct e enum que ainda não tem `repr`.
+
+    Fica de fora o enum sem variantes, em que `repr(C)` não compila.
+    """
+    mask = code_mask(src)
+    inserts = []
+    for m in ITEM.finditer(mask):
+        # os atributos logo acima (linhas seguidas começando com #[)
+        above = mask[:m.start()].rstrip("\n").split("\n")
+        attrs = []
+        while above and above[-1].strip().startswith("#"):
+            attrs.append(above.pop())
+        if any("repr" in a for a in attrs):
+            continue
+        rest = mask[m.end():m.end() + 200]
+        if m.group(3) == "enum" and re.match(r"\s*(<[^{]*>)?\s*\{\s*\}", rest):
+            continue
+        inserts.append(m.start(2))
+    out = src
+    for pos in reversed(inserts):
+        out = out[:pos] + "#[repr(C)] " + out[pos:]
+    return out
+
+
 def instrument(src):
     out = src
     for pos in sorted(insertion_points(src), reverse=True):
@@ -238,8 +329,9 @@ def _project_files(src):
     return files
 
 
-def mirror_tree(src, dst):
+def mirror_tree(src, dst, transform=None):
     """Espelha `src` em `dst`, com os `.rs` preparados. Devolve quantos arquivos mudaram."""
+    transform = transform or instrument
     files = _project_files(src)
     changed = 0
     for rel in files:
@@ -247,7 +339,7 @@ def mirror_tree(src, dst):
             data = fh.read()
         if rel.endswith(".rs"):
             try:
-                data = instrument(data.decode("utf-8")).encode("utf-8")
+                data = transform(data.decode("utf-8")).encode("utf-8")
             except UnicodeDecodeError:
                 pass
         target = os.path.join(dst, rel)
@@ -279,20 +371,24 @@ def mirror_tree(src, dst):
 
 
 def main():
-    if len(sys.argv) == 4 and sys.argv[1] == "--tree":
+    args = sys.argv[1:]
+    tree = "--tree" in args
+    transform = repr_c if "--repr-c" in args else instrument
+    paths = [a for a in args if a not in ("--tree", "--repr-c")]
+    if len(paths) != 2:
+        print("uso: instrument.py [--tree] [--repr-c] entrada saida", file=sys.stderr)
+        sys.exit(2)
+    if tree:
         try:
-            mirror_tree(sys.argv[2], sys.argv[3])
+            mirror_tree(paths[0], paths[1], transform)
         except TooBig:
             print("projeto grande demais para espelhar", file=sys.stderr)
             sys.exit(3)
         return
-    if len(sys.argv) != 3:
-        print("uso: instrument.py entrada.rs saida.rs | --tree projeto espelho", file=sys.stderr)
-        sys.exit(2)
-    with open(sys.argv[1], encoding="utf-8") as fh:
+    with open(paths[0], encoding="utf-8") as fh:
         src = fh.read()
-    with open(sys.argv[2], "w", encoding="utf-8") as fh:
-        fh.write(instrument(src))
+    with open(paths[1], "w", encoding="utf-8") as fh:
+        fh.write(transform(src))
 
 
 if __name__ == "__main__":

@@ -688,5 +688,69 @@
    ]
   }
  ],
- "returns": {}
+ "returns": {},
+ "types": [
+  {
+   "kind": "enum",
+   "size": 24,
+   "align": 8,
+   "discriminant": {
+    "offset": 0,
+    "size": 8,
+    "kind": "niche",
+    "niche_in": "V6.0.vec.buf.inner.cap.0",
+    "dataful": "V6"
+   },
+   "variants": [
+    {
+     "name": "V4",
+     "value": "0xffffffffffffffff",
+     "fields": [
+      {
+       "name": "0",
+       "offset": 8,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "1",
+       "offset": 9,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "2",
+       "offset": 10,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      },
+      {
+       "name": "3",
+       "offset": 11,
+       "size": 1,
+       "align": 1,
+       "type": "u8"
+      }
+     ]
+    },
+    {
+     "name": "V6",
+     "value": null,
+     "fields": [
+      {
+       "name": "0",
+       "offset": 0,
+       "size": 24,
+       "align": 8,
+       "type": "alloc::string::String"
+      }
+     ]
+    }
+   ],
+   "name": "IpAddr"
+  }
+ ]
 }

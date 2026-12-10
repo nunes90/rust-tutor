@@ -57,6 +57,7 @@ def normalize(trace, stdout):
         out["steps"].append(s)
     out["returns"] = {k: (re.sub(r"0x[0-9a-f]+", "0x?", v) if isinstance(v, str) else v)
                       for k, v in (trace.get("returns") or {}).items()}
+    out["types"] = trace.get("types", [])
     return out
 
 

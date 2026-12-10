@@ -6733,5 +6733,29 @@
   "3": "\"eixo x negativo\"",
   "4": "\"perto do eixo\"",
   "5": "\"vários dígitos: 42\""
- }
+ },
+ "types": [
+  {
+   "kind": "struct",
+   "size": 8,
+   "align": 4,
+   "fields": [
+    {
+     "name": "x",
+     "offset": 0,
+     "size": 4,
+     "align": 4,
+     "type": "i32"
+    },
+    {
+     "name": "y",
+     "offset": 4,
+     "size": 4,
+     "align": 4,
+     "type": "i32"
+    }
+   ],
+   "name": "Ponto"
+  }
+ ]
 }

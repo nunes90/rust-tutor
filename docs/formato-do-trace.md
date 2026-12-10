@@ -259,3 +259,34 @@ O texto segue o `{:?}` do Rust (`tracer/values.py`): `String` entre aspas, `Vec`
 ### `owner` (fase 7)
 
 Um objeto do heap com `"collection": "Vec"` pode trazer `"owner": "BinaryHeap"`: é o Vec onde um `BinaryHeap` guarda os itens (os filhos da posição i ficam em 2i + 1 e 2i + 2). O campo é novo e opcional; a versão do trace não muda.
+
+### `types` (layout dos tipos)
+
+No topo, `types` traz o layout de cada struct e enum do crate do programa, lido das informações de depuração do binário, sem precisar de um valor (`tracer/type_layout.py`). Só entram os tipos que chegaram ao binário (os que o programa usa); um genérico aparece uma vez por tipo concreto (`Par<u64>`, `Par<u8>`). O campo é novo e opcional; a versão do trace não muda.
+
+```jsonc
+"types": [
+  { "name": "Ponto", "kind": "struct", "size": 8, "align": 4,
+    // na ordem declarada; a ordem na memória sai dos offsets
+    "fields": [ { "name": "a", "offset": 6, "size": 1, "align": 1, "type": "u8" },
+                { "name": "b", "offset": 0, "size": 4, "align": 4, "type": "u32" },
+                { "name": "c", "offset": 4, "size": 2, "align": 2, "type": "u16" } ] },
+  { "name": "IpAddr", "kind": "enum", "size": 24, "align": 8,
+    "discriminant": { "offset": 0, "size": 8, "kind": "niche",
+                      "niche_in": "V6.0.vec.buf.inner.cap.0", "dataful": "V6" },
+    "variants": [ { "name": "V4", "value": "0xffffffffffffffff",
+                    "fields": [ { "name": "0", "offset": 8, "size": 1, "align": 1, "type": "u8" }, ... ] },
+                  { "name": "V6", "value": null, "fields": [ ... ] } ] },
+  { "name": "Cor", "kind": "c_enum", "size": 1, "align": 1,
+    "discriminant": { "offset": 0, "size": 1, "kind": "tag" },
+    "variants": [ { "name": "Vermelho", "value": "0", "fields": [] }, ... ] }
+]
+```
+
+- `name`: sem o nome do crate (`conta::Conta` num módulo).
+- `kind`: `struct`, `enum` (com dados) ou `c_enum` (sem dados: o valor inteiro é a tag).
+- Campos de tuplas e variantes de tupla se chamam `0`, `1`...
+- `discriminant.kind`: `tag` (bytes próprios) ou `niche` (o discriminante cai dentro de um campo de `dataful`, num valor que esse campo nunca tem).
+- `value`: o valor da tag ou do nicho que marca a variante. A API do GDB não o expõe; o traçador monta valores do tipo a partir de bytes (a tag com cada valor candidato) e vê qual variante o GDB resolve. É `null` na variante que guarda o nicho (ela vale para qualquer outro valor) e quando não deu para descobrir.
+
+Num projeto Cargo, só os tipos do crate do binário entram; os de uma biblioteca do mesmo pacote (`src/lib.rs`) ainda não.

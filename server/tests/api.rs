@@ -756,3 +756,56 @@ async fn lista_as_pastas_para_escolher_o_projeto() {
     assert_eq!(status, StatusCode::BAD_REQUEST);
     assert!(e["error"].as_str().unwrap().contains("pasta não encontrada"), "{e}");
 }
+
+#[tokio::test]
+async fn tipos_no_trace_e_com_repr_c() {
+    let code = "struct Ponto { a: u8, b: u32, c: u16 }\nenum Forma { Circulo { r: f64 }, Nada }\nfn main() {\n    let p = Ponto { a: 1, b: 2, c: 3 };\n    let f = Forma::Circulo { r: 1.0 };\n    let n = Forma::Nada;\n    println!(\"{} {}\", p.a + p.c as u8 + p.b as u8, matches!(f, Forma::Nada) || matches!(n, Forma::Nada));\n}\n";
+    let app = app().await;
+    let (status, _, t) = send(&app, "POST", "/api/trace", Some(json!({ "code": code }))).await;
+    assert_eq!(status, StatusCode::OK, "{t}");
+    let types = t["types"].as_array().expect("types no trace");
+    let ponto = types.iter().find(|x| x["name"] == "Ponto").expect("Ponto");
+    assert_eq!(ponto["size"], 8);
+    assert_eq!(ponto["align"], 4);
+    // na ordem declarada, com o offset de cada um: o Rust pôs o b primeiro
+    let offsets: Vec<(String, u64)> = ponto["fields"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| (f["name"].as_str().unwrap().to_string(), f["offset"].as_u64().unwrap()))
+        .collect();
+    assert_eq!(offsets, [("a".into(), 6), ("b".into(), 0), ("c".into(), 4)]);
+    let forma = types.iter().find(|x| x["name"] == "Forma").expect("Forma");
+    assert_eq!(forma["kind"], "enum");
+    assert_eq!(forma["discriminant"]["kind"], "tag");
+    let values: Vec<&str> = forma["variants"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["value"].as_str().unwrap())
+        .collect();
+    assert_eq!(values, ["0", "1"]);
+
+    let (status, _, r) = send(&app, "POST", "/api/layout/repr-c", Some(json!({ "code": code }))).await;
+    assert_eq!(status, StatusCode::OK, "{r}");
+    assert_eq!(r["ok"], true, "{r}");
+    let ponto = r["types"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|x| x["name"] == "Ponto")
+        .expect("Ponto com repr(C)");
+    // na ordem declarada: a, 3 de padding, b, c, 2 de padding no fim
+    assert_eq!(ponto["size"], 12);
+    assert_eq!(ponto["fields"][1]["offset"], 4);
+
+    let (_, _, e) = send(
+        &app,
+        "POST",
+        "/api/layout/repr-c",
+        Some(json!({ "code": "fn main() { let x: u8 = \"a\"; }" })),
+    )
+    .await;
+    assert_eq!(e["ok"], false);
+    assert!(e["reason"].as_str().unwrap().contains("não compila"), "{e}");
+}

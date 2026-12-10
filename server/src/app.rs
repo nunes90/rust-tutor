@@ -30,7 +30,7 @@ use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 
 use crate::cache::Cache;
-use crate::pipeline::{Compiled, EDITION, Pipeline, PipelineError};
+use crate::pipeline::{Compiled, EDITION, Pipeline, PipelineError, ReprC};
 use crate::project;
 
 const CACHE_ENTRIES: usize = 64;
@@ -80,6 +80,7 @@ pub fn router(state: AppState) -> Router {
         .route("/api/complexity", post(complexity))
         .route("/api/project/open", post(project_open))
         .route("/api/fs/dirs", post(fs_dirs))
+        .route("/api/layout/repr-c", post(layout_repr_c))
         .route("/api/project/trace", post(project_trace))
         .route("/api/project/run", post(project_run))
         .layer(DefaultBodyLimit::max(body_limit))
@@ -353,6 +354,62 @@ async fn project_open(
 ) -> Result<Json<project::ProjectInfo>, ApiError> {
     let path = project::expand_path(&req.path)?;
     Ok(Json(project::open(&state.pipeline().config, &path).await?))
+}
+
+#[derive(Deserialize)]
+struct ReprCRequest {
+    /// O código (um arquivo), ou...
+    #[serde(default)]
+    code: Option<String>,
+    /// ...a raiz do projeto Cargo e o binário.
+    #[serde(default)]
+    path: Option<String>,
+    #[serde(default)]
+    bin: Option<String>,
+}
+
+/// O layout dos tipos com `#[repr(C)]` em cada struct e enum, para comparar.
+async fn layout_repr_c(
+    State(state): State<AppState>,
+    Json(req): Json<ReprCRequest>,
+) -> Result<Json<Value>, ApiError> {
+    let pipeline = state.pipeline();
+    let _permit = state.0.jobs.acquire().await.map_err(|_| {
+        ApiError(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "servidor encerrando".into(),
+        )
+    })?;
+    let result = match (req.code, req.path) {
+        (Some(code), _) => {
+            if code.len() > pipeline.config.limits.max_code_bytes {
+                return Err(ApiError(
+                    StatusCode::PAYLOAD_TOO_LARGE,
+                    "o código passou do limite".into(),
+                ));
+            }
+            pipeline.repr_c_types(&code).await?
+        }
+        (None, Some(path)) => {
+            let request = ProjectRequest {
+                path,
+                bin: req.bin.unwrap_or_default(),
+                stdin: String::new(),
+            };
+            let root = project_root(&state, &request)?;
+            pipeline.repr_c_types_project(&root, &request.bin).await?
+        }
+        (None, None) => {
+            return Err(ApiError(
+                StatusCode::BAD_REQUEST,
+                "mande o código ou o caminho do projeto".into(),
+            ));
+        }
+    };
+    Ok(Json(match result {
+        ReprC::Types(types) => json!({ "ok": true, "types": types }),
+        ReprC::Failed(reason) => json!({ "ok": false, "reason": reason }),
+    }))
 }
 
 /// As subpastas de uma pasta, para escolher o projeto na interface.

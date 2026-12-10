@@ -13,6 +13,7 @@
   import MatrixView from './lib/MatrixView.svelte';
   import CollectionsView from './lib/CollectionsView.svelte';
   import FolderPicker from './lib/FolderPicker.svelte';
+  import TypesView from './lib/TypesView.svelte';
   import { findCollections } from './lib/collections';
   import OperationsBar from './lib/OperationsBar.svelte';
   import { applyOperation, parseOperations } from './lib/operations';
@@ -44,7 +45,7 @@
   let breakpoints = $state(new Set<string>());
   let playing = $state(false);
   let speed = $state(1);
-  let tab = $state<'memoria' | 'debugger' | 'array' | 'tabela' | 'colecoes' | 'estruturas' | 'chamadas'>('memoria');
+  let tab = $state<'memoria' | 'debugger' | 'array' | 'tabela' | 'colecoes' | 'estruturas' | 'chamadas' | 'tipos'>('memoria');
   let selectedFrame = $state(0);
   let selected = $state<string | null>(null);
   let loading = $state(false);
@@ -64,6 +65,7 @@
     { id: 'regex', label: 'Regex' },
     { id: 'bigo', label: 'Big-O' },
     { id: 'complexidade', label: 'Complexidade' },
+    { id: 'layout', label: 'Layout' },
   ];
 
   /** De onde vem o código: um arquivo no editor ou um projeto Cargo no disco. */
@@ -154,10 +156,15 @@
   const hasMatrix = $derived(steps.some((s) => findMatrices(s).length > 0));
   /** Algum passo tem um HashMap, HashSet ou BinaryHeap: aba Coleções. */
   const hasCollections = $derived(steps.some((s) => findCollections(s).length > 0));
+  /** O programa tem structs ou enums: aba Tipos. */
+  const hasTypes = $derived((trace?.types?.length ?? 0) > 0);
+  /** O código de onde os tipos vêm (para a ordem deles) e de onde compilar com #[repr(C)]. */
+  const typesCode = $derived(inProject ? (project?.files ?? []).map((f) => f.content ?? '').join('\n') : code);
+  const reprSource = $derived(inProject ? (project ? { path: project.root, bin } : null) : { code });
 
   // Um trace novo sem arrays (ou sem estruturas): a aba some, então volta para Memória.
   $effect(() => {
-    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures) || (tab === 'chamadas' && !hasCalls) || (tab === 'tabela' && !hasMatrix) || (tab === 'colecoes' && !hasCollections)) {
+    if ((tab === 'array' && !hasArrays) || (tab === 'estruturas' && !hasStructures) || (tab === 'chamadas' && !hasCalls) || (tab === 'tabela' && !hasMatrix) || (tab === 'colecoes' && !hasCollections) || (tab === 'tipos' && !hasTypes)) {
       tab = 'memoria';
     }
   });
@@ -246,6 +253,7 @@
       colecoes: hasCollections,
       estruturas: hasStructures,
       chamadas: hasCalls,
+      tipos: hasTypes,
     };
     if (wanted && available[wanted]) tab = wanted as typeof tab;
   });
@@ -939,6 +947,9 @@
           {#if hasCalls}
             <button role="tab" aria-selected={tab === 'chamadas'} class:active={tab === 'chamadas'} onclick={() => (tab = 'chamadas')}>Chamadas</button>
           {/if}
+          {#if hasTypes}
+            <button role="tab" aria-selected={tab === 'tipos'} class:active={tab === 'tipos'} onclick={() => (tab = 'tipos')}>Tipos</button>
+          {/if}
         </div>
           <div class="export" role="group" aria-label="Exportar a aba como imagem">
             <span>{exporting ? 'Exportando…' : 'Imagem'}</span>
@@ -960,6 +971,8 @@
             <CollectionsView {steps} {index} />
           {:else if tab === 'chamadas' && hasCalls}
             <CallTreeView tree={callTree} {steps} {index} onseek={go} />
+          {:else if tab === 'tipos' && hasTypes && trace}
+            <TypesView {trace} {index} code={typesCode} {reprSource} />
           {:else}
             <DebuggerView
               {step}

@@ -3985,5 +3985,6 @@
   "4": "Err(\"'trinta' não é um número\")",
   "5": "Err(\"'trinta' não é um número\")",
   "6": "\"'trinta' não é um número\""
- }
+ },
+ "types": []
 }

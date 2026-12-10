@@ -1,5 +1,5 @@
 <script module lang="ts">
-  export type Tool = 'bits' | 'regex' | 'bigo' | 'complexidade';
+  export type Tool = 'bits' | 'regex' | 'bigo' | 'complexidade' | 'layout';
 </script>
 
 <script lang="ts">
@@ -8,6 +8,7 @@
   import RegexTool from './RegexTool.svelte';
   import BigOTool from './BigOTool.svelte';
   import ComplexityTool from './ComplexityTool.svelte';
+  import LayoutTool from './LayoutTool.svelte';
   import type { Example } from '../types';
 
   interface Props {
@@ -32,6 +33,8 @@
     <BigOTool />
   {:else if tool === 'complexidade'}
     <ComplexityTool {code} {fontSize} {readonly} {onchange} {examples} {onopenexample} />
+  {:else if tool === 'layout'}
+    <LayoutTool {code} {fontSize} {readonly} {onchange} {onopenexample} />
   {/if}
 </div>
 

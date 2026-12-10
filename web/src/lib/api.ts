@@ -1,4 +1,4 @@
-import type { Example, Health, ProjectInfo, RunResponse, Trace } from './types';
+import type { Example, Health, ProjectInfo, RunResponse, Trace, TypeLayout } from './types';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
@@ -44,6 +44,13 @@ function post<T>(path: string, body: unknown): Promise<T> {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
+}
+
+export type ReprCResult = { ok: true; types: TypeLayout[] } | { ok: false; reason: string };
+
+/** O layout dos tipos com #[repr(C)] em cada struct e enum (um arquivo ou um projeto). */
+export function fetchReprC(source: { code: string } | { path: string; bin: string }): Promise<ReprCResult> {
+  return post<ReprCResult>('/api/layout/repr-c', source);
 }
 
 export interface DirListing {
