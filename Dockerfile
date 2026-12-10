@@ -47,6 +47,9 @@ COPY rust-toolchain.toml /app/
 COPY tracer/ /app/tracer/
 COPY examples/ /app/examples/
 COPY --from=web /src/web/dist/ /app/web/dist/
+# O COPY mantém as permissões dos arquivos de fora; um arquivo só do dono
+# (600) ficaria ilegível para o usuário tutor. Tudo em /app é só leitura.
+RUN chmod -R a+rX,go-w /app
 
 # RT_ROOT: onde ficam tracer/, examples/ e web/dist/.
 # XDG_CACHE_HOME e CARGO_HOME: os builds dos projetos e as dependências baixadas
