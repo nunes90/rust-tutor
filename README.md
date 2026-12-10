@@ -12,6 +12,25 @@ As funcionalidades do [codevisualizer.app](https://www.codevisualizer.app/) para
 - Python 3
 - Node.js 20 ou mais novo (só para construir o frontend)
 
+Ou só o Docker (veja abaixo).
+
+## Com Docker
+
+A imagem traz tudo: o servidor, o frontend, o Rust, o GDB e o Python.
+
+```sh
+docker compose up --build        # a primeira vez demora; depois, só docker compose up
+```
+
+Abra http://localhost:4000. A porta só aceita conexões desta máquina.
+
+- Os projetos Cargo de `~/Projects` aparecem no mesmo caminho dentro do contêiner, somente leitura: em "Projeto Cargo", `~/Projects/meu-projeto` funciona como fora dele. Para outra pasta: `RT_PROJETOS=~/outra/pasta docker compose up`.
+- Os builds dos projetos e as dependências baixadas ficam no volume `cache`, de uma execução para outra.
+- Outra versão do Rust: `docker compose build --build-arg RUST_VERSION=1.xx.y`.
+- Sem o compose: `docker build -t rust-tutor .` e `docker run --rm --init -p 127.0.0.1:4000:4000 -v rust-tutor-cache:/home/tutor/.cache -v ~/Projects:/home/tutor/Projects:ro rust-tutor`.
+
+No contêiner, o GDB não consegue desligar a aleatorização de endereços (o Docker bloqueia), então os endereços mudam a cada execução, assim como o lixo da memória que ainda não foi escrita (bytes de preenchimento, uma variável lida antes de receber valor). O resto do passo a passo é o mesmo.
+
 ## Uso
 
 Primeira vez (constrói o frontend em `web/dist/`):
@@ -74,6 +93,7 @@ tests/      testes e traces esperados
 docs/       planejamento e formato do trace
 server/     servidor local em Rust (axum)
 web/        o app no navegador (Svelte + TypeScript)
+Dockerfile, compose.yaml   a imagem Docker
 ```
 
 ## Licença

@@ -1,0 +1,7 @@
+.git
+build
+server/target
+web/node_modules
+web/dist
+**/target
+*.trace.json

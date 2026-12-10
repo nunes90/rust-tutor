@@ -129,7 +129,10 @@ async fn serve(
         }
         None => None,
     };
-    if host != "127.0.0.1" && host != "localhost" {
+    // Na imagem Docker o servidor escuta em 0.0.0.0 para a porta publicada
+    // chegar até ele; quem decide quem alcança é o `-p 127.0.0.1:4000:4000`.
+    let container = std::env::var_os("RT_CONTAINER").is_some();
+    if host != "127.0.0.1" && host != "localhost" && !container {
         eprintln!(
             "aviso: escutando em {host}; qualquer um que alcance esse endereço pode executar código aqui"
         );
@@ -142,7 +145,11 @@ async fn serve(
     }
     let listener = tokio::net::TcpListener::bind((host, port)).await?;
     let url = format!("http://{host}:{port}/");
-    println!("rust-tutor em {url}");
+    if container {
+        println!("rust-tutor no contêiner: abra http://localhost:{port}/ (a porta publicada pelo docker)");
+    } else {
+        println!("rust-tutor em {url}");
+    }
     if open {
         // Se não houver navegador, segue sem ele.
         let _ = std::process::Command::new("xdg-open").arg(&url).spawn();

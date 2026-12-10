@@ -699,6 +699,11 @@ def main():
     gdb.execute("set confirm off")
     gdb.execute("set print pretty off")
     gdb.execute("set environment RUST_BACKTRACE 0")
+    if os.environ.get("RT_KEEP_ASLR"):
+        # No Docker, o seccomp padrão não deixa o GDB desligar a aleatorização
+        # de endereços (personality), e ele avisaria a cada execução. Os
+        # endereços mudam entre execuções; o resto do trace é o mesmo.
+        gdb.execute("set disable-randomization off")
     gdb.events.stop.connect(on_stop)
     gdb.execute(f"break {CRATE}::main", to_string=True)
     panic_bp = gdb.Breakpoint("__rustc::rust_begin_unwind", internal=True)
