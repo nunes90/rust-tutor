@@ -308,6 +308,7 @@ A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
 - [x] Gráfico Big-O: as oito classes, escala linear ou logarítmica, valores no ponto do mouse, tabela com o tempo estimado para um n escolhido e exemplos em Rust. n! entre os inteiros segue a função gama (sem degraus)
 - [x] Regex com a sintaxe do crate `regex`, via servidor (`POST /api/regex`): correspondências, grupos nomeados, substituição, explicação do padrão a partir da árvore do `regex-syntax` e o erro marcado no padrão
 - [x] Analisador de complexidade (`POST /api/complexity`), com o `syn`: tempo e espaço extra de cada função, por laços, recursão (teorema mestre, 2ⁿ, n!) e o custo da biblioteca padrão pelo tipo da coleção. Cada parte aponta a linha; passar o mouse destaca a linha no editor
+- [x] **Duas variáveis** (10/12): cada parâmetro (o `self`, as coleções, as estruturas e os números) é uma variável de tamanho, e o custo é uma soma de produtos: dois laços aninhados sobre `a` e `b` dão O(n·m), um depois do outro O(n + m), uma busca binária em `b` para cada item de `a` O(n log m). O que vem de um parâmetro mede a variável dele (`let (n, m) = (a.len(), b.len())`, `0..m + 1`, `vec![vec![0; m]; n]`); uma matriz tem linhas e colunas (`grade.len()` e `grade[0].len()`); a chamada a uma função do código troca as variáveis dela pelas dos argumentos. O `while` que compara dois índices (`i < a.len() && j < b.len()`) dá n + m voltas, e o `while` que só faz voltar uma variável que o laço de fora avança um passo por volta (o KMP) conta como O(1) por volta (análise amortizada). Com isso, LCS, caminhos em grade, busca ingênua, KMP e a intercalação do merge sort batem com a tabela
 
 ### Fase 9: compartilhar e publicar (2 a 3 semanas)
 
@@ -339,6 +340,6 @@ A área "Ferramentas" fica ao lado de "Código", no cabeçalho.
 
 ## 8. Próximos passos
 
-1. Fase 7 fechada, menos threads e async (o traçador segue uma thread só) e `HashMap`/`BinaryHeap` como estruturas próprias.
-2. Fase 9: compartilhar e publicar.
-3. Async e threads ficam de fora por enquanto (o traçador segue uma thread só).
+1. Imagem Docker para uso pessoal: o servidor, o GDB e o toolchain numa imagem só, rodando com um comando.
+2. Threads e async, quando o estudo chegar aos capítulos 16 e 17 do livro (hoje o traçador segue uma thread só).
+3. Versão pública (fase 9), se o projeto for publicado.

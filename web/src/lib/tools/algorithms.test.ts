@@ -10,7 +10,8 @@ describe('tabela de algoritmos', () => {
     }
   });
   it('compara com o analisador', () => {
-    expect(sameEstimate('O(n · m)', 'O(n²)')).toBe(true);
+    expect(sameEstimate('O(n · m)', 'O(n·m)')).toBe(true);
+    expect(sameEstimate('O(n·m)', 'O(n²)')).toBe(false);
     expect(sameEstimate('O(n²)', 'O(n log n)')).toBe(false);
   });
 });
