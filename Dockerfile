@@ -7,7 +7,7 @@
 #   docker build -t rust-tutor .
 #   docker run --rm --init -p 127.0.0.1:4000:4000 \
 #     -v rust-tutor-cache:/home/tutor/.cache \
-#     -v ~/Projects:/home/tutor/Projects:ro rust-tutor
+#     -e HOME=$HOME -v $HOME/Projects:$HOME/Projects:ro rust-tutor
 #
 # A versão do Rust é a do rust-toolchain.toml; para outra, --build-arg RUST_VERSION=...
 
@@ -49,12 +49,15 @@ COPY examples/ /app/examples/
 COPY --from=web /src/web/dist/ /app/web/dist/
 
 # RT_ROOT: onde ficam tracer/, examples/ e web/dist/.
-# CARGO_HOME: as dependências baixadas dos projetos ficam no volume do cache;
-# os comandos (rustc, cargo) continuam em /usr/local/cargo/bin.
+# XDG_CACHE_HOME e CARGO_HOME: os builds dos projetos e as dependências baixadas
+# ficam no volume do cache, mesmo quando o HOME é o de fora (o compose passa o
+# HOME de quem roda, para ~/Projects valer igual); os comandos (rustc, cargo)
+# continuam em /usr/local/cargo/bin.
 ENV RT_ROOT=/app \
     RT_CONTAINER=1 \
     RT_KEEP_ASLR=1 \
     HOME=/home/tutor \
+    XDG_CACHE_HOME=/home/tutor/.cache \
     CARGO_HOME=/home/tutor/.cache/cargo \
     PATH=/usr/local/cargo/bin:$PATH
 

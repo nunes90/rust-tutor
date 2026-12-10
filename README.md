@@ -24,10 +24,10 @@ docker compose up --build        # a primeira vez demora; depois, só docker com
 
 Abra http://localhost:4000. A porta só aceita conexões desta máquina.
 
-- Os projetos Cargo de `~/Projects` aparecem no mesmo caminho dentro do contêiner, somente leitura: em "Projeto Cargo", `~/Projects/meu-projeto` funciona como fora dele. Para outra pasta: `RT_PROJETOS=~/outra/pasta docker compose up`.
+- A pasta `~/Projects` entra no contêiner no mesmo caminho de fora, somente leitura, e o `HOME` é o mesmo: em "Projeto Cargo", tanto `~/Projects/meu-projeto` quanto `/home/voce/Projects/meu-projeto` funcionam. Outra pasta, com o caminho absoluto: `RT_PROJETOS=/caminho/da/pasta docker compose up`.
 - Os builds dos projetos e as dependências baixadas ficam no volume `cache`, de uma execução para outra.
 - Outra versão do Rust: `docker compose build --build-arg RUST_VERSION=1.xx.y`.
-- Sem o compose: `docker build -t rust-tutor .` e `docker run --rm --init -p 127.0.0.1:4000:4000 -v rust-tutor-cache:/home/tutor/.cache -v ~/Projects:/home/tutor/Projects:ro rust-tutor`.
+- Sem o compose: `docker build -t rust-tutor .` e `docker run --rm --init -p 127.0.0.1:4000:4000 -v rust-tutor-cache:/home/tutor/.cache -e HOME=$HOME -v $HOME/Projects:$HOME/Projects:ro rust-tutor`.
 
 No contêiner, o GDB não consegue desligar a aleatorização de endereços (o Docker bloqueia), então os endereços mudam a cada execução, assim como o lixo da memória que ainda não foi escrita (bytes de preenchimento, uma variável lida antes de receber valor). O resto do passo a passo é o mesmo.
 
@@ -47,7 +47,7 @@ cargo run -- serve --open                       # abre http://127.0.0.1:4000
 cargo run -- serve --open --project ~/Projects/meu-projeto   # já abre um projeto Cargo
 ```
 
-Na interface, "Arquivo" é o editor (com "Abrir .rs", arrastar um arquivo e "Baixar"); "Projeto Cargo" abre uma pasta com `Cargo.toml`. Os arquivos do projeto aparecem em abas, somente leitura: edite no seu editor e clique em Recarregar. O build vai para `~/.cache/rust-tutor/`, sem tocar no `target/` do projeto. Compilar roda o `build.rs` do projeto, como um `cargo build`: abra só projetos em que você confia.
+Na interface, "Arquivo" é o editor (com "Abrir .rs", arrastar um arquivo e "Baixar"); "Projeto Cargo" abre uma pasta com `Cargo.toml`: digite o caminho ou use "Escolher…", que navega pelas pastas a partir do `~` e marca as que são projetos. Os arquivos do projeto aparecem em abas, somente leitura: edite no seu editor e clique em Recarregar. O build vai para `~/.cache/rust-tutor/`, sem tocar no `target/` do projeto. Compilar roda o `build.rs` do projeto, como um `cargo build`: abra só projetos em que você confia.
 
 O botão "Compartilhar" copia um link com o código, a entrada, o passo e a aba (tudo dentro da própria URL, depois do `#`); quem abre roda o mesmo programa e chega ao mesmo ponto. Os botões PNG e SVG ao lado das abas baixam a aba aberta como imagem.
 

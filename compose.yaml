@@ -1,8 +1,9 @@
 # docker compose up --build    → http://localhost:4000
 #
-# Os projetos Cargo de ~/Projects aparecem no mesmo caminho dentro do
-# contêiner: na interface, "Projeto Cargo" com ~/Projects/meu-projeto funciona
-# igual. Outra pasta: RT_PROJETOS=~/outra/pasta docker compose up
+# A pasta de projetos entra no contêiner no mesmo caminho de fora, somente
+# leitura, e o HOME é o mesmo: em "Projeto Cargo", tanto ~/Projects/meu-projeto
+# quanto /home/voce/Projects/meu-projeto funcionam.
+# Outra pasta (caminho absoluto): RT_PROJETOS=/caminho/da/pasta docker compose up
 services:
   rust-tutor:
     build: .
@@ -10,10 +11,12 @@ services:
     # só esta máquina alcança a porta: o servidor executa o código que recebe
     ports:
       - "127.0.0.1:4000:4000"
+    environment:
+      HOME: ${HOME}
     volumes:
       # builds dos projetos e dependências baixadas, entre uma execução e outra
       - cache:/home/tutor/.cache
-      - ${RT_PROJETOS:-~/Projects}:/home/tutor/Projects:ro
+      - ${RT_PROJETOS:-${HOME}/Projects}:${RT_PROJETOS:-${HOME}/Projects}:ro
     # o servidor cria processos (rustc, gdb, o programa): o init recolhe os que terminam
     init: true
 
